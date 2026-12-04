@@ -1,6 +1,7 @@
 # Trazabilidad — FinControl
 
-- **DEC085 RNF08:** preparación de versionado remoto autorizada; no entrega
+- **DEC085 RNF08:** versionado remoto publicado/verificado commitce9ab9d,
+  rama feature/f10-receipt-review;238backend/154frontend/6guardiaPASS. No entrega
   funcional adicional ni aprobación de RF12/13. Fuentes y evidencia pública
   sin configuración privada/datos de operación.
 

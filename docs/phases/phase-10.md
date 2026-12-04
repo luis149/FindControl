@@ -1,7 +1,8 @@
 # Fase 10 — Facturas y OCR
 
 ## DEC-085 — Publicación del avance de fuentes
-- Commit/push autorizados al remoto del propietario, en preparación.
+- Commitce9ab9d/push verificados en feature/f10-receipt-review del remoto
+  autorizado,659archivos;238backend/154frontend/6guardiaPASS.
   [Evidencia](../test-results/github-initial-upload.md).
 - No cambia fase10EN_PROGRESO ni pendientes de cámara/OCR.
 

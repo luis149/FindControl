@@ -1,10 +1,12 @@
 # Estado — FinControl
 
-## DEC-085 — Subida inicial a GitHub en preparación
+## DEC-085 — Fuentes publicadas en GitHub
 - Commit/push autorizados a luis149/FindControl; remoto inspeccionado vacío,
-  origin configurado, rama feature/f10-receipt-review.
+  origin configurado, rama feature/f10-receipt-review. Commitce9ab9d/push
+  correcto y hash remoto verificado;659archivos, sin privados.
 - [Alcance, exclusiones y pruebas](test-results/github-initial-upload.md).
   No secretos/APK/datos locales ni despliegue; fases sin aprobación nueva.
+- Pruebas locales nuevas238backend/154frontend/6guardiaPASS, lint/typecheckPASS.
 
 ## Vigente DEC-084 — Enlace USB restablecido
 - API seguía activa; reverse3443 ausente, restaurado con --no-rebind y verificado.

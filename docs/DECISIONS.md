@@ -6,6 +6,8 @@
   y archivos locales. No autoriza merge, despliegue ni aprobación de fases.
 - Remoto vacío; conservar rama feature/f10-receipt-review, sin commit en main.
   [Evidencia y validación](test-results/github-initial-upload.md).
+- Resultado: commitce9ab9d/659archivos y push correcto, hash remoto igual local.
+  Pruebas238backend/154frontend/6guardiaPASS/linttypecheckPASS; sin despliegue.
 
 ## DEC-084 — Restaurar enlace USB existente sin reiniciar API
 - Reporte humano de falta de conexión. API activa y teléfono conectado, pero

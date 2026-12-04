@@ -1,6 +1,7 @@
 # Publicación inicial del código en GitHub
 
-- Fecha: 2026-12-04. DEC-085. Estado: **EN_PROGRESO**.
+- Fecha: 2026-12-04. DEC-085. Estado: **EN_REVISION**; subida de fuentes verificada,
+  no aprobación funcional de fases.
 - Propietario proporciona https://github.com/luis149/FindControl.git y ordena
   «Este es el repositorio, subelo», para toda la carpeta del proyecto.
   Autoriza commit/push del proyecto, no secretos, despliegue ni aprobación de fases.
@@ -47,6 +48,19 @@
 - Tras resultados: revisar staging/diff/guardia, commit inicial Conventional
   Commit y push normal de rama actual, verificar hash remoto.
 - Propuesta: `chore: import FinControl project through phase 10`.
+
+## Publicación verificada
+
+- Commit inicial **ce9ab9d**, `chore: import FinControl project through phase 10`,
+  659archivos. Push normal --set-upstream origin feature/f10-receipt-review:
+  **correcto**, rama nueva y seguimiento configurado.
+- `git ls-remote origin refs/heads/feature/f10-receipt-review` coincide con
+  el hash completo local; `git status --short` vacío después de publicar.
+- [Código publicado](https://github.com/luis149/FindControl/tree/feature/f10-receipt-review).
+  Sin main/forcepush/merge/PR ni despliegue. No afirmar ejecución de Actions:
+  workflow actual se activa por PR o push a main, no por este push de feature.
+- Este informe y el seguimiento se actualizan en commit documental separado
+  `docs: record verified initial GitHub upload`, bajo la misma autorización.
 
 ## Límites funcionales
 

@@ -1,11 +1,14 @@
 # Handoff — FinControl
 
-## DEC-085 — Publicación inicial autorizada, en preparación
+## DEC-085 — Publicación inicial verificada
 - Usuario entrega origin https://github.com/luis149/FindControl.git y ordena
   subir todo proyecto. Local sin commits/remoto vacío; conservar rama
   feature/f10-receipt-review, no main/forcepush/merge.
-- [Informe](test-results/github-initial-upload.md): guardia658/0, exclusiones
-  privadas respetadas; pruebas backend/frontend en curso. Commit/push aún pendientes.
+- [Informe](test-results/github-initial-upload.md):659archivos publicados,
+  commitce9ab9d, push normal y hash remoto confirmado, seguimientoorigin configurado.
+  Guardia659/0,238backend/154frontend/6guardiaPASS/linttypecheckPASS.
+  Staging/workingtree vacíos tras primerpush; actualización de seguimiento en
+  commit documental separado. Sin main/merge/PR/forcepush ni Actions acreditado.
 - No nuevas aprobaciones9/10/despliegues/APK. Cuenta/env/datos/evidencias intactos.
 
 ## Vigente DEC-084 — Fallo de conexión: reverseUSB ausente
