@@ -1,0 +1,63 @@
+{
+  "name": "fincontrol-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API local y herramientas de pruebas de FinControl.",
+  "engines": {
+    "node": ">=22.23.5 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "docs:openapi": "npm run build && node operations/generate-openapi.mjs",
+    "docs:openapi:check": "npm run build && node operations/generate-openapi.mjs --check",
+    "lint": "eslint src",
+    "start": "node --env-file=.env dist/server.js",
+    "config:check": "npm run build && node --env-file=.env operations/check-config.mjs",
+    "test": "npm run build && node --test tests/config-portability.test.mjs tests/design.test.mjs tests/runner.test.mjs tests/api.test.mjs tests/operations.test.mjs tests/security.test.mjs tests/auth-foundation.test.mjs tests/auth-api.test.mjs tests/auth-recovery.test.mjs tests/manual-review.test.mjs tests/openapi.test.mjs tests/ledger-values.test.mjs tests/ledger-api.test.mjs tests/ledger-trial.test.mjs tests/mobile-ledger-network.test.mjs tests/planning-values.test.mjs tests/planning-api.test.mjs tests/planning-trial.test.mjs tests/mobile-planning-network.test.mjs tests/report-values.test.mjs tests/reports-api.test.mjs tests/reports-trial.test.mjs tests/mobile-reports-network.test.mjs tests/reports-recovery-99c578.test.mjs",
+    "test:design": "node --test tests/design.test.mjs",
+    "test:db:runner": "node tests/migration-runner.mjs",
+    "test:db:base": "npm run build && node tests/api-database.mjs",
+    "test:db:auth": "npm run build && node operations/verify-phase05-auth.mjs --confirm-test-auth-commit-cleanup",
+    "test:db:reset": "npm run build && node operations/verify-phase05-auth.mjs --confirm-test-reset-smtp-commit-cleanup",
+    "test:db:ledger": "npm run build && node operations/verify-phase07-ledger.mjs --confirm-test-ledger-commit-own-cleanup",
+    "test:db:planning": "npm run build && node operations/verify-phase08-planning.mjs --confirm-test-planning-commit-own-cleanup",
+    "test:db:reports": "npm run build && node operations/verify-phase09-reports.mjs --confirm-test-reports-commit-own-cleanup",
+    "test:mobile:ledger": "npm run build && node operations/verify-mobile-ledger-network.mjs --confirm-test-mobile-ledger-https-own-cleanup",
+    "test:mobile:planning": "npm run build && node operations/verify-mobile-planning-network.mjs --confirm-test-mobile-planning-human-own-cleanup",
+    "test:mobile:reports": "npm run build && node operations/verify-mobile-reports-network.mjs --confirm-test-mobile-reports-https-own-cleanup",
+    "test:smtp:local": "npm run build && node operations/verify-local-recovery.mjs",
+    "review:auth": "npm run build && node operations/start-auth-review.mjs --confirm-test-human-review-and-own-cleanup",
+    "test:review:browser": "node operations/check-review-browser.mjs",
+    "ops:prepare": "node operations/prepare-local.mjs",
+    "ops:verify-development": "node operations/verify-development.mjs",
+    "ops:verify-development-schema": "npm run build && node operations/verify-development-schema.mjs",
+    "test:db:phase04": "npm run build && node operations/verify-phase04-database.mjs --confirm-test-migrate-backup-restore-cleanup",
+    "test:runtime:local": "npm run build && node operations/verify-runtime-lifecycle.mjs",
+    "test:tls:local": "npm run build && node operations/verify-local-tls.mjs"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/helmet": "13.2.0",
+    "@fastify/rate-limit": "11.3.0",
+    "@node-rs/argon2": "2.2.2",
+    "fastify": "5.12.8",
+    "nodemailer": "10.6.1",
+    "pg": "8.23.1",
+    "smtp-server": "3.21.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "eslint": "10.16.0",
+    "node-pg-migrate": "9.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "overrides": {
+    "node-pg-migrate": {
+      "glob": "14.0.6"
+    }
+  }
+}

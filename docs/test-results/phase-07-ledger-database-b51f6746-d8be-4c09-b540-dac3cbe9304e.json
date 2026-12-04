@@ -1,0 +1,24 @@
+{
+  "status": "BLOQUEADA",
+  "stage": "migration",
+  "database": "fincontrol_test",
+  "real_postgres": true,
+  "real_auth_argon2": true,
+  "real_financial_repository": true,
+  "api_transport": "Fastify inject real; sin socket HTTPS ni Android",
+  "balance_transport": "Método interno real del repositorio con identidad autenticada; no endpoint nuevo",
+  "budget_fixtures": "SQL parametrizado mediante rol app limitado, solo datos ficticios; no API presupuestos de fase8",
+  "migration_committed": true,
+  "synthetic_data_committed": false,
+  "own_objects_removed": false,
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "credentials_modified": false,
+  "failure_preserves_state": true,
+  "checks": [
+    "preflight_empty_test_identity_markers_loopback_limited_roles"
+  ],
+  "failure_code": "PHASE07_LEDGER_CHECK_FAILED",
+  "sqlstate": "42501",
+  "checked_at": "2026-12-01T13:56:23.319Z"
+}

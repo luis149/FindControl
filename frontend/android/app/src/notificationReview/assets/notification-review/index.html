@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>FinControl · Prueba de avisos</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header><h1>FinControl</h1><p>Prueba aislada de notificaciones</p></header>
+  <main>
+    <p>Esta app es independiente: no abre tu cuenta ni usa internet. Prueba el mismo plugin de avisos de FinControl, con datos ficticios.</p>
+    <p id="state" role="status">Preparando…</p>
+    <ol>
+      <li><button id="prepare" disabled>1. Permitir notificaciones</button>Concede el permiso si Android lo solicita.</li>
+      <li><button id="block" disabled>2. Abrir canal para bloquearlo</button>Desactiva «Alertas de presupuesto» y vuelve con Atrás. No desactives todas las notificaciones.</li>
+      <li><button id="verify" disabled>3. Comprobar bloqueo</button>No debería aparecer ningún aviso.</li>
+      <li><button id="restore" disabled>4. Abrir canal para reactivarlo</button>Activa el canal y vuelve con Atrás.</li>
+      <li><button id="deliver" disabled>5. Emitir aviso de prueba</button>Comprueba también el aviso en la cortina de notificaciones, sin descartarlo.</li>
+      <li><button id="repeat" disabled>6. Comprobar que no se duplica</button>El mismo evento no debe generar un segundo aviso.</li>
+      <li><button id="cleanup" disabled>7. Retirar aviso y terminar</button>Solo retira el aviso y marcador de esta revisión.</li>
+    </ol>
+    <h2>Resultado técnico</h2>
+    <pre id="report">PENDIENTE: todavía no hay evidencia de ejecución.</pre>
+    <p>Envía una captura de este resultado al asistente. Si cierras la app antes de terminar, la revisión quedará incompleta. Puedes desinstalar únicamente «FinControl · Prueba de avisos» después.</p>
+  </main>
+  <script src="review.js"></script>
+</body>
+</html>

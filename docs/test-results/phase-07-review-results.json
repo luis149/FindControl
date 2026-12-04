@@ -1,0 +1,100 @@
+{
+  "decision": "DEC-049",
+  "status": "EN_REVISION",
+  "phase_approval": "PENDIENTE",
+  "physical_android": true,
+  "real_Angular": true,
+  "api_mocked": true,
+  "database_used": false,
+  "owner_session_used": false,
+  "production_MainActivity_opened": false,
+  "installation": {
+    "streaming_attempt_failed_without_reason": true,
+    "non_streaming_replace_app": "Success",
+    "non_streaming_replace_test": "Success",
+    "test_update_returned_255_after_transfer": true,
+    "update_verified_without_reinstall_by_matching_sha256": "6f53426a2c298750c3b275e63f3e3780a055e64354425156aadcf0d909e09f8e",
+    "later_test_only_updates": "Success",
+    "uninstall_or_clear_data": false
+  },
+  "runs": [
+    {
+      "id": "83487678-e56a-409e-a231-24d2e555a6bb",
+      "outcome": "FAIL",
+      "seconds": 9.578,
+      "reason": "REVIEW_NATIVE_BUTTON_Cancelar",
+      "partial_capture": "phase-07-mobile-ledger-83487678-e56a-409e-a231-24d2e555a6bb/empty.png"
+    },
+    {
+      "id": "5fc25a13-0d5a-4477-aaa9-df8ef2779a51",
+      "outcome": "PASS",
+      "seconds": 6.279,
+      "limit": "Canvas capture distorted header; early zoom assertions did not wait for reflow."
+    },
+    {
+      "id": "020b35cf-7ba4-4aa1-8eb2-6015812c618a",
+      "outcome": "PASS",
+      "seconds": 6.325,
+      "limit": "PixelCopy fixed header capture but form image showed previous text scale before reflow."
+    },
+    {
+      "id": "8f7efef7-dfd5-40ba-944f-7a79e6a19b6a",
+      "outcome": "FAIL",
+      "seconds": 15.198,
+      "reason": "Timeout waiting for heading height to return to original after reducing textZoom.",
+      "passed": "Native cancel/confirm, pagination, validation, growth at200 and save-button reachability.",
+      "partial_captures": ["empty.png", "form.png"]
+    },
+    {
+      "id": "8ed4680f-ec00-490e-8fb8-2f12c79392f5",
+      "outcome": "PASS",
+      "tests": 1,
+      "seconds": 5.948,
+      "final": true,
+      "checks": [
+        "native_cancel_preserves_65_rows_zero_writes",
+        "native_confirm_removes_only_one_row",
+        "pages_30_60_65_unique_order",
+        "expense_filter_33_and_search_one",
+        "heading_and_error_focus",
+        "labels_and_control_heights_at_least48CSSpx",
+        "local_textZoom200_waits_for_actual_heading_growth",
+        "no_document_horizontal_overflow",
+        "save_button_reachable_by_scroll_above_tabs",
+        "loading_read_error_and_retry_without_new_write",
+        "category_heading_focus",
+        "PixelCopy_only_owned_WebView_rectangle"
+      ],
+      "captures": "phase-07-mobile-ledger-8ed4680f-ec00-490e-8fb8-2f12c79392f5",
+      "own_phone_capture_copies_removed": true
+    }
+  ],
+  "human_TalkBack": {
+    "enabled_by_owner": "esta activo",
+    "result": "Todo lo indicado funciona",
+    "confirmed": ["control_names", "form_heading_and_field_labels", "amount_zero_error_announcement", "return_button_reachable"],
+    "owner_confirmed_exit": "Sí, revisión cerrada",
+    "session": "sh_23315a05e001C8KPtzp03El6qn",
+    "native_confirmations_enabled_for_manual_review": true,
+    "junit_pass_claimed": false,
+    "termination": "After owner exit, remaining owned instrumentation PID15862 was verified and sent TERM. Runner reported Process crashed due intentional termination; not presented as product failure or JUnit PASS.",
+    "TalkBack_disabled_by_agent": false
+  },
+  "validation": {
+    "frontend_tests": "61/61 PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build_sync": "PASS",
+    "final_android_verify": "PASS53s",
+    "android_lint_errors": 0,
+    "android_lint_warnings": 17,
+    "JVM_tasks_final_pass": "UP-TO-DATE; six cases executed in earlier verify",
+    "backend_tests": "Previous142/142 preserved; not rerun because backend unchanged"
+  },
+  "limits": [
+    "API transport is explicitly mocked; previous real HTTPS/PostgreSQL evidence remains separate.",
+    "Not a comprehensive WCAG audit or MainActivity/SystemBars/Keystore flow test.",
+    "Global font settings, permissions and security settings were not modified by agent.",
+    "Human final phase approval and independent review are not replaced by test results."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "462cbe5b-9686-45ad-885f-7fe46ccbeaed",
+  "phase": 8,
+  "decision": "DEC-057",
+  "database": "fincontrol_test",
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "real_https": true,
+  "real_postgres": true,
+  "api_mocked": false,
+  "session_storage": "explicit_debug_RAM_double_no_SessionVault",
+  "native_alerts": "real_BudgetAlertsPlugin",
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "permissions_granted_by_agent": false,
+  "migration_committed": true,
+  "own_objects_removed": true,
+  "failure_preserves_sql_state": true,
+  "checks": [
+    "phone_ready_no_existing_instrumentation_mapping_listener_or_private_fixtures",
+    "empty_test_markers_limited_roles_exclusive",
+    "real_https_postgres_auth_two_synthetic_users_and_anonymous_denied",
+    "Android_Angular_real_forms_HTTPS_Postgres_same_key_retry_and_native_plugin",
+    "real_final_exact_budget_goal_balance_preferences_A_B_isolation_and_no_duplicate_alerts",
+    "locked_owned_schema_seeds_inventory_exact_counts_history_tokens_snapshot_cleanup_test_empty"
+  ],
+  "initial_inventory_hash": "089663daa81ead980d2c38e2f4a82b406de704d453849d72883af3bac62b0d9d",
+  "initial_seed_hash": "a56ddcdf990e22f6e45642691e28df12d1ca3ce3a5c9326bee4314e0b2fba449",
+  "real_response_interrupted_after_commit": true,
+  "android_diagnostic": [
+    "HUMAN_PLANNING_REVIEW"
+  ],
+  "android_failure_locations": [],
+  "android_seconds": 519.212,
+  "planning_angular_https_postgres_ui_passed": true,
+  "planning_angular_native_alerts_passed": true,
+  "human_review_finished": true,
+  "own_native_cleanup_verified": true,
+  "android_junit_passed": true,
+  "final_budget": {
+    "amount": "100.00",
+    "spent": "100.00"
+  },
+  "final_goal": {
+    "target": "200.00",
+    "accumulated": "240.00",
+    "percentage": "120.00"
+  },
+  "final_balance": "-100.00",
+  "same_key_replay_verified": true,
+  "api_closed": true,
+  "reverse_removed": true,
+  "final_test_empty_verified": true,
+  "private_synthetic_fixtures_removed": true,
+  "checked_at": "2026-12-02T07:16:02.522Z"
+}

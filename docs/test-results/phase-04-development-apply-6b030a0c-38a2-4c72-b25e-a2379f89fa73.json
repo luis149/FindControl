@@ -1,0 +1,10 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_dev",
+  "persistent_migration_completed": true,
+  "grants_committed": true,
+  "test_database_modified": false,
+  "admin_connection_attempted": false,
+  "checked_at": "2026-11-27T20:43:41.810Z"
+}

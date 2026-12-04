@@ -1,0 +1,33 @@
+{
+  "id": "23817845-36f3-4b33-b8ce-5d01baffbc9c",
+  "status": "BLOQUEADA",
+  "real_desktop_browser": true,
+  "android_tested": false,
+  "angular_rendered": false,
+  "fixture_synthetic": true,
+  "existing_user_profile_used": false,
+  "api_or_account_used": false,
+  "csp_disabled": false,
+  "cases": [
+    {
+      "name": "baseline",
+      "result": "error",
+      "violation": "img-src",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "name": "fixed",
+      "result": "load",
+      "violation": "none",
+      "width": 720,
+      "height": 960
+    },
+    {
+      "name": "revoked",
+      "violation": "none",
+      "width": 0,
+      "height": 0
+    }
+  ]
+}

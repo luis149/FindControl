@@ -1,0 +1,143 @@
+{
+  "phase": 7,
+  "decision": "DEC-046",
+  "trial": "1f2eb6ef-fe27-4594-afa1-c0a36d454c35",
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_test",
+  "physical_android": true,
+  "real_https": true,
+  "real_postgres": true,
+  "api_mocked": false,
+  "native_session_used": false,
+  "production_MainActivity_opened": false,
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "credentials_modified": false,
+  "migration_committed": true,
+  "own_objects_removed": true,
+  "failure_preserves_sql_state": true,
+  "checks": [
+    "phone_unlocked_no_mapping_fixture_or_listener_collision",
+    "test_empty_identity_markers_limited_roles_exclusive",
+    "real_https_ca_hostname_validation_and_limited_postgres_ready",
+    "HTTPS_A_B_anonymous_isolation_and_global_categories",
+    "physical_Angular_native_fetch_forms_real_HTTPS_Postgres_passed",
+    "real_response_loss_after_COMMIT_same_key_replay_no_duplicate",
+    "CRUD_edit_delete_filters_category_create_rename_reassign_delete",
+    "Postgres_exact_balance_sequence_80_05_70_00_68_99_100_10",
+    "final_HTTPS_A_B_state_isolated_categories_clean_logs_no_secrets",
+    "locked_exact_fixture_IDs_counts_owners_history_tokens_seeds_inventory_own_cleanup_test_empty",
+    "temporary_HTTPS_listener_absent_after_shutdown"
+  ],
+  "initial_inventory_hash": "6373ce0128a4d5cec1e652a2a0fd508eb0ee205d9949fff92c5f6b8bbfe16304",
+  "initial_seed_hash": "6e2606325f89202e5d612579f3c9851c9d4228a7916f376b3caa3b949b174cbd",
+  "synthetic_users_committed": true,
+  "real_response_destroyed_after_commit": true,
+  "android_diagnostic": [],
+  "android_failure_locations": [],
+  "android_seconds": 5.507,
+  "android_replay_mode": "not_observed",
+  "balance_audit": [
+    {
+      "method": "POST",
+      "resource": "transactions",
+      "income": "0.00",
+      "expense": "0.00",
+      "balance": "0.00"
+    },
+    {
+      "method": "POST",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "0.00",
+      "balance": "100.10"
+    },
+    {
+      "method": "POST",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "20.05",
+      "balance": "80.05"
+    },
+    {
+      "method": "POST",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "20.05",
+      "balance": "80.05"
+    },
+    {
+      "method": "PATCH",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "30.10",
+      "balance": "70.00"
+    },
+    {
+      "method": "POST",
+      "resource": "categories",
+      "income": "100.10",
+      "expense": "30.10",
+      "balance": "70.00"
+    },
+    {
+      "method": "POST",
+      "resource": "categories",
+      "income": "100.10",
+      "expense": "30.10",
+      "balance": "70.00"
+    },
+    {
+      "method": "POST",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "31.11",
+      "balance": "68.99"
+    },
+    {
+      "method": "PATCH",
+      "resource": "categories",
+      "income": "100.10",
+      "expense": "31.11",
+      "balance": "68.99"
+    },
+    {
+      "method": "POST",
+      "resource": "categories",
+      "income": "100.10",
+      "expense": "31.11",
+      "balance": "68.99"
+    },
+    {
+      "method": "DELETE",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "30.10",
+      "balance": "70.00"
+    },
+    {
+      "method": "DELETE",
+      "resource": "categories",
+      "income": "100.10",
+      "expense": "30.10",
+      "balance": "70.00"
+    },
+    {
+      "method": "DELETE",
+      "resource": "transactions",
+      "income": "100.10",
+      "expense": "0.00",
+      "balance": "100.10"
+    }
+  ],
+  "api_closed": true,
+  "reverse_removed": true,
+  "final_test_empty_verified": true,
+  "same_key_replay_observed": true,
+  "observed_unique_keys": 8,
+  "observed_unique_movement_creates": 4,
+  "observed_unique_movement_deletes": 2,
+  "private_synthetic_fixture_removed": true,
+  "checked_at": "2026-12-01T15:45:11.933Z"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "EN_REVISION",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v22.23.5",
+  "cpu_model": "Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz",
+  "logical_cpu_count": 4,
+  "memory_mib": 8108,
+  "dependency": "@node-rs/argon2@2.2.2",
+  "policy": {
+    "minCodePoints": 15,
+    "maxCodePoints": 128,
+    "maxBytes": 512,
+    "memoryKiB": 65536,
+    "iterations": 3,
+    "parallelism": 1,
+    "saltBytes": 16,
+    "outputBytes": 32
+  },
+  "real_native_hash": true,
+  "hash": {
+    "count": 8,
+    "median_ms": 218.65,
+    "max_ms": 353.82
+  },
+  "verify": {
+    "count": 8,
+    "median_ms": 271.89,
+    "max_ms": 353.03
+  },
+  "synthetic_only": true,
+  "database_accessed": false,
+  "api_auth_enabled": false,
+  "limitation": "Microensayo secuencial de 8 muestras tras calentamiento; no p95 bajo carga ni prueba API/BD.",
+  "checked_at": "2026-11-27T23:52:11.474Z"
+}

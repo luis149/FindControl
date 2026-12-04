@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ensayo aislado de avisos</title>
+  <style>
+    body { margin:0; padding:32px 24px; font:18px system-ui,sans-serif; color:#0f172a; background:#f8fafc; }
+    h1 { color:#064e3b; font-size:26px; } p { line-height:1.6; }
+    button { min-height:56px; width:100%; font:inherit; padding:14px; margin:12px 0; border:0; border-radius:12px; color:white; background:#166534; }
+    button:disabled { opacity:.5; } :focus-visible { outline:3px solid #1d4ed8; outline-offset:4px; }
+    #state { padding:16px; border:1px solid #94a3b8; border-radius:12px; }
+  </style>
+</head>
+<body>
+  <h1>Prueba aislada de notificaciones</h1>
+  <p>No se abrirá tu cuenta. Esta pantalla solo usa el plugin de avisos de FinControl, sin conexión a la API ni datos financieros.</p>
+  <p id="state" role="status">Preparando comprobaciones…</p>
+  <button id="request" type="button" disabled>Solicitar permiso a Android</button>
+  <p>Al conceder el permiso, la prueba enviará un aviso genérico y comprobará que no se repite. Al terminar retirará sus avisos ficticios.</p>
+  <p>Puedes denegar el permiso: no se forzará ni se cambiarán ajustes del sistema.</p>
+  <script src="review.js"></script>
+</body>
+</html>

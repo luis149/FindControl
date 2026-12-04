@@ -1,0 +1,94 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+android {
+    namespace = "ec.fincontrol.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "ec.fincontrol.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    signingConfigs {
+        debug {
+            // Firma SOLO de depuración, aislada del perfil/global y no versionada.
+            storeFile file('../../.tools/android-debug.keystore')
+            storeType 'PKCS12'
+        }
+    }
+    buildTypes {
+        notificationReview {
+            initWith debug
+            applicationIdSuffix ".notificationreview"
+            versionNameSuffix "-notification-review"
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
+        reportsReview {
+            initWith debug
+            applicationIdSuffix ".reportsreview"
+            versionNameSuffix "-reports-review"
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
+        receiptReview {
+            initWith debug
+            applicationIdSuffix ".receiptreview"
+            versionNameSuffix "-receipt-review"
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
+    }
+    sourceSets {
+        receiptReview.assets.srcDir file('../../.tools/receipt-review-assets')
+    }
+    lint {
+        // Stacktrace AGP9.4.1: SarifReporter.computeContext falla.
+        // Se conservan análisis, severidades e informes HTML/XML/texto.
+        htmlReport true
+        textReport true
+        xmlReport true
+        sarifReport false
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

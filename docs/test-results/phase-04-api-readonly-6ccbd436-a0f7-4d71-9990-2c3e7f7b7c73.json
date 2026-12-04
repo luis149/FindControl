@@ -1,0 +1,13 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "read_only": true,
+  "real_postgres": true,
+  "http_inject": true,
+  "real_https": false,
+  "liveness_status": 200,
+  "readiness_status": 503,
+  "private_status": 401,
+  "schema_still_absent": true,
+  "checked_at": "2026-11-27T19:47:05.579Z"
+}

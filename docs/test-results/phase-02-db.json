@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-11-27T05:11:19.843Z",
+  "status": "BLOQUEADA",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "roles_created": false,
+  "database_created": false,
+  "schema_constraints_passed": false,
+  "rollback_verified": false,
+  "application_authenticated": false,
+  "application_ddl_denied": false,
+  "credentials": "backend/.env.test.dpapi (Windows DPAPI; sin contraseña administrativa)",
+  "limitation": "No prueba API, A/B/anónimo ni runner node-pg-migrate.",
+  "stage": "preflight",
+  "error": "preflight: psql no completó la operación (salida 2). No reintentar sin revisar el informe.",
+  "finished_at": "2026-11-27T05:11:44.935Z"
+}

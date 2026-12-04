@@ -1,0 +1,12 @@
+{
+  "status": "EN_REVISION",
+  "failed_run": "5435fa39-8f22-4190-af62-bb807e6dda0c",
+  "database": "fincontrol_test",
+  "decision": "DEC-047",
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "own_objects_removed": true,
+  "failure_preserves_state": true,
+  "final_test_empty_verified": true,
+  "checked_at": "2026-12-01T15:44:30.030Z"
+}

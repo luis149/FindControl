@@ -1,0 +1,22 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "real_smtp_tls": true,
+  "real_https": true,
+  "database": "explicit in-memory double; no PostgreSQL access",
+  "real_email_sent": false,
+  "external_smtp_or_dns": false,
+  "private_config_modified": false,
+  "android_modified": false,
+  "checks": [
+    "SMTP_TLS_trusted_CA_and_negative_chain_hostname",
+    "HTTPS_request_received_real_SMTP_message_link_fragment",
+    "HTTPS_confirm_hash_and_single_use_in_explicit_database_double",
+    "SMTP_external_recipient_oversize_and_capacity_rejected",
+    "no_tokens_passwords_or_email_in_operational_logs",
+    "HTTPS_SMTP_closed_and_ports_refuse_connections"
+  ],
+  "listeners_closed": true,
+  "capture_memory_cleared": true,
+  "checked_at": "2026-11-30T22:07:39.907Z"
+}

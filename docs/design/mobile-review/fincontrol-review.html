@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G0Jy51Yo81BOEd8WlvfULdp0Yo6tMsQe5cGJRWyjnYM='; style-src 'sha256-bG5weF2z7htXNj927JQsu1xyg26Mt5OnnA7NQ8JzXyc='; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>FinControl · Prototipo de diseño</title>
+<style>:root {
+  color-scheme: light;
+  --forest: #064e3b;
+  --primary: #166534;
+  --income: #15803d;
+  --expense: #b91c1c;
+  --text: #0f172a;
+  --muted: #475569;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --line: #cbd5e1;
+  --income-soft: #e9f7ee;
+  --expense-soft: #fef0f0;
+  --orange: #9a3412;
+  --blue: #1d4ed8;
+  --purple: #7e22ce;
+  --yellow: #854d0e;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --radius: 16px;
+  --shadow: 0 4px 18px #0f172a08;
+  --touch: 48px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #eaf2ee; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+button, input, select, textarea { font: inherit; }
+button, input, select { min-height: var(--touch); }
+button { cursor: pointer; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 10px 14px; }
+button:hover { background: #edf5ef; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+button.primary { background: var(--primary); border-color: var(--primary); color: white; font-weight: 650; }
+button.danger { color: var(--expense); border-color: var(--expense); }
+input, select, textarea { width: 100%; border: 1px solid #64748b; border-radius: 10px; background: white; color: var(--text); padding: 10px 12px; }
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 24px; line-height: 1.3; } h2 { font-size: 19px; } h3 { font-size: 16px; }
+small, .muted { color: var(--muted); } small { font-size: 13px; }
+.demo-banner { background: #fff7df; color: #713f12; text-align: center; font-size: 12px; font-weight: 700; padding: 8px; }
+.app { max-width: 440px; margin: auto; background: var(--background); min-height: 85vh; box-shadow: 0 0 60px #064e3b0d; }
+.app-header { background: var(--forest); color: white; padding: max(16px, env(safe-area-inset-top)) 20px 24px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.brand { display: flex; gap: 8px; align-items: center; font-size: 19px; font-weight: 750; }
+.brand img { background: white; border-radius: 9px; padding: 3px; }
+.header-button { color: white; background: transparent; border-color: #a4c7b8; min-width: 48px; }
+.heading { grid-column: 1 / -1; padding-top: 16px; }
+.heading p { font-size: 13px; padding-bottom: 4px; }
+main { padding: 16px 16px 24px; min-height: 560px; }
+.stack { display: grid; gap: 16px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border: 1px solid #e2e8f0; }
+.balance { background: var(--primary); color: white; border: none; }
+.balance button { background: transparent; color: white; border-color: #a4c7b8; }
+.balance .amount { font-size: 32px; font-weight: 750; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.row > :first-child { min-width: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.income { color: var(--income); } .expense { color: var(--expense); }
+.income-card { background: var(--income-soft); } .expense-card { background: var(--expense-soft); }
+.metric { font-size: 22px; font-weight: 750; }
+.section-title { margin-bottom: 12px; }
+.chart { display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 16px; }
+.donut { width: 108px; height: 108px; border-radius: 50%; background: conic-gradient(var(--primary) 0 32%, var(--blue) 32% 56%, var(--orange) 56% 72%, var(--purple) 72% 82%, var(--yellow) 82%); position: relative; }
+.donut::after { content: ""; position: absolute; inset: 24px; border-radius: 50%; background: white; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.legend li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.trend { display: flex; gap: 12px; align-items: end; height: 100px; margin: 12px 0; }
+.trend span { flex: 1; background: #166534; border-radius: 6px 6px 0 0; }
+.trend span:nth-child(1) { height: 42%; }.trend span:nth-child(2) { height: 65%; }.trend span:nth-child(3) { height: 56%; }.trend span:nth-child(4) { height: 82%; }
+.movement { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+.movement:last-child { border-bottom: none; }
+.movement button { border: none; padding: 0; text-align: left; min-height: 48px; }
+.movement strong { display: block; font-size: 14px; }
+.movement small { display: block; }
+.movement .money { text-align: right; white-space: nowrap; font-weight: 700; font-size: 14px; }
+.badge { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #ffedd5; color: var(--orange); font-weight: 700; }
+.badge.income { background: #dcfce7; color: var(--income); }
+.filters { display: flex; gap: 4px; margin: 12px 0; }
+.filters button { flex: 1; padding: 8px; font-size: 14px; }
+.filters [aria-pressed="true"] { background: var(--primary); color: white; border-color: var(--primary); }
+.group-title { margin: 18px 0 4px; color: var(--muted); font-size: 13px; }
+.add { display: block; margin: 16px 0 0 auto; }
+progress { width: 100%; height: 12px; accent-color: var(--primary); display: block; margin: 10px 0; border: none; border-radius: 8px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #e8eef1; } progress::-webkit-progress-value { background: var(--primary); border-radius: 8px; }
+.budget-card { border-left: 4px solid var(--primary); }
+.budget-card.warning { border-left-color: var(--expense); }
+.list-button { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 12px; }
+.list-button small { display: block; }
+.state { text-align: center; padding: 48px 16px; display: grid; gap: 16px; }
+.state-icon { font-size: 32px; color: var(--primary); }
+.state button { justify-self: center; }
+nav { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); background: white; border-top: 1px solid var(--line); padding: 4px 0 max(4px, env(safe-area-inset-bottom)); }
+nav button { border: none; border-radius: 0; padding: 8px 0; display: grid; place-items: center; min-height: 60px; color: var(--muted); font-size: 10px; gap: 4px; }
+nav svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+nav [aria-current="page"] { color: var(--primary); font-weight: 800; background: #edf7ef; }
+.demo-tools { max-width: 440px; margin: 16px auto; padding: 16px; background: white; border-radius: 12px; font-size: 14px; }
+summary { cursor: pointer; min-height: 48px; padding: 10px 0; }
+.demo-tools p { margin-top: 12px; color: var(--muted); }
+dialog { width: min(420px, calc(100% - 24px)); max-height: 85dvh; border: 1px solid var(--line); border-radius: 20px; padding: 20px; color: var(--text); }
+dialog::backdrop { background: #0f172a88; }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dialog-heading button { min-width: 48px; font-size: 24px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 20px; }
+.notice { background: #fff7df; color: #713f12; padding: 12px; border-radius: 10px; margin: 12px 0; }
+#form-feedback { color: var(--expense); margin-top: 12px; }
+.check { display: flex; gap: 12px; align-items: center; font-weight: 400; }
+.check input { width: 24px; min-width: 24px; min-height: 48px; margin: 0; accent-color: var(--primary); }
+button:disabled { cursor: not-allowed; color: var(--muted); background: #f1f5f9; }
+.dialog-tools { margin: 12px 0; font-size: 14px; }
+#dialog-fields { display: grid; gap: 8px; }
+.receipt-preview { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; background: var(--background); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 350px) { .chart { grid-template-columns: 1fr; }.donut { margin: auto; }.metric { font-size: 19px; } main { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+  <aside class="demo-banner">PROTOTIPO · Datos ficticios · Sin conexión a la API</aside>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA3MiI+CiAgPHBhdGggZmlsbD0iIzE2NjUzNCIgZD0iTTU3IDNDNDQgMTYgMTggNyA3IDMwLTMgNTEgMTEgNzAgMzEgNjkgNTUgNjggNjEgNDUgNTcgM1oiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTEgNTVDMTUgMzQgMzAgMjcgNDYgMjIiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQgNDdoNnYxM2gtNnptMTAtMTBoNnYyM2gtNnptMTAtOWg2djMyaC02eiIvPgo8L3N2Zz4K" alt="" width="32" height="36"><span>FinControl</span></div>
+      <button type="button" id="notifications" class="header-button" aria-label="Ver notificaciones de ejemplo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3ZM10 20h4M12 2v2"/></svg></button>
+      <div class="heading"><p id="greeting">Tu dinero, en buenas manos</p><h1 id="page-title" tabindex="-1">Inicio</h1></div>
+    </header>
+    <main id="main-content"></main>
+    <nav id="navigation" aria-label="Navegación principal"></nav>
+  </div>
+  <details class="demo-tools">
+    <summary>Herramientas del prototipo</summary>
+    <label for="demo-state">Estado de la pantalla</label>
+    <select id="demo-state">
+      <option value="ready">Con datos ficticios</option><option value="loading">Carga</option>
+      <option value="empty">Vacío</option><option value="error">Error</option><option value="offline">Sin conexión</option>
+    </select>
+    <p>Sin persistencia, correo, autenticación, IA ni operaciones financieras. No introduzcas datos reales.</p>
+  </details>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" data-close aria-label="Cerrar diálogo">×</button></div>
+      <details class="dialog-tools"><summary>Variantes de esta pantalla (diseño)</summary>
+        <label for="secondary-state">Estado de ejemplo</label>
+        <select id="secondary-state"><option value="ready">Con datos ficticios</option><option value="loading">Carga</option><option value="empty">Vacío</option><option value="error">Error</option><option value="offline">Sin conexión</option></select>
+      </details>
+      <section id="secondary-feedback" class="notice" role="status" hidden></section>
+      <div id="dialog-fields"></div>
+      <p id="form-feedback" role="alert"></p>
+      <div class="actions"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Simular confirmación</button></div>
+    </form>
+  </dialog>
+  <dialog id="discard" aria-labelledby="discard-title" aria-describedby="discard-message">
+    <h2 id="discard-title">¿Descartar cambios de ejemplo?</h2>
+    <p id="discard-message">Los campos editados se perderán. No se ha guardado información.</p>
+    <div class="actions"><button type="button" id="keep-editing" autofocus>Seguir editando</button><button type="button" class="danger" id="discard-changes">Descartar cambios</button></div>
+  </dialog>
+<script>// Validación UX de datos ficticios; nunca sustituye validación/autorización API.
+'use strict';
+function prototypeCents(value) {
+  if (!/^(?:0|[1-9]\d{0,11})(?:[.,]\d{1,2})?$/.test(value)) return null;
+  const [whole, decimal = ''] = value.replace(',', '.').split('.');
+  return BigInt(whole) * 100n + BigInt(decimal.padEnd(2, '0'));
+}
+function prototypeValidation(kind, values) {
+  if (Object.hasOwn(values, 'amount')) {
+    const cents = prototypeCents(values.amount.trim());
+    const zeroAllowed = kind === 'budget';
+    if (cents === null || (!zeroAllowed && cents === 0n)) {
+      return { field: 'amount', message: `Ingresa un monto ${zeroAllowed ? 'mayor o igual a cero' : 'positivo'}, con hasta dos decimales.` };
+    }
+    if (kind === 'withdrawal' && cents > prototypeCents(values.available)) {
+      return { field: 'amount', message: `No puedes retirar más del acumulado de ejemplo: $ ${values.available}.` };
+    }
+  }
+  if (values.from && values.to && values.from > values.to) {
+    return { field: 'to', message: 'La fecha final no puede ser anterior a la inicial.' };
+  }
+  if (['register', 'reset-password'].includes(kind)) {
+    const length = [...values.password].length;
+    if (length < 15 || length > 128) return { field: 'password', message: 'Usa entre 15 y 128 caracteres de ejemplo, sin recortes.' };
+    if (values.password !== values.confirmPassword) return { field: 'confirm-password', message: 'Las contraseñas de ejemplo no coinciden.' };
+  }
+  if (kind === 'delete-account' && values.confirmation !== 'ELIMINAR') {
+    return { field: 'confirmation', message: 'Escribe ELIMINAR para ensayar la confirmación explícita.' };
+  }
+  return null;
+}
+
+// Wireframes secundarios. Solo constantes sintéticas; ningún proveedor activo.
+'use strict';
+function optionSelect(id, label, options) {
+  return `<label for="${id}">${label}</label><select id="${id}" name="${id}">${options.map((option) => `<option>${option}</option>`).join('')}</select>`;
+}
+function checkbox(id, label, required = false) {
+  return `<label class="check"><input type="checkbox" id="${id}" ${required ? 'required' : ''}><span>${label}</span></label>`;
+}
+function secondaryDialogs() {
+  const period = `${field('from', 'Desde', 'date', '2026-11-01')}${field('to', 'Hasta', 'date', '2026-11-30')}`;
+  const passwordPair = `${field('password', 'Contraseña ficticia (15–128 caracteres)', 'password')}${field('confirm-password', 'Repite la contraseña ficticia', 'password')}`;
+  const sample = '<p class="notice">Ejemplo independiente. No altera el saldo ni los totales de Inicio.</p>';
+  return {
+    categories: ['Categorías', `${notice}<h3>Globales · Solo lectura</h3><p>Alimentación · Transporte · Educación · Entretenimiento · Salud · Vivienda · Compras · Trabajo · Otros</p><h3>Mis categorías ficticias</h3><div class="card"><p>Libros · Gasto · En uso</p><div class="actions"><button type="button" data-dialog="category-edit">Editar Libros</button><button type="button" data-dialog="category-delete">Eliminar Libros…</button></div></div><button type="button" class="primary list-button" data-dialog="category-create">Crear categoría propia</button>`],
+    'category-create': ['Nueva categoría propia', `${notice}${field('name', 'Nombre ficticio')}${optionSelect('category-type', 'Tipo', ['Gasto', 'Ingreso'])}<p>La app validará unicidad y pertenencia. Las globales no se modifican.</p>`],
+    'category-edit': ['Editar categoría propia', `${notice}${field('name', 'Nombre ficticio', 'text', 'Libros')}<p>Tipo: Gasto. En uso: no cambiar a ingreso si deja movimientos incompatibles.</p>`],
+    'category-delete': ['Reasignar antes de eliminar', `${notice}<p>Libros tiene movimientos. Elige una categoría de gasto compatible antes de ensayar su eliminación.</p>${optionSelect('replacement', 'Reasignar movimientos a', ['Educación', 'Otros'])}${checkbox('reassign-confirm', 'Entiendo que la app reasignará los movimientos y eliminará solo mi categoría.', true)}`],
+    profile: ['Datos y preferencias', `${notice}${field('name', 'Nombre ficticio', 'text', 'Alex')}${optionSelect('timezone', 'Zona horaria', ['America/Guayaquil', 'America/Lima'])}<p>Moneda: USD (única en MVP).</p>${optionSelect('alerts', 'Alertas de presupuesto', ['Activadas', 'Desactivadas'])}<p>Permiso del dispositivo: pendiente de solicitar en la app. Denegarlo no impedirá registrar movimientos.</p><button type="button" class="list-button" data-dialog="consent">Privacidad y consentimientos</button>`],
+    consent: ['Consentimientos · Diseño', `${notice}<p>IA y OCR permanecen desactivados. Estos controles describen consentimiento futuro, no habilitan proveedores.</p><label class="check"><input type="checkbox" disabled><span>Permitir análisis IA de agregados mínimos (no disponible)</span></label><label class="check"><input type="checkbox" disabled><span>Permitir extracción OCR de facturas (no disponible)</span></label><p>La app permitirá revocar consentimiento y explicará qué datos se envían antes de activarlo.</p>`],
+    reports: ['Reportes por periodo', `${notice}${period}${optionSelect('report-type', 'Tipo', ['Todos', 'Ingresos', 'Gastos'])}<section class="card"><h3>Muestra · Noviembre 2026</h3><p>Ingresos $850.00 · Gastos $364.50</p><p>Saldo general $485.50</p><p>Distribución: Vivienda 32%, Alimentación 24%, Transporte 16%, Ocio 10%, Otros 18%.</p><p>Tendencia ingresos: Ago $435 · Sep $670 · Oct $580 · Nov $850.</p></section><p>Los filtros son wireframes; no recalculan esta muestra.</p><button type="button" data-dialog="csv">Exportar CSV…</button><button type="button" data-dialog="pdf">PDF (fase 16B)</button>`],
+    csv: ['Revisar exportación CSV', `${notice}<p>Periodo de muestra: noviembre 2026, USD, America/Guayaquil. En la app el archivo contendrá únicamente movimientos del filtro, con protección contra fórmulas.</p>${checkbox('export-confirm', 'Entiendo que descargaré una copia privada bajo mi custodia.', true)}<p>No hay descarga real en este prototipo.</p>`],
+    privacy: ['Privacidad y datos', `${notice}<p>Exportación personal en JSON es distinta del CSV de reportes. Incluye datos de los módulos activos y excluye contraseñas, hashes, tokens y datos ajenos.</p><button type="button" class="list-button" data-dialog="personal-export">Revisar exportación personal JSON</button><button type="button" class="list-button" data-dialog="retention">Borrado y respaldos</button><button type="button" class="list-button" data-dialog="consent">Revisar consentimientos</button><button type="button" class="danger list-button" data-dialog="delete-account">Solicitar eliminación de cuenta…</button>`],
+    'personal-export': ['Exportación personal JSON', `${notice}<p>Perfil, preferencias, categorías propias, movimientos, presupuestos, metas, aportes y notificaciones existentes. Adjuntos requerirán paquete autenticado al estar disponibles.</p>${checkbox('personal-export-confirm', 'Entiendo que la copia descargada quedará bajo mi custodia.', true)}<p>La entrega real será autenticada, no por URL pública ni correo automático.</p>`],
+    retention: ['Borrado y respaldos', '<p>Política aprobada para implementar: reautenticación reciente (5 minutos), revocación de sesiones y datos activos borrados en un máximo de 24 horas con sistema disponible. Si no termina, acceso bloqueado y borrado pendiente, sin afirmar éxito.</p><p>Copias cifradas: retención máxima de 30 días; registro mínimo de supresión durante 31 días tras finalizar borrado para evitar reintroducción al restaurar. La computadora debe estar encendida. Las copias descargadas por el usuario no se borran desde el servidor.</p><p class="notice">Diseño técnico, no certificación legal ni borrado ejecutado.</p>'],
+    'delete-account': ['Confirmar eliminación de cuenta', `${notice}<p>En la app esta acción revocará todas las sesiones. Necesitarás confirmar tu identidad. No hay cuenta real en el prototipo.</p>${field('password', 'Reautenticación ficticia', 'password')}${field('confirmation', 'Escribe ELIMINAR (ejemplo)')}${checkbox('delete-confirm', 'He leído la política de datos activos y respaldos.', true)}<p>Si el proceso real queda pendiente, no se mostrará como completado.</p>`],
+    register: ['Crear cuenta', `${notice}${field('name', 'Nombre ficticio')}${field('email', 'Correo ficticio', 'email')}${passwordPair}${checkbox('terms', 'He leído el aviso de privacidad y las condiciones del prototipo de registro.', true)}<button type="button" data-dialog="retention">Consultar borrado y retención</button>`],
+    recovery: ['Recuperar acceso', `${notice}${field('email', 'Correo ficticio', 'email')}<p>Mensaje previsto: si el correo corresponde a una cuenta, recibirás instrucciones. No se envía correo aquí.</p><button type="button" class="list-button" data-dialog="reset-password">Ver formulario de nueva contraseña</button><button type="button" class="list-button" data-dialog="expired-link">Ver enlace usado o vencido</button>`],
+    'reset-password': ['Nueva contraseña · Diseño', `${notice}${passwordPair}<p>El enlace real será válido por 15 minutos, de un solo uso; el cambio revocará todas las sesiones. Este formulario no contiene enlace ni token.</p>`],
+    'expired-link': ['Enlace usado o vencido', '<p>Solicita un nuevo enlace para recuperar el acceso. No se ha cambiado tu contraseña.</p><button type="button" data-dialog="recovery">Volver a recuperación</button>'],
+    notifications: ['Notificaciones de ejemplo', `${notice}<section class="card"><h3>Presupuesto al 80%</h3><p>Vivienda: $120.00 / $150.00 · Noviembre 2026.</p></section><section class="card"><h3>Límite alcanzado · 100%</h3><p>Ejemplo separado, no incluido en Inicio.</p></section><section class="card"><h3>Presupuesto de $0 excedido</h3><p>Compras: $0.01. Sin porcentaje, una alerta por presupuesto/mes.</p></section><button type="button" data-dialog="profile">Configurar alertas (diseño)</button><p>No se ha pedido permiso ni generado push. La app identificará como histórica una alerta cuya superación ya se corrigió.</p>`],
+    ai: ['Asistente IA · Desactivado', `${notice}<section class="card"><h3>Tu asistente educativo</h3><p>Puedes consultar hábitos y conceptos. Las recomendaciones no garantizan resultados y nunca ejecutan acciones financieras.</p></section><h3>Sugerencias de conversación</h3><button type="button" class="list-button" data-dialog="ai-example">¿Qué es un fondo de emergencia?</button><button type="button" class="list-button" data-dialog="ai-example">¿Cómo organizar mis gastos?</button><label for="ai-question">Pregunta ficticia (vista previa)</label><textarea id="ai-question" rows="3" maxlength="2000" placeholder="No escribas información personal"></textarea><button type="button" disabled>Envío no disponible</button><button type="button" data-dialog="consent">Ver consentimiento requerido</button>`],
+    'ai-example': ['Conversación ilustrativa · Sin modelo', '<p><strong>Pregunta de ejemplo:</strong> ¿Qué es un fondo de emergencia?</p><section class="card"><p><strong>Texto editorial de muestra, no respuesta generada:</strong> es una reserva para gastos imprevistos. Su tamaño depende de tu situación.</p></section><p class="notice">No es asesoría financiera profesional ni se ha contactado IA. El proveedor necesita autorización y límites de coste.</p>'],
+    receipt: ['Facturas · OCR desactivado', `${notice}<p>1. Elegir origen → 2. Previsualizar → 3. Corregir → 4. Confirmar.</p><button type="button" disabled>Cámara no disponible</button><button type="button" disabled>Galería no disponible</button><section class="receipt-preview" aria-label="Comprobante ficticio de ejemplo"><h3>Comprobante sintético</h3><p>Comercio de ejemplo · 27 nov 2026</p><p>Total USD 42.30</p><small>No es documento fiscal ni imagen real.</small></section><button type="button" class="list-button" data-dialog="receipt-review">Revisar campos de ejemplo</button><button type="button" data-dialog="movement">Alternativa: registro manual</button>`],
+    'receipt-review': ['Revisar factura de ejemplo', `${notice}${field('merchant', 'Establecimiento ficticio', 'text', 'Comercio de ejemplo')}${field('date', 'Fecha', 'date', '2026-11-27')}${amountField('42.30')}${optionSelect('receipt-category', 'Categoría sugerida (editable)', ['Alimentación', 'Otros'])}<p>Posible duplicado: revisa fecha, comercio y total. Coincidir no implica fraude ni impide una compra legítima.</p>${checkbox('receipt-confirm', 'He revisado los campos; en la app solo confirmar creará un movimiento.', true)}`],
+    future: ['Funciones planificadas · RF17–25', `${notice}<p>Solo wireframes, no activación de funciones.</p>${[['accounts', 'Cuentas y transferencias'], ['recurring', 'Recurrencias'], ['debts', 'Deudas'], ['calendar', 'Calendario'], ['appearance', 'Tema oscuro y biometría'], ['pdf', 'Exportación PDF'], ['projection', 'Proyección de saldo'], ['offline-design', 'Sincronización offline']].map(([kind, title]) => `<button type="button" class="list-button" data-dialog="${kind}">${title} ›</button>`).join('')}`],
+    accounts: ['Cuentas y transferencias · Fase 16A', `${notice}<section class="card"><h3>Efectivo · Ejemplo futuro</h3><p>Saldo $100.00</p></section>${sample}${field('account-name', 'Nombre de cuenta ficticia')}${optionSelect('account-type', 'Tipo de cuenta', ['Efectivo', 'Banco', 'Tarjeta'])}<p>Transferencia futura: elegir origen, destino distinto, monto y fecha; operación atómica sin inflar ingresos/gastos. Sin conexión bancaria.</p>`],
+    recurring: ['Recurrencias · Fase 16A', `${notice}${field('name', 'Descripción ficticia', 'text', 'Internet')}${amountField('30.00')}${optionSelect('frequency', 'Frecuencia', ['Mensual', 'Semanal'])}${field('date', 'Próxima ocurrencia', 'date', '2026-12-01')}<p>Diseño: confirmar cada ocurrencia, pausar y reanudar; nunca duplicar al reintentar.</p>`],
+    debts: ['Deudas · Fase 16A', `${notice}${optionSelect('debt-direction', 'Tipo', ['Por pagar', 'Por cobrar'])}${field('name', 'Referencia ficticia')}${amountField('50.00')}${field('date', 'Vencimiento', 'date', '2026-12-15')}<p>Detalle futuro: principal, abonos y saldo pendiente; registrar abono vinculado a un solo movimiento.</p>`],
+    calendar: ['Calendario · Fase 16A', `${notice}<section class="card"><h3>Diciembre 2026 · Agenda ilustrativa</h3><p>01 dic · Internet · Por confirmar</p><p>15 dic · Deuda de ejemplo · Pendiente</p></section><p>Recordatorios locales requieren permiso y zona. Cambiar/cancelar vencimiento reprogramará el aviso. Tareas del servidor dependen de computadora encendida.</p>`],
+    appearance: ['Tema y biometría · Fase 16B', `${notice}<label for="theme">Tema (vista de opciones; no se aplica)</label><select id="theme"><option>Sistema</option><option>Claro</option><option>Oscuro</option></select><label class="check"><input type="checkbox" disabled><span>Biometría no disponible</span></label><p>La app probará contraste oscuro, bloqueo al volver del fondo y alternativa de acceso segura en teléfono físico. Sin biometría simulada.</p>`],
+    pdf: ['PDF · Fase 16B', `${notice}${period}<p>Vista previa planificada: periodo, USD, zona, totales y distribución propios. Compartir solo por acción explícita.</p><button type="button" disabled>Generar PDF no disponible</button>`],
+    projection: ['Proyección · Fase 16B', `${notice}<p>Saldo actual ficticio $485.50. Proyección de fin de mes no disponible: faltan recurrencias verificadas.</p><p>La vista real mostrará fecha de cálculo, supuestos, pendientes e incertidumbre; nunca una garantía de saldo.</p>`],
+    'offline-design': ['Offline · Fase 16C', `${notice}<p>MVP requiere conexión con la API: no se guardan movimientos sin red.</p><section class="card"><h3>Estados de cola futuros (solo texto)</h3><p>Pendiente → Enviando → Sincronizado</p><p>Conflicto → Revisar antes de resolver</p></section><p>Reinicio, idempotencia, aislamiento entre usuarios y limpieza al cerrar sesión se implementarán/prueban en fase 16C. Aquí no existe cola ni caché.</p>`],
+  };
+}
+
+// Prototipo desechable de fase 3; no es el frontend Angular de fase 6.
+// Datos sintéticos constantes: no red, almacenamiento ni credenciales.
+'use strict';
+const pages = ['Inicio', 'Movimientos', 'Presupuestos', 'Metas', 'Perfil'];
+const paths = [
+  'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',
+  'M4 6h16M4 12h16M4 18h16M6 4v4M18 10v4',
+  'M5 4h14v17H5zM8 2v4M16 2v4M8 10h8M8 14h5',
+  'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l9-9M16 3h5v5',
+  'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2Z',
+];
+const fixtures = [
+  { name: 'Supermercado', category: 'Alimentación', time: '10:24', amount: '42.30', type: 'expense', day: 'Hoy, 27 nov 2026', icon: 'A' },
+  { name: 'Salario', category: 'Trabajo', time: '08:15', amount: '850.00', type: 'income', day: 'Hoy, 27 nov 2026', icon: '↑' },
+  { name: 'Gasolina', category: 'Transporte', time: '17:32', amount: '25.00', type: 'expense', day: 'Ayer, 26 nov 2026', icon: 'T' },
+  { name: 'Restaurante', category: 'Alimentación', time: '13:20', amount: '18.50', type: 'expense', day: 'Ayer, 26 nov 2026', icon: 'A' },
+];
+const main = document.querySelector('main');
+const dialog = document.querySelector('#editor');
+let currentPage = 'Inicio';
+let currentState = 'ready';
+let filter = 'all';
+let search = '';
+let balanceHidden = false;
+let dialogKind = '';
+let returnFocus = null;
+let activeMovement = fixtures[0];
+let availableAmount = '250.00';
+let dirty = false;
+let pendingExit = null;
+const discard = document.querySelector('#discard');
+
+function announce(message) { document.querySelector('#announcement').textContent = message; }
+function movements(items) {
+  return items.map((item) => `<div class="movement">
+    <span class="badge ${item.type}">${item.icon}</span>
+    <button type="button" data-dialog="edit" data-fixture="${fixtures.indexOf(item)}" aria-label="Ver o editar ${item.name} de ejemplo"><strong>${item.name}</strong><small>${item.category}</small></button>
+    <div class="money ${item.type}">${item.type === 'income' ? '+' : '−'} $ ${item.amount}<small>${item.time}</small></div>
+  </div>`).join('');
+}
+function home() {
+  return `<div class="stack">
+    <section class="card balance" aria-label="Saldo general de ejemplo"><div class="row"><span>Saldo disponible</span><button type="button" id="hide-balance" aria-pressed="${balanceHidden}" aria-label="${balanceHidden ? 'Mostrar' : 'Ocultar'} importes">${balanceHidden ? 'Mostrar' : 'Ocultar'}</button></div>
+      <p class="amount">${balanceHidden ? '••••••' : '$ 485.50'}</p><p>Saldo general · USD</p></section>
+    <div class="pair"><section class="card income-card"><h2 class="income">↑ Ingresos</h2><p class="metric income">${balanceHidden ? '••••' : '$ 850.00'}</p><small>Noviembre 2026</small></section>
+    <section class="card expense-card"><h2 class="expense">↓ Gastos</h2><p class="metric expense">${balanceHidden ? '••••' : '$ 364.50'}</p><small>Noviembre 2026</small></section></div>
+    <section class="card"><h2 class="section-title">Resumen mensual</h2><div class="chart"><div class="donut" aria-hidden="true"></div><ul class="legend" aria-label="Distribución ficticia de gastos"><li>Vivienda <b>32%</b></li><li>Alimentación <b>24%</b></li><li>Transporte <b>16%</b></li><li>Ocio <b>10%</b></li><li>Otros <b>18%</b></li></ul></div></section>
+    <section class="card"><div class="row"><h2>Últimos movimientos</h2><button type="button" data-page="Movimientos">Ver todos</button></div>${balanceHidden ? '<p>Importes ocultos en Inicio.</p>' : movements(fixtures.slice(0, 3))}<small>Muestra parcial; el resumen incluye otros movimientos ficticios.</small></section>
+    <section class="card"><h2>Tendencia de ingresos</h2><div class="trend" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="muted">${balanceHidden ? 'Importes de tendencia ocultos.' : 'Ago $435 · Sep $670 · Oct $580 · Nov $850'}</p></section>
+    <div class="pair"><button type="button" data-page="Metas">Ver mis metas</button><button type="button" data-dialog="ai">Asistente IA</button></div>
+  </div>`;
+}
+function movementPage() {
+  return `<label for="search">Buscar movimientos</label><input id="search" type="search" placeholder="Descripción o categoría" autocomplete="off">
+    <div class="filters" aria-label="Tipo de movimiento">${[['all', 'Todos'], ['income', 'Ingresos'], ['expense', 'Gastos']].map(([value, label]) => `<button type="button" data-filter="${value}" aria-pressed="${filter === value}">${label}</button>`).join('')}</div>
+    <button type="button" data-dialog="filters">Fecha y categoría</button><div id="movement-list"></div>
+    <button type="button" class="primary add" data-dialog="movement">+ Añadir movimiento</button>`;
+}
+function updateMovementList() {
+  const items = fixtures.filter((item) => (filter === 'all' || filter === item.type)
+    && `${item.name} ${item.category}`.toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es')));
+  let day = '';
+  document.querySelector('#movement-list').innerHTML = items.map((item) => {
+    const title = item.day !== day ? `<h2 class="group-title">${item.day}</h2>` : '';
+    day = item.day;
+    return `${title}${movements([item])}`;
+  }).join('') || '<p class="card">No hay coincidencias en la muestra. Cambia los filtros.</p>';
+}
+function budgets() {
+  return `<div class="stack"><div class="row"><button type="button" data-dialog="month" aria-label="Mes anterior de ejemplo">‹</button><h2>Noviembre 2026</h2><button type="button" data-dialog="month" aria-label="Mes siguiente de ejemplo">›</button></div>
+    <section class="card"><h2>Gasto total del mes</h2><p class="metric">$ 364.50</p><p class="muted">de $ 600.00 · 61%</p><progress max="60000" value="36450" aria-label="Consumo del presupuesto general: 61%"></progress></section>
+    <h2>Categorías</h2>
+    ${[['Alimentación', '142.30', '200.00', '71', ''], ['Transporte', '58.20', '100.00', '58', ''], ['Vivienda', '120.00', '150.00', '80', 'warning']].map(([name, spent, limit, percent, style]) => `<section class="card budget-card ${style}"><h3>${name}</h3><p>$ ${spent} / $ ${limit} · ${percent}%</p><progress max="100" value="${percent}" aria-label="${name}: ${percent}% consumido"></progress>${style ? '<p class="expense">Aviso: alcanzaste el 80% del límite.</p>' : ''}</section>`).join('')}
+    <section class="card budget-card warning"><h3>Compras · Límite $ 0.00</h3><p>Gasto $ 0.01 · Límite cero excedido</p><small>Sin porcentaje: tu intención era no gastar.</small></section>
+    <section class="card budget-card"><h3>Caso independiente · Límite alcanzado</h3><p>$ 100.00 / $ 100.00 · 100%</p><progress max="100" value="100" aria-label="Ejemplo independiente: 100% consumido"></progress><p class="expense">Aviso: alcanzaste el 100% del límite.</p><small>No incluido en los totales de Inicio.</small></section>
+    <section class="card budget-card"><h3>Caso independiente · Sin gasto permitido</h3><p>Límite $ 0.00 · Gasto $ 0.00</p><small>Sin porcentaje ni alerta mientras no haya gasto.</small></section>
+    <button type="button" class="primary" data-dialog="budget">Crear presupuesto</button></div>`;
+}
+function goals() {
+  return `<div class="stack"><section class="card"><h2>Ahorro virtual total</h2><p class="metric income">$ 320.00</p><p>de $ 1800.00 · 18% (redondeado)</p><progress max="180000" value="32000" aria-label="Progreso conjunto de las dos metas principales: aproximadamente 18%"></progress><p class="muted">No cambia tu saldo financiero.</p></section><h2>Mis metas</h2>
+    ${[['Viaje a la playa', '250.00', '800.00', '31', '28 feb 2027'], ['Laptop nueva', '70.00', '1000.00', '7', '31 may 2027'], ['Ejemplo de sobreaporte', '250.00', '200.00', '125', 'Meta independiente de demostración']].map(([name, saved, target, percent, date], index) => `<section class="card"><h3>${name}</h3><p>$ ${saved} / $ ${target} · ${percent}%</p><progress max="100" value="${Math.min(Number(percent), 100)}" aria-label="${name}: ${percent}% del objetivo"></progress><small>${date}</small>${index === 2 ? '<p class="notice">Caso separado: no incluido en el total de $320.00. El sobreaporte está permitido.</p>' : ''}<div class="actions"><button type="button" data-dialog="contribution">Aportar</button><button type="button" data-dialog="withdrawal" data-available="${saved}">Retirar</button></div></section>`).join('')}
+    <button type="button" class="primary" data-dialog="goal">Crear meta</button></div>`;
+}
+function profile() {
+  return `<div class="stack"><section class="card"><h2>Hola, Alex</h2><p>Perfil de demostración</p><small>USD · America/Guayaquil</small></section>
+    <section class="card"><h2>Tu espacio</h2>${[
+      ['profile', 'Datos y preferencias', 'Nombre, zona horaria y notificaciones'],
+      ['categories', 'Categorías', 'Globales de solo lectura y personalizadas'],
+      ['reports', 'Reportes y CSV', 'Diseño previsto · fase 9'],
+      ['privacy', 'Privacidad y datos', 'Exportación y eliminación · fase 12'],
+      ['ai', 'Asistente IA', 'Desactivado · fase 11 condicionada'],
+      ['receipt', 'Facturas', 'OCR desactivado · fase 10 condicionada'],
+      ['future', 'Cuentas, deudas y calendario', 'Planificado · fase 16A'],
+      ['recurring', 'Gastos recurrentes', 'Planificado · fase 16A'],
+      ['future', 'Tema oscuro, biometría y PDF', 'Planificado · fase 16B'],
+      ['projection', 'Proyección de saldo', 'Planificado · fase 16B'],
+      ['offline-design', 'Modo offline', 'No disponible · fase 16C'],
+    ].map(([kind, label, note]) => `<button type="button" class="list-button" data-dialog="${kind}"><span>${label}<small>${note}</small></span><span aria-hidden="true">›</span></button>`).join('')}</section>
+    <button type="button" data-dialog="welcome">Ver bienvenida y acceso</button><button type="button" class="danger" data-dialog="logout">Cerrar sesión de ejemplo</button></div>`;
+}
+const renderers = { Inicio: home, Movimientos: movementPage, Presupuestos: budgets, Metas: goals, Perfil: profile };
+const states = {
+  loading: ['Cargando tus datos…', 'Espera mientras se consulta la API. No se muestran cifras inventadas.'],
+  empty: ['Todavía no hay datos', 'Comienza con un movimiento, presupuesto o meta según esta pantalla.'],
+  error: ['No pudimos cargar la información', 'Tus datos no se han modificado. Vuelve a intentarlo.'],
+  offline: ['Sin conexión con la API', 'Comprueba la conexión y que la computadora y el backend estén encendidos. No hay guardado offline en el MVP.'],
+};
+function render(focus = false) {
+  document.querySelector('#page-title').textContent = currentPage;
+  document.querySelector('#greeting').textContent = currentPage === 'Inicio' ? 'Hola, Alex · Resumen de tus finanzas' : 'Tu dinero, en buenas manos';
+  document.querySelector('#navigation').innerHTML = pages.map((page, index) => `<button type="button" data-page="${page}" ${page === currentPage ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[index]}"/></svg>${page}</button>`).join('');
+  main.setAttribute('aria-busy', String(currentState === 'loading'));
+  if (currentState === 'ready') {
+    main.innerHTML = renderers[currentPage]();
+    if (currentPage === 'Movimientos') {
+      document.querySelector('#search').value = search;
+      updateMovementList();
+    }
+  } else {
+    const [title, detail] = states[currentState];
+    main.innerHTML = `<section class="state" aria-label="Estado de ${currentPage}"><span class="state-icon" aria-hidden="true">◇</span><h2>${title}</h2><p>${detail}</p><button type="button" class="primary" id="retry">${currentState === 'empty' ? 'Ver ejemplo' : 'Reintentar (simulación)'}</button></section>`;
+    announce(title);
+  }
+  if (focus) document.querySelector('#page-title').focus();
+}
+function navigate(page) {
+  if (!pages.includes(page)) return;
+  currentPage = page;
+  currentState = 'ready';
+  document.querySelector('#demo-state').value = 'ready';
+  render(true);
+}
+const field = (id, label, type = 'text', value = '', attributes = '') => `<label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${value}" autocomplete="off" ${attributes} required>`;
+const amountField = (value = '') => `${field('amount', 'Monto en USD', 'text', value, 'inputmode="decimal"')}<small>Hasta dos decimales. Ejemplo: 20.05</small>`;
+const notice = '<p class="notice">Solo diseño: no se guarda ni envía información. Usa datos ficticios.</p>';
+function movementFields(item = null) {
+  const income = item?.type === 'income';
+  return `${notice}<label for="type">Tipo</label><select id="type" name="type"><option ${income ? '' : 'selected'}>Gasto</option><option ${income ? 'selected' : ''}>Ingreso</option></select>
+    ${amountField(item?.amount ?? '')}<label for="category">Categoría compatible</label><select id="category" name="category">${categoryOptions(income, item?.category)}</select>
+    ${field('date', 'Fecha de operación', 'date', item?.day.startsWith('Ayer') ? '2026-11-26' : '2026-11-27')}
+    ${field('time', 'Hora de operación (America/Guayaquil)', 'time', item?.time ?? '10:24')}
+    ${field('description', 'Descripción (ejemplo)', 'text', item?.name ?? '')}`;
+}
+function categoryOptions(income, selected) {
+  const options = income ? ['Trabajo', 'Otros'] : ['Alimentación', 'Transporte', 'Educación', 'Entretenimiento', 'Salud', 'Vivienda', 'Compras', 'Otros'];
+  return options.map((name) => `<option ${name === selected ? 'selected' : ''}>${name}</option>`).join('');
+}
+function guardExit(action) {
+  if (!dirty) { action(); return; }
+  pendingExit = action;
+  discard.showModal();
+}
+function secondaryState() {
+  const state = document.querySelector('#secondary-state').value;
+  const feedback = document.querySelector('#secondary-feedback');
+  const ready = state === 'ready';
+  document.querySelector('#dialog-fields').hidden = !ready;
+  document.querySelector('#editor-form [type="submit"]').hidden = !ready;
+  feedback.hidden = ready;
+  feedback.replaceChildren();
+  feedback.setAttribute('aria-busy', String(state === 'loading'));
+  if (!ready) {
+    const [title, detail] = states[state];
+    const paragraph = document.createElement('p');
+    paragraph.textContent = `${title} ${detail} Variante ilustrativa: no se ha consultado ningún servicio.`;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.id = 'secondary-retry';
+    retry.textContent = 'Volver al diseño de ejemplo';
+    feedback.append(paragraph, retry);
+    announce(title);
+  }
+}
+function openDialog(kind, trigger) {
+  dialogKind = kind;
+  returnFocus = trigger;
+  dirty = false;
+  if (kind === 'edit' && trigger?.dataset.fixture) activeMovement = fixtures[Number(trigger.dataset.fixture)];
+  if (kind === 'withdrawal' && trigger?.dataset.available) availableAmount = trigger.dataset.available;
+  const content = {
+    movement: ['Nuevo movimiento', movementFields()],
+    edit: ['Editar movimiento de ejemplo', `${movementFields(activeMovement)}<button type="button" class="danger" data-dialog="delete">Eliminar movimiento…</button>`],
+    delete: ['¿Eliminar movimiento?', '<p>En la app se recalcularán saldo y presupuestos. Cancelar no cambia nada. Esta demostración no elimina datos.</p>'],
+    budget: ['Nuevo presupuesto', `${notice}${amountField()}<p>Se admite $0.00: intención de no gastar; no se calcula porcentaje.</p>${field('month', 'Mes', 'month', '2026-11')}<label for="scope">Ámbito</label><select id="scope"><option>General</option><option>Alimentación</option></select>`],
+    goal: ['Nueva meta', `${notice}${field('name', 'Nombre de la meta')}${amountField()}${field('date', 'Fecha objetivo', 'date')}`],
+    contribution: ['Aporte virtual', `${notice}${amountField()}<p>No es un gasto. No reduce tu saldo. Puedes superar el objetivo.</p>`],
+    withdrawal: ['Retiro virtual', `${notice}${amountField()}<p>Acumulado disponible de ejemplo: $ ${availableAmount}. No cambia el saldo financiero.</p>`],
+    filters: ['Filtros de movimientos', `${notice}${field('from', 'Desde', 'date', '2026-11-01')}${field('to', 'Hasta', 'date', '2026-11-30')}<label for="filter-category">Categoría</label><select id="filter-category"><option>Todas</option><option>Alimentación</option><option>Transporte</option></select><p>Diseño de filtros; solo búsqueda y tipo funcionan sobre la muestra.</p>`],
+    month: ['Seleccionar mes', `${notice}${field('month', 'Mes a consultar', 'month', '2026-11')}`],
+    welcome: ['Bienvenido a FinControl', '<p>Tu dinero, en buenas manos.</p><p class="notice">No es una sesión real. No escribas credenciales personales.</p><div class="stack"><button type="button" data-dialog="login">Iniciar sesión (diseño)</button><button type="button" data-dialog="register">Crear cuenta (diseño)</button></div>'],
+    login: ['Iniciar sesión', `${notice}${field('email', 'Correo ficticio', 'email', 'alex@example.test')}${field('password', 'Contraseña ficticia', 'password')}<button type="button" data-dialog="recovery">Olvidé mi contraseña</button>`],
+    logout: ['Cerrar sesión de ejemplo', '<p>En la app se revocará la sesión y limpiarán datos sensibles. Este prototipo no contiene sesión ni tokens.</p>'],
+    ...secondaryDialogs(),
+  };
+  const [title, fields] = content[kind] || content.future;
+  document.querySelector('#dialog-title').textContent = title;
+  document.querySelector('#dialog-fields').innerHTML = fields;
+  document.querySelector('#form-feedback').textContent = '';
+  document.querySelector('#secondary-state').value = 'ready';
+  secondaryState();
+  if (!dialog.open) dialog.showModal();
+  (document.querySelector('#dialog-fields input:not(:disabled), #dialog-fields select, #dialog-fields textarea')
+    ?? dialog.querySelector('[data-close]')).focus();
+}
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.page) navigate(button.dataset.page);
+  if (button.dataset.dialog) guardExit(() => openDialog(button.dataset.dialog, dialog.open ? returnFocus : button));
+  if (button.hasAttribute('data-close')) guardExit(() => dialog.close());
+  if (button.id === 'keep-editing') { pendingExit = null; discard.close(); }
+  if (button.id === 'discard-changes') {
+    dirty = false;
+    discard.close();
+    const action = pendingExit;
+    pendingExit = null;
+    action?.();
+  }
+  if (button.id === 'secondary-retry') {
+    document.querySelector('#secondary-state').value = 'ready';
+    secondaryState();
+  }
+  if (button.dataset.filter) { filter = button.dataset.filter; render(); }
+  if (button.id === 'hide-balance') { balanceHidden = !balanceHidden; render(); document.querySelector('#hide-balance').focus(); }
+  if (button.id === 'retry') { currentState = 'ready'; document.querySelector('#demo-state').value = 'ready'; render(true); announce('Datos ficticios de ejemplo cargados.'); }
+  if (button.id === 'notifications') openDialog('notifications', button);
+});
+document.querySelector('#demo-state').addEventListener('change', (event) => { currentState = event.target.value; render(); });
+document.addEventListener('input', (event) => {
+  if (event.target.id === 'search') { search = event.target.value; updateMovementList(); }
+  if (event.target.closest('#dialog-fields')) dirty = true;
+});
+document.addEventListener('change', (event) => {
+  if (event.target.id === 'secondary-state') secondaryState();
+  if (event.target.closest('#dialog-fields')) dirty = true;
+  if (event.target.id === 'type') document.querySelector('#category').innerHTML = categoryOptions(event.target.value === 'Ingreso');
+});
+// Algunos cierres nativos no son cancelables si no hubo activación de usuario.
+// Interceptar la tecla evita perder el borrador antes de abrir la confirmación.
+dialog.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && dirty) {
+    event.preventDefault();
+    guardExit(() => dialog.close());
+  }
+});
+dialog.addEventListener('cancel', (event) => {
+  if (event.cancelable) { event.preventDefault(); guardExit(() => dialog.close()); }
+});
+discard.addEventListener('cancel', () => { pendingExit = null; });
+discard.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    pendingExit = null;
+    discard.close();
+  }
+});
+dialog.addEventListener('close', () => {
+  document.querySelector('#editor-form').reset();
+  document.querySelector('#dialog-fields').replaceChildren();
+  dirty = false;
+  if (returnFocus?.isConnected) returnFocus.focus();
+});
+document.querySelector('#editor-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const values = { available: availableAmount };
+  for (const input of document.querySelectorAll('#dialog-fields input, #dialog-fields select')) values[input.id] = input.value;
+  values.confirmPassword = values['confirm-password'];
+  const validation = prototypeValidation(dialogKind, values);
+  for (const input of document.querySelectorAll('[aria-invalid]')) {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  }
+  if (validation) {
+    const input = document.getElementById(validation.field);
+    document.querySelector('#form-feedback').textContent = validation.message;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', 'form-feedback');
+    input.focus();
+    return;
+  }
+  dirty = false;
+  document.querySelector('#form-feedback').textContent = 'Simulación terminada. No se guardó, envió ni eliminó información.';
+  announce('Simulación terminada, sin cambios en datos.');
+});
+render();
+</script>
+</body>
+</html>

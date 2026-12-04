@@ -1,0 +1,17 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_dev",
+  "read_only": true,
+  "http_inject": true,
+  "real_https": false,
+  "database_modified": false,
+  "admin_connection_attempted": false,
+  "tables_verified": 15,
+  "migration_versions_verified": 1,
+  "effective_grants_verified": true,
+  "api_readiness_status": 200,
+  "private_status": 401,
+  "runtime_env_present": false,
+  "checked_at": "2026-11-27T20:45:18.128Z"
+}

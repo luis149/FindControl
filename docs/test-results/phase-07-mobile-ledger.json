@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "phase": 7,
+  "decision": "DEC-045",
+  "status": "EN_REVISION",
+  "frontend_tests": { "passed": 54, "failed": 0, "new_tests": 15 },
+  "backend_regression": { "passed": 135, "failed": 0, "database_trial_repeated": false },
+  "frontend_lint": "PASS",
+  "frontend_typecheck": "PASS",
+  "build_and_capacitor_sync": "PASS; 535.82kB inicial, 36.62kB shell lazy",
+  "android_verify": {
+    "result": "PASS",
+    "jvm_tests": 6,
+    "lint_errors": 0,
+    "lint_warnings": 17,
+    "preserved_failure": "Primer pase: InputStream.readAllBytes requiere API33 con minSdk26; corregido con buffer acotado, sin cambiar minSdk/suprimir lint."
+  },
+  "installation": "APK debug y APK instrumentación actualizados con adb install -r, sin borrar datos",
+  "physical_test": {
+    "activity": "LedgerPreviewActivity; solo debug/no exportada, sin bridge Capacitor/Keystore",
+    "transport": "API simulada en RAM; Angular y WebView Android reales",
+    "production_MainActivity_opened": false,
+    "first_run": { "id": "71d4bb3a-7b73-4cb4-9c85-2527868f1d55", "tests": 1, "failures": 0, "seconds": 4.075,
+      "capture_issue": "DOM ya actualizado pero compositor seguía en transición; imágenes conservadas como historial, no evidencia visual final" },
+    "final_run": { "id": "5adb665e-37c9-4367-b332-4e861727ae95", "tests": 1, "failures": 0, "seconds": 4.288,
+      "synchronization": "Sin animaciones activas + predicado por pantalla + WebView.postVisualStateCallback",
+      "captures": "phase-07-mobile-ledger-5adb665e-37c9-4367-b332-4e861727ae95/{empty,form,list,categories}.png",
+      "captures_read_and_compared": true,
+      "own_phone_copies_removed": true },
+    "checks": [
+      "Vacío y formulario con campos ficticios",
+      "Crear/editar/eliminar movimiento y filtro tipo",
+      "Respuesta perdida tras COMMIT simulado y replay explícito sin duplicar",
+      "Crear categoría propia y mostrar predeterminadas readonly",
+      "Controles visibles de categorías con altura al menos47.5CSSpx",
+      "Borrador borrado al evento de fondo"
+    ]
+  },
+  "safety": {
+    "owner_account_modified": false,
+    "native_session_accessed_by_test": false,
+    "database_accessed": false,
+    "backend_services_started": false,
+    "adb_reverse_added": false,
+    "dependencies_changed": false,
+    "global_configuration_changed": false,
+    "commits_or_push": false
+  },
+  "limits": [
+    "No ensayo financiero Android a API HTTPS/PostgreSQL real en este incremento",
+    "No prueba MainActivity, SystemBars, teclado/scroll manual ni accesibilidad integral",
+    "CRUD/reasignación de categorías y filtros ampliados requieren integración física completa",
+    "Reintento incierto solo RAM/misma sesión; cuerpo borrado al fondo/salir, sin cola offline ni garantía para una nueva acción manual tras reinicio",
+    "Sin revisor independiente ni aprobación de fase7"
+  ]
+}

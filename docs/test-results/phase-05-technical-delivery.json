@@ -1,0 +1,55 @@
+{
+  "status": "APROBADA",
+  "phase": 5,
+  "decision": "DEC-026",
+  "date": "2026-11-30",
+  "technical_backend_delivery": "human_approved_with_documented_limits",
+  "human_approval": "DEC-027: propietario «Si aprobada» al solicitar cierre5, 2026-11-30",
+  "environment": { "node": "22.23.5", "npm": "10.9.9", "platform": "win32" },
+  "commands": [
+    { "command": "npm.cmd run docs:openapi", "exit_code": 0, "artifact": "../architecture/openapi.json" },
+    { "command": "npm.cmd run docs:openapi:check", "exit_code": 0, "reproducible": true },
+    { "command": "npm.cmd test", "exit_code": 0, "tests": 94, "passed": 94, "includes_build": true },
+    { "command": "npm.cmd run lint", "exit_code": 0 },
+    { "command": "npm.cmd run typecheck", "exit_code": 0 }
+  ],
+  "openapi": {
+    "version": "3.1.0",
+    "operations": 14,
+    "paths": 13,
+    "source": "real registered Fastify route schemas and metadata",
+    "http_documentation_ui_added": false,
+    "external_openapi_validator_used": false,
+    "local_structure_contract_and_reference_checks": true
+  },
+  "new_tests": { "openapi": 8, "invalid_password_identifier_quota": 1 },
+  "response_schemas": "shared runtime allowlists, including profile/session/credential filtering",
+  "quota_fix": "Invalid password inputs consume identifier reservations before semantic rejection in login and reauthentication",
+  "initial_issues_resolved": [
+    "Lint unsafe any inferred by Object.fromEntries and Fastify response schema",
+    "TS2322 response object without index signature; fixed with unknown narrowing"
+  ],
+  "prior_real_integration_evidence_not_rerun": [
+    "phase-05-auth-database-4c289ae8-31a1-475d-8a19-c0634f087b3c.json",
+    "phase-05-reset-database-f66eb6cc-0be8-4d3a-a23f-6c8d1e2e6006.json",
+    "phase-05-local-recovery-c69f6bb2-979f-4796-9587-5b8b780f2060.json"
+  ],
+  "current_changes_validated_locally_only": true,
+  "database_accessed": false,
+  "migration_modified": false,
+  "env_ca_credentials_modified": false,
+  "api_smtp_browser_started": false,
+  "new_dependencies_or_installs": false,
+  "backend_visual_review": "not_required; previous package archived by user correction",
+  "pending_later_phases": [
+    "Phase6 mobile client, secure token storage, Android recovery UI and links, physical device integration",
+    "Phase8/12 preferences, export and deletion",
+    "Phase12/13 comprehensive security/privacy/performance/UAT"
+  ],
+  "independent_reviewer_available": false,
+  "phase_approved": true,
+  "phase6_started": true,
+  "phase6_authorization": "DEC-027: orden posterior separada «Comienza la fase 6»",
+  "git_commit_push_pr": false,
+  "proposed_commit": "feat(auth): complete API schemas and phase05 technical delivery"
+}

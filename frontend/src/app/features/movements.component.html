@@ -1,0 +1,113 @@
+<section class="ledger" aria-label="Gestión de movimientos">
+  @if (uncertain()) {
+    <aside class="warning" role="status">
+      <h2>Resultado sin confirmar</h2>
+      <p>La operación puede haberse guardado. No la registres de nuevo. Si reintentas aquí, se usa la misma clave y el mismo contenido.</p>
+      @if (retryable()) { <button type="button" (click)="write()" [disabled]="saving() || loading()">Reintentar la misma operación</button> }
+      <button type="button" (click)="mode = 'list'; load()" [disabled]="loading() || saving()">Consultar movimientos</button>
+      <button type="button" (click)="acknowledge()" [disabled]="loading() || saving()">Ya revisé el resultado</button>
+      <p class="hint">Sin cola offline. Al salir o ir al fondo se borra el contenido del reintento. Tras reiniciar o cerrar sesión, revisa siempre tus movimientos antes de repetir una operación incierta.</p>
+    </aside>
+  }
+  @if (error()) { <p id="ledger-error" class="error" role="alert" tabindex="-1">{{ error() }}</p> }
+  @if (notice()) { <p role="status">{{ notice() }}</p> }
+  @if (loading()) { <p role="status" aria-live="polite">Cargando movimientos y categorías…</p> }
+
+  @if (mode === 'list') {
+    <form class="search" (ngSubmit)="apply()">
+      <label for="movement-search">Buscar movimientos</label>
+      <div class="search-row"><input id="movement-search" name="search" [(ngModel)]="search" maxlength="100" placeholder="Descripción del movimiento" type="search">
+        <button type="submit" [disabled]="loading() || saving()">Buscar</button></div>
+    </form>
+    <div class="segments" role="group" aria-label="Tipo de movimiento">
+      <button type="button" [attr.aria-pressed]="typeFilter === ''" (click)="selectType('')" [disabled]="loading() || saving()">Todos</button>
+      <button type="button" [attr.aria-pressed]="typeFilter === 'income'" (click)="selectType('income')" [disabled]="loading() || saving()">Ingresos</button>
+      <button type="button" [attr.aria-pressed]="typeFilter === 'expense'" (click)="selectType('expense')" [disabled]="loading() || saving()">Gastos</button>
+    </div>
+    <div class="actions">
+      <button type="button" (click)="showFilters = !showFilters" [attr.aria-expanded]="showFilters">Filtros de fecha y categoría</button>
+      <button type="button" (click)="showCategories()" [disabled]="loading() || saving()">Categorías</button>
+    </div>
+    @if (showFilters) {
+      <form class="card" (ngSubmit)="apply()">
+        <label for="filter-from">Desde (incluido)</label><input id="filter-from" name="from" type="date" [(ngModel)]="from">
+        <label for="filter-to">Hasta (excluido)</label><input id="filter-to" name="to" type="date" [(ngModel)]="to">
+        <label for="filter-category">Categoría</label>
+        <select id="filter-category" name="categoryFilter" [(ngModel)]="categoryFilter">
+          <option value="">Todas las categorías</option>
+          @for (category of categories(); track category.id) { <option [value]="category.id">{{ category.name }} · {{ category.type === 'income' ? 'Ingreso' : 'Gasto' }}</option> }
+        </select>
+        <p class="hint">Fechas según {{ zone }}. Para un mes completo, termina en el primer día del mes siguiente.</p>
+        <button type="submit" [disabled]="loading() || saving()">Aplicar filtros</button>
+      </form>
+    }
+    @if (!loading() && !error() && movements().length === 0) {
+      <div class="empty"><span aria-hidden="true">↕</span><h2>No hay movimientos</h2><p>Registra tu primer ingreso o gasto, o cambia los filtros.</p></div>
+    }
+    @for (group of groups(); track group.date) {
+      <section class="date-group"><h2>{{ group.label }}</h2>
+        @for (row of group.rows; track row.id) {
+          <button class="movement-row" type="button" (click)="openMovement(row)" [disabled]="loading() || saving() || uncertain()">
+            <app-category-icon [name]="categoryLabel(row.category_id)" [global]="globalCategory(row.category_id)" />
+            <span class="movement-description"><strong>{{ row.description || categoryLabel(row.category_id) }}</strong><small>{{ categoryLabel(row.category_id) }}</small></span>
+            <span class="amount" [class.income]="row.type === 'income'">{{ row.type === 'income' ? '+' : '−' }} $ {{ row.amount }}<small>{{ time(row.occurred_at) }}</small></span>
+          </button>
+        }
+      </section>
+    }
+    @if (next()) { <button type="button" (click)="load(true)" [disabled]="loading() || saving()">Cargar más movimientos</button> }
+    <div class="actions"><button type="button" (click)="load()" [disabled]="loading() || saving()">Actualizar</button></div>
+    <button class="add-movement" type="button" aria-label="Crear movimiento" (click)="openMovement()" [disabled]="loading() || saving() || uncertain()">+</button>
+  } @else if (mode === 'movement') {
+    <form class="card" (ngSubmit)="saveMovement()">
+      <h2 tabindex="-1">{{ editing ? 'Editar movimiento' : 'Nuevo movimiento' }}</h2>
+      <p id="movement-required" class="hint">Tipo, monto, categoría y fecha son obligatorios. Descripción opcional.</p>
+      <fieldset [disabled]="saving() || loading() || uncertain()">
+        <label for="movement-type">Tipo</label><select id="movement-type" name="type" [(ngModel)]="form.type" (ngModelChange)="changeType()"><option value="expense">Gasto</option><option value="income">Ingreso</option></select>
+        <label for="movement-amount">Monto en USD</label><input id="movement-amount" name="amount" inputmode="decimal" [(ngModel)]="form.amount" maxlength="15" required placeholder="0.00" autocomplete="off" [attr.aria-describedby]="error() ? 'movement-required ledger-error' : 'movement-required'">
+        <label for="movement-category">Categoría</label><select id="movement-category" name="category" [(ngModel)]="form.category_id" required><option value="">Selecciona una categoría</option>
+          @for (category of movementCategories(); track category.id) { <option [value]="category.id">{{ category.name }}{{ category.active ? '' : ' (inactiva)' }}</option> }
+        </select>
+        <label for="movement-date">Fecha y hora · {{ zone }}</label><input id="movement-date" name="occurred" type="datetime-local" [(ngModel)]="form.local" required>
+        <p class="hint">Puedes registrar operaciones anteriores. Si no cambias la fecha al editar, se conserva el instante original completo.</p>
+        <label for="movement-description">Descripción (opcional)</label><textarea id="movement-description" name="description" [(ngModel)]="form.description" maxlength="1000" rows="3"></textarea>
+        <button class="primary" type="submit">{{ saving() ? 'Guardando…' : 'Guardar movimiento' }}</button>
+        @if (editing) { <button class="danger" type="button" (click)="deleteMovement()">Eliminar movimiento</button> }
+      </fieldset>
+      <button type="button" (click)="closeEditor()" [disabled]="saving()">Volver a movimientos</button>
+    </form>
+  } @else if (mode === 'categories') {
+    <h2 tabindex="-1">Mis categorías</h2><p class="hint">Las categorías iniciales son de solo lectura. Puedes crear categorías propias para ingresos o gastos.</p>
+    <button type="button" (click)="openCategory()" [disabled]="loading() || saving() || uncertain()">Crear categoría</button>
+    <ul class="category-list">
+      @for (category of categories(); track category.id) {
+        <li><span><strong>{{ category.name }}</strong><small>{{ category.type === 'income' ? 'Ingreso' : 'Gasto' }} · {{ category.is_global ? 'Predeterminada' : 'Personalizada' }}{{ category.active ? '' : ' · Inactiva' }}</small></span>
+          @if (!category.is_global) { <button type="button" (click)="openCategory(category)" [attr.aria-label]="'Editar categoría ' + category.name" [disabled]="loading() || saving() || uncertain()">Editar</button> }
+        </li>
+      }
+    </ul>
+    <button type="button" (click)="closeEditor()">Volver a movimientos</button>
+  } @else {
+    <form class="card" (ngSubmit)="saveCategory()">
+      <h2 tabindex="-1">{{ editingCategory ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+      <fieldset [disabled]="saving() || loading() || uncertain()">
+        <label for="category-name">Nombre</label><input id="category-name" name="categoryName" [(ngModel)]="categoryForm.name" maxlength="80" required>
+        @if (!editingCategory) {
+          <label for="category-type">Tipo</label><select id="category-type" name="categoryType" [(ngModel)]="categoryForm.type"><option value="expense">Gasto</option><option value="income">Ingreso</option></select>
+        } @else {
+          <label for="category-active" class="checkbox-label"><input id="category-active" name="active" type="checkbox" [(ngModel)]="categoryForm.active"> Categoría activa</label>
+        }
+        <button class="primary" type="submit">Guardar categoría</button>
+        @if (editingCategory) {
+          <button class="danger" type="button" (click)="deleteCategory()">Eliminar si no tiene uso</button>
+          <h3>Reasignar y eliminar</h3><p class="hint">Reasigna movimientos y presupuestos a otra categoría propia del mismo tipo. Los presupuestos del mismo mes no se fusionan.</p>
+          <label for="category-replacement">Categoría de destino</label><select id="category-replacement" name="replacement" [(ngModel)]="categoryForm.replacement"><option value="">Selecciona el destino</option>
+            @for (category of replacements(); track category.id) { <option [value]="category.id">{{ category.name }}</option> }
+          </select>
+          <button type="button" (click)="reassignCategory()" [disabled]="!categoryForm.replacement">Confirmar reasignación</button>
+        }
+      </fieldset>
+      <button type="button" (click)="closeEditor()" [disabled]="saving()">Volver a movimientos</button>
+    </form>
+  }
+</section>

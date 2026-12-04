@@ -1,0 +1,223 @@
+{
+  "environment": "Edge headless Windows; viewport móvil simulado, NO Android",
+  "checks": [
+    {
+      "name": "Cinco destinos y datos ficticios explícitos",
+      "passed": true
+    },
+    {
+      "name": "Saldo exacto de muestra",
+      "passed": true
+    },
+    {
+      "name": "Privacidad visual del resumen",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Inicio",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado error",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Movimientos",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado error",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Presupuestos",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado error",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Metas",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado error",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Perfil",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado error",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Filtro de ingresos",
+      "passed": true
+    },
+    {
+      "name": "Búsqueda sin HTML inyectado",
+      "passed": true
+    },
+    {
+      "name": "Monto cero rechazado en movimiento",
+      "passed": true
+    },
+    {
+      "name": "Confirmación no afirma guardado real",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "1-inicio-390.png",
+    "2-movimientos-390.png",
+    "3-presupuestos-390.png",
+    "4-metas-390.png",
+    "5-perfil-390.png"
+  ],
+  "status": "BLOQUEADA",
+  "failure": "Cierre devuelve foco y limpia campos\n\nfalse !== true\n",
+  "checked_at": "2026-11-27T06:19:18.019Z"
+}

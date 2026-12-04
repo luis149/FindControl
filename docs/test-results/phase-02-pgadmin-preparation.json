@@ -1,0 +1,19 @@
+{
+  "prepared_at": "2026-11-27T05:35:24.599Z",
+  "status": "EN_PROGRESO",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "scripts_prepared": true,
+  "administrative_connection_attempted": false,
+  "database_creation_verified": false,
+  "roles_creation_verified": false,
+  "schema_constraints_passed": false,
+  "rollback_verified": false,
+  "credentials_protected": true,
+  "awaiting": "Ejecucion manual de pasos 1, 2 y 3 en pgAdmin.",
+  "scripts": [
+    "backend/.env.pgadmin-01-roles.sql",
+    "backend/.env.pgadmin-02-database.sql",
+    "backend/.env.pgadmin-03-permissions.sql"
+  ]
+}

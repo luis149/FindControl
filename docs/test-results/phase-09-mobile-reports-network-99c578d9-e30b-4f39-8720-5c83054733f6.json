@@ -1,0 +1,47 @@
+{
+  "id": "99c578d9-e30b-4f39-8720-5c83054733f6",
+  "phase": 9,
+  "decision": "DEC-068",
+  "status": "BLOQUEADA",
+  "stage": "android",
+  "database": "fincontrol_test",
+  "api_mocked": false,
+  "real_https": true,
+  "real_postgres": true,
+  "session_storage": "explicit_debug_RAM_double_no_SessionVault",
+  "native_csv": "real_CsvExportPlugin",
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "external_document_created": false,
+  "recipient_delivery_claimed": false,
+  "migration_committed": true,
+  "own_objects_removed": false,
+  "failure_preserves_sql_state": true,
+  "checks": [
+    "device_empty_export_cache_no_instrumentation_mapping_listener_and_current_TLS",
+    "own_empty_test_database_limited_roles_markers_and_lock",
+    "four_real_API_fixtures_A_B_anonymous_and_exact_CSV_serialization"
+  ],
+  "initial_inventory_hash": "3fe136ef5aadf3e051a2e2932b98c74a61f483f9f2e2d97126e50aebccb0f308",
+  "initial_seed_hash": "290a5c3420c32976c846dec07acff4f6beff085d8a9be87a29988e517649e196",
+  "phone_real_login_verified": true,
+  "android_diagnostic": [
+    "REPORTS_NATIVE_CSV_NOT_CREATED"
+  ],
+  "android_failure_locations": [
+    "ReportsNetworkInstrumentedTest.java:102"
+  ],
+  "android_seconds": 25.105,
+  "real_dashboard_exact_historical_and_month_totals": false,
+  "real_empty_month": false,
+  "real_summary_filters": false,
+  "real_https_csv_native_cache_bytes_and_applied_filter": false,
+  "real_picker_cancel_and_private_cleanup": false,
+  "real_logout_and_cache_empty": false,
+  "android_junit_passed": false,
+  "failure_code": "PHYSICAL_REPORTS_TEST_FAILED",
+  "api_closed": true,
+  "reverse_removed": true,
+  "private_synthetic_fixtures_removed": true,
+  "checked_at": "2026-12-03T22:53:47.833Z"
+}

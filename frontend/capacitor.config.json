@@ -1,0 +1,9 @@
+{
+  "appId": "ec.fincontrol.app",
+  "appName": "FinControl",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "plugins": { "SystemBars": { "style": "LIGHT" } },
+  "android": { "webContentsDebuggingEnabled": false },
+  "server": { "androidScheme": "https", "cleartext": false }
+}

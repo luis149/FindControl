@@ -1,0 +1,9 @@
+{
+  "version": "24.23.0",
+  "platform": "win32",
+  "arch": "x64",
+  "archive": "node-v24.23.0-win-x64.zip",
+  "archiveSha256": "7f8cb5585b380e593928948c25f94dedea987f5f5a8d51fbbf3b2a1511cc8772",
+  "nodeSha256": "1a86b01b32f129527aaf4226c334a8f75a0d318fd021c9f05112f3b8bac08c25",
+  "source": "https://nodejs.org/dist/v24.23.0/"
+}

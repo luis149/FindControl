@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-11-27T05:26:17.482Z",
+  "status": "BLOQUEADA",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "roles_created": false,
+  "database_created": false,
+  "schema_constraints_passed": false,
+  "rollback_verified": false,
+  "application_authenticated": false,
+  "application_ddl_denied": false,
+  "credentials": "backend/.env.test.dpapi (Windows DPAPI; sin contraseña administrativa)",
+  "limitation": "No prueba API, A/B/anónimo ni runner node-pg-migrate.",
+  "previous_report": "docs/test-results/phase-02-db.json",
+  "stage": "preflight",
+  "failure_category": "authentication_rejected",
+  "failure_message": "PostgreSQL rechazó la autenticación. Revisar la contraseña del usuario postgres, no la contraseña maestra de pgAdmin.",
+  "error": "preflight: PostgreSQL rechazó la autenticación. Revisar la contraseña del usuario postgres, no la contraseña maestra de pgAdmin. (salida 2). No reintentar sin revisar el informe.",
+  "finished_at": "2026-11-27T05:26:28.003Z"
+}

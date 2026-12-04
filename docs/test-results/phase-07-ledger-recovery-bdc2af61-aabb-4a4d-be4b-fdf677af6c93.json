@@ -1,0 +1,16 @@
+{
+  "status": "EN_REVISION",
+  "failed_run": "b51f6746-d8be-4c09-b540-dac3cbe9304e",
+  "database": "fincontrol_test",
+  "development_accessed": false,
+  "credentials_modified": false,
+  "own_objects_removed": true,
+  "failure_preserves_state": true,
+  "checks": [
+    "specific_failed_report_migration_hash_test_identity_and_exclusivity",
+    "locked_exact_15_tables_42_indexes_ten_global_seeds_zero_user_data_single_version",
+    "only_failed_trial_schema_and_version_removed_test_empty_base_roles_credentials_retained"
+  ],
+  "final_test_empty_verified": true,
+  "checked_at": "2026-12-01T14:05:03.703Z"
+}

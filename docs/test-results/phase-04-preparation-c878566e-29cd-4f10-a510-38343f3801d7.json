@@ -1,0 +1,23 @@
+{
+  "status": "EN_REVISION",
+  "stage": "prepared",
+  "private_directory": "backend/storage/phase04-prepared",
+  "sql_executed": false,
+  "databases_created": false,
+  "persistent_migrations_applied": false,
+  "existing_test_credentials_modified": false,
+  "trust_store_modified": false,
+  "android_modified": false,
+  "listener_started": false,
+  "openssl_version": "OpenSSL 3.5.6 7 Apr 2026 (Library: OpenSSL 3.5.6 7 Apr 2026)",
+  "private_acl_verified": true,
+  "ca_sha256": "C0:F3:FE:52:86:10:5D:80:53:82:66:C7:51:D1:C1:86:DF:8D:D9:F1:05:D0:C6:D4:E7:C0:DA:E2:49:36:23:AE",
+  "server_sha256": "FF:B6:21:3A:95:7E:8E:56:CB:87:B7:10:EF:71:9B:E5:85:D8:E1:09:AD:3A:52:66:2F:CA:56:35:9F:62:F0:EE",
+  "server_valid_to": "Dec 27 20:02:06 2026 GMT",
+  "sql_files_prepared": 3,
+  "credentials_dpapi_protected": true,
+  "ca_private_key_encrypted": true,
+  "server_private_key_acl_protected": true,
+  "certificate_chain_verified": true,
+  "checked_at": "2026-11-27T20:02:06.201Z"
+}

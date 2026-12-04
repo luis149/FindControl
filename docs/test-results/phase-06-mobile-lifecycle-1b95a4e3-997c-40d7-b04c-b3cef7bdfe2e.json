@@ -1,0 +1,44 @@
+{
+  "phase": 6,
+  "status": "BLOQUEADA",
+  "trial": "1b95a4e3-997c-40d7-b04c-b3cef7bdfe2e",
+  "synthetic_email": "mobile-lifecycle-1b95a4e3-997c-40d7-b04c-b3cef7bdfe2e@example.test",
+  "checks": [
+    "phone_awake_unlocked",
+    "no_existing_reverse_3443",
+    "no_existing_fixture",
+    "development_database_ready",
+    "synthetic_account_registered",
+    "synthetic_operator_login"
+  ],
+  "real_https": true,
+  "real_postgresql": true,
+  "physical_android": true,
+  "smtp_activated": false,
+  "owner_account_modified": false,
+  "test_failure_locations": [
+    "AuthenticatedLifecycleInstrumentedTest.java:58",
+    "AuthenticatedLifecycleInstrumentedTest.java:130"
+  ],
+  "android_diagnostic": [],
+  "failure": "physical_authenticated_lifecycle_passed",
+  "visual_captures": [
+    "../docs/test-results/phase-06-lifecycle-visual-1b95a4e3-997c-40d7-b04c-b3cef7bdfe2e/keyboard.png",
+    "../docs/test-results/phase-06-lifecycle-visual-1b95a4e3-997c-40d7-b04c-b3cef7bdfe2e/login-error.png"
+  ],
+  "synthetic_cleanup_status": 204,
+  "reverse_removed": true,
+  "private_fixture_removed": true,
+  "services_closed": true,
+  "synthetic_account_retained": true,
+  "http_statuses": [
+    202,
+    200,
+    204,
+    401,
+    204,
+    200,
+    200,
+    204
+  ]
+}

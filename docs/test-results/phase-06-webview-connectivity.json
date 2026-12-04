@@ -1,0 +1,27 @@
+{
+  "phase": 6,
+  "status": "EN_PROGRESO",
+  "user_report": "App reports no connection; phone browser health reports STATUS OK",
+  "authorization": "HAZLO para diagnosticar conexión de app sin borrar cuenta ni desactivar HTTPS",
+  "device": "Infinix X6885",
+  "usb_reverse_3443": "present",
+  "app_apk_modified_or_reinstalled": false,
+  "test_apk_updated_preserving_data": true,
+  "test_class": "ec.fincontrol.app.WebViewConnectivityInstrumentedTest",
+  "checks": [
+    "GET health/live from packaged app WebView HTTP200",
+    "AbortSignal.timeout available",
+    "Exact client credentials/cache/redirect/referrer/signal options supported",
+    "POST auth/register with body{} yields HTTP400 through CORS/preflight, no account creation"
+  ],
+  "instrumentation_result": "OK (1 test), 2.19s for final expanded diagnostic",
+  "initial_probe_failure": "WEBVIEW_PROBE_TIMEOUT with addJavascriptInterface injected into current page. Replaced test transport with evaluateJavascript callbacks and bounded result polling; corrected basic health probe passed in2.179s. Not evidence of app TLS failure.",
+  "root_cause_of_user_report": "not established; network error not reproduced",
+  "security_controls_disabled": false,
+  "credentials_forms_tokens_or_personal_logs_read": false,
+  "account_created_deleted_or_reset": false,
+  "database_direct_access": false,
+  "backend_or_app_source_changed": false,
+  "pending": "Owner retries registration/login and reports exact generic UI message without sharing password",
+  "api_session": "previously authorized temporary development runtime; two-hour deadline unchanged"
+}

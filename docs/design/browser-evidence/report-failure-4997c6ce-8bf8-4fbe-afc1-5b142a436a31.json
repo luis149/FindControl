@@ -1,0 +1,1523 @@
+{
+  "environment": "Edge headless Windows; viewport móvil simulado, NO Android",
+  "checks": [
+    {
+      "name": "Cinco destinos y datos ficticios explícitos",
+      "passed": true
+    },
+    {
+      "name": "Saldo exacto de muestra",
+      "passed": true
+    },
+    {
+      "name": "Privacidad visual del resumen",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Inicio",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado error",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Inicio: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Inicio: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Movimientos",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado error",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Movimientos: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Presupuestos",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado error",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Presupuestos: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Metas",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado error",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Metas: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Metas: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Navegación y foco: Perfil",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado loading",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento loading",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado empty",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento empty",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado error",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento error",
+      "passed": true
+    },
+    {
+      "name": "Perfil: estado offline",
+      "passed": true
+    },
+    {
+      "name": "Perfil: reintento offline",
+      "passed": true
+    },
+    {
+      "name": "Filtro de ingresos",
+      "passed": true
+    },
+    {
+      "name": "Búsqueda sin HTML inyectado",
+      "passed": true
+    },
+    {
+      "name": "Monto cero rechazado en movimiento",
+      "passed": true
+    },
+    {
+      "name": "Confirmación no afirma guardado real",
+      "passed": true
+    },
+    {
+      "name": "Cierre devuelve foco y limpia campos",
+      "passed": true
+    },
+    {
+      "name": "Presupuesto cero admitido",
+      "passed": true
+    },
+    {
+      "name": "Sobreaporte visible sin barra mayor al máximo",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Inicio 320px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Movimientos 320px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Presupuestos 320px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Metas 320px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Perfil 320px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Inicio 390px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Movimientos 390px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Presupuestos 390px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Metas 390px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Perfil 390px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Inicio 440px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Movimientos 440px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Presupuestos 440px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Metas 440px",
+      "passed": true
+    },
+    {
+      "name": "Sin desborde horizontal: Perfil 440px",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: categories",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: categories",
+      "passed": true
+    },
+    {
+      "name": "categories: variante loading",
+      "passed": true
+    },
+    {
+      "name": "categories: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "categories: variante empty",
+      "passed": true
+    },
+    {
+      "name": "categories: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "categories: variante error",
+      "passed": true
+    },
+    {
+      "name": "categories: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "categories: variante offline",
+      "passed": true
+    },
+    {
+      "name": "categories: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: category-create",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: category-create",
+      "passed": true
+    },
+    {
+      "name": "category-create: variante loading",
+      "passed": true
+    },
+    {
+      "name": "category-create: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "category-create: variante empty",
+      "passed": true
+    },
+    {
+      "name": "category-create: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "category-create: variante error",
+      "passed": true
+    },
+    {
+      "name": "category-create: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "category-create: variante offline",
+      "passed": true
+    },
+    {
+      "name": "category-create: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: category-edit",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: category-edit",
+      "passed": true
+    },
+    {
+      "name": "category-edit: variante loading",
+      "passed": true
+    },
+    {
+      "name": "category-edit: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "category-edit: variante empty",
+      "passed": true
+    },
+    {
+      "name": "category-edit: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "category-edit: variante error",
+      "passed": true
+    },
+    {
+      "name": "category-edit: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "category-edit: variante offline",
+      "passed": true
+    },
+    {
+      "name": "category-edit: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: category-delete",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: category-delete",
+      "passed": true
+    },
+    {
+      "name": "category-delete: variante loading",
+      "passed": true
+    },
+    {
+      "name": "category-delete: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "category-delete: variante empty",
+      "passed": true
+    },
+    {
+      "name": "category-delete: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "category-delete: variante error",
+      "passed": true
+    },
+    {
+      "name": "category-delete: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "category-delete: variante offline",
+      "passed": true
+    },
+    {
+      "name": "category-delete: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: profile",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: profile",
+      "passed": true
+    },
+    {
+      "name": "profile: variante loading",
+      "passed": true
+    },
+    {
+      "name": "profile: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "profile: variante empty",
+      "passed": true
+    },
+    {
+      "name": "profile: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "profile: variante error",
+      "passed": true
+    },
+    {
+      "name": "profile: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "profile: variante offline",
+      "passed": true
+    },
+    {
+      "name": "profile: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: consent",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: consent",
+      "passed": true
+    },
+    {
+      "name": "consent: variante loading",
+      "passed": true
+    },
+    {
+      "name": "consent: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "consent: variante empty",
+      "passed": true
+    },
+    {
+      "name": "consent: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "consent: variante error",
+      "passed": true
+    },
+    {
+      "name": "consent: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "consent: variante offline",
+      "passed": true
+    },
+    {
+      "name": "consent: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: reports",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: reports",
+      "passed": true
+    },
+    {
+      "name": "reports: variante loading",
+      "passed": true
+    },
+    {
+      "name": "reports: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "reports: variante empty",
+      "passed": true
+    },
+    {
+      "name": "reports: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "reports: variante error",
+      "passed": true
+    },
+    {
+      "name": "reports: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "reports: variante offline",
+      "passed": true
+    },
+    {
+      "name": "reports: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: csv",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: csv",
+      "passed": true
+    },
+    {
+      "name": "csv: variante loading",
+      "passed": true
+    },
+    {
+      "name": "csv: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "csv: variante empty",
+      "passed": true
+    },
+    {
+      "name": "csv: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "csv: variante error",
+      "passed": true
+    },
+    {
+      "name": "csv: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "csv: variante offline",
+      "passed": true
+    },
+    {
+      "name": "csv: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: privacy",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: privacy",
+      "passed": true
+    },
+    {
+      "name": "privacy: variante loading",
+      "passed": true
+    },
+    {
+      "name": "privacy: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "privacy: variante empty",
+      "passed": true
+    },
+    {
+      "name": "privacy: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "privacy: variante error",
+      "passed": true
+    },
+    {
+      "name": "privacy: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "privacy: variante offline",
+      "passed": true
+    },
+    {
+      "name": "privacy: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: personal-export",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: personal-export",
+      "passed": true
+    },
+    {
+      "name": "personal-export: variante loading",
+      "passed": true
+    },
+    {
+      "name": "personal-export: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "personal-export: variante empty",
+      "passed": true
+    },
+    {
+      "name": "personal-export: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "personal-export: variante error",
+      "passed": true
+    },
+    {
+      "name": "personal-export: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "personal-export: variante offline",
+      "passed": true
+    },
+    {
+      "name": "personal-export: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: retention",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: retention",
+      "passed": true
+    },
+    {
+      "name": "retention: variante loading",
+      "passed": true
+    },
+    {
+      "name": "retention: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "retention: variante empty",
+      "passed": true
+    },
+    {
+      "name": "retention: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "retention: variante error",
+      "passed": true
+    },
+    {
+      "name": "retention: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "retention: variante offline",
+      "passed": true
+    },
+    {
+      "name": "retention: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: delete-account",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: delete-account",
+      "passed": true
+    },
+    {
+      "name": "delete-account: variante loading",
+      "passed": true
+    },
+    {
+      "name": "delete-account: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "delete-account: variante empty",
+      "passed": true
+    },
+    {
+      "name": "delete-account: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "delete-account: variante error",
+      "passed": true
+    },
+    {
+      "name": "delete-account: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "delete-account: variante offline",
+      "passed": true
+    },
+    {
+      "name": "delete-account: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: register",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: register",
+      "passed": true
+    },
+    {
+      "name": "register: variante loading",
+      "passed": true
+    },
+    {
+      "name": "register: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "register: variante empty",
+      "passed": true
+    },
+    {
+      "name": "register: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "register: variante error",
+      "passed": true
+    },
+    {
+      "name": "register: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "register: variante offline",
+      "passed": true
+    },
+    {
+      "name": "register: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: recovery",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: recovery",
+      "passed": true
+    },
+    {
+      "name": "recovery: variante loading",
+      "passed": true
+    },
+    {
+      "name": "recovery: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "recovery: variante empty",
+      "passed": true
+    },
+    {
+      "name": "recovery: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "recovery: variante error",
+      "passed": true
+    },
+    {
+      "name": "recovery: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "recovery: variante offline",
+      "passed": true
+    },
+    {
+      "name": "recovery: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: reset-password",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: reset-password",
+      "passed": true
+    },
+    {
+      "name": "reset-password: variante loading",
+      "passed": true
+    },
+    {
+      "name": "reset-password: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "reset-password: variante empty",
+      "passed": true
+    },
+    {
+      "name": "reset-password: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "reset-password: variante error",
+      "passed": true
+    },
+    {
+      "name": "reset-password: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "reset-password: variante offline",
+      "passed": true
+    },
+    {
+      "name": "reset-password: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: expired-link",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: expired-link",
+      "passed": true
+    },
+    {
+      "name": "expired-link: variante loading",
+      "passed": true
+    },
+    {
+      "name": "expired-link: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "expired-link: variante empty",
+      "passed": true
+    },
+    {
+      "name": "expired-link: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "expired-link: variante error",
+      "passed": true
+    },
+    {
+      "name": "expired-link: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "expired-link: variante offline",
+      "passed": true
+    },
+    {
+      "name": "expired-link: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: notifications",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: notifications",
+      "passed": true
+    },
+    {
+      "name": "notifications: variante loading",
+      "passed": true
+    },
+    {
+      "name": "notifications: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "notifications: variante empty",
+      "passed": true
+    },
+    {
+      "name": "notifications: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "notifications: variante error",
+      "passed": true
+    },
+    {
+      "name": "notifications: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "notifications: variante offline",
+      "passed": true
+    },
+    {
+      "name": "notifications: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: ai",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: ai",
+      "passed": true
+    },
+    {
+      "name": "ai: variante loading",
+      "passed": true
+    },
+    {
+      "name": "ai: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "ai: variante empty",
+      "passed": true
+    },
+    {
+      "name": "ai: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "ai: variante error",
+      "passed": true
+    },
+    {
+      "name": "ai: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "ai: variante offline",
+      "passed": true
+    },
+    {
+      "name": "ai: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: ai-example",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: ai-example",
+      "passed": true
+    },
+    {
+      "name": "ai-example: variante loading",
+      "passed": true
+    },
+    {
+      "name": "ai-example: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "ai-example: variante empty",
+      "passed": true
+    },
+    {
+      "name": "ai-example: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "ai-example: variante error",
+      "passed": true
+    },
+    {
+      "name": "ai-example: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "ai-example: variante offline",
+      "passed": true
+    },
+    {
+      "name": "ai-example: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: receipt",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: receipt",
+      "passed": true
+    },
+    {
+      "name": "receipt: variante loading",
+      "passed": true
+    },
+    {
+      "name": "receipt: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "receipt: variante empty",
+      "passed": true
+    },
+    {
+      "name": "receipt: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "receipt: variante error",
+      "passed": true
+    },
+    {
+      "name": "receipt: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "receipt: variante offline",
+      "passed": true
+    },
+    {
+      "name": "receipt: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: receipt-review",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: receipt-review",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: variante loading",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: variante empty",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: variante error",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: variante offline",
+      "passed": true
+    },
+    {
+      "name": "receipt-review: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: future",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: future",
+      "passed": true
+    },
+    {
+      "name": "future: variante loading",
+      "passed": true
+    },
+    {
+      "name": "future: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "future: variante empty",
+      "passed": true
+    },
+    {
+      "name": "future: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "future: variante error",
+      "passed": true
+    },
+    {
+      "name": "future: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "future: variante offline",
+      "passed": true
+    },
+    {
+      "name": "future: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: accounts",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: accounts",
+      "passed": true
+    },
+    {
+      "name": "accounts: variante loading",
+      "passed": true
+    },
+    {
+      "name": "accounts: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "accounts: variante empty",
+      "passed": true
+    },
+    {
+      "name": "accounts: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "accounts: variante error",
+      "passed": true
+    },
+    {
+      "name": "accounts: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "accounts: variante offline",
+      "passed": true
+    },
+    {
+      "name": "accounts: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: recurring",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: recurring",
+      "passed": true
+    },
+    {
+      "name": "recurring: variante loading",
+      "passed": true
+    },
+    {
+      "name": "recurring: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "recurring: variante empty",
+      "passed": true
+    },
+    {
+      "name": "recurring: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "recurring: variante error",
+      "passed": true
+    },
+    {
+      "name": "recurring: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "recurring: variante offline",
+      "passed": true
+    },
+    {
+      "name": "recurring: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: debts",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: debts",
+      "passed": true
+    },
+    {
+      "name": "debts: variante loading",
+      "passed": true
+    },
+    {
+      "name": "debts: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "debts: variante empty",
+      "passed": true
+    },
+    {
+      "name": "debts: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "debts: variante error",
+      "passed": true
+    },
+    {
+      "name": "debts: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "debts: variante offline",
+      "passed": true
+    },
+    {
+      "name": "debts: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: calendar",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: calendar",
+      "passed": true
+    },
+    {
+      "name": "calendar: variante loading",
+      "passed": true
+    },
+    {
+      "name": "calendar: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "calendar: variante empty",
+      "passed": true
+    },
+    {
+      "name": "calendar: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "calendar: variante error",
+      "passed": true
+    },
+    {
+      "name": "calendar: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "calendar: variante offline",
+      "passed": true
+    },
+    {
+      "name": "calendar: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: appearance",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: appearance",
+      "passed": true
+    },
+    {
+      "name": "appearance: variante loading",
+      "passed": true
+    },
+    {
+      "name": "appearance: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "appearance: variante empty",
+      "passed": true
+    },
+    {
+      "name": "appearance: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "appearance: variante error",
+      "passed": true
+    },
+    {
+      "name": "appearance: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "appearance: variante offline",
+      "passed": true
+    },
+    {
+      "name": "appearance: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: pdf",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: pdf",
+      "passed": true
+    },
+    {
+      "name": "pdf: variante loading",
+      "passed": true
+    },
+    {
+      "name": "pdf: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "pdf: variante empty",
+      "passed": true
+    },
+    {
+      "name": "pdf: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "pdf: variante error",
+      "passed": true
+    },
+    {
+      "name": "pdf: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "pdf: variante offline",
+      "passed": true
+    },
+    {
+      "name": "pdf: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: projection",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: projection",
+      "passed": true
+    },
+    {
+      "name": "projection: variante loading",
+      "passed": true
+    },
+    {
+      "name": "projection: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "projection: variante empty",
+      "passed": true
+    },
+    {
+      "name": "projection: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "projection: variante error",
+      "passed": true
+    },
+    {
+      "name": "projection: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "projection: variante offline",
+      "passed": true
+    },
+    {
+      "name": "projection: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Wireframe secundario: offline-design",
+      "passed": true
+    },
+    {
+      "name": "Etiquetas de campos: offline-design",
+      "passed": true
+    },
+    {
+      "name": "offline-design: variante loading",
+      "passed": true
+    },
+    {
+      "name": "offline-design: volver desde loading",
+      "passed": true
+    },
+    {
+      "name": "offline-design: variante empty",
+      "passed": true
+    },
+    {
+      "name": "offline-design: volver desde empty",
+      "passed": true
+    },
+    {
+      "name": "offline-design: variante error",
+      "passed": true
+    },
+    {
+      "name": "offline-design: volver desde error",
+      "passed": true
+    },
+    {
+      "name": "offline-design: variante offline",
+      "passed": true
+    },
+    {
+      "name": "offline-design: volver desde offline",
+      "passed": true
+    },
+    {
+      "name": "Edición precarga movimiento elegido",
+      "passed": true
+    },
+    {
+      "name": "Categoría compatible cambia con tipo",
+      "passed": true
+    },
+    {
+      "name": "Cancelar requiere confirmar descarte",
+      "passed": true
+    },
+    {
+      "name": "Seguir editando conserva campos",
+      "passed": true
+    },
+    {
+      "name": "Descarte explícito limpia campos",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "1-inicio-390.png",
+    "2-movimientos-390.png",
+    "3-presupuestos-390.png",
+    "4-metas-390.png",
+    "5-perfil-390.png",
+    "secondary-categories-390.png",
+    "secondary-category-delete-390.png",
+    "secondary-reports-390.png",
+    "secondary-privacy-390.png",
+    "secondary-delete-account-390.png",
+    "secondary-ai-390.png",
+    "secondary-receipt-390.png",
+    "secondary-future-390.png"
+  ],
+  "status": "BLOQUEADA",
+  "failure": "Escape real solicita descarte de borrador\n\nfalse !== true\n",
+  "checked_at": "2026-11-27T06:39:20.089Z"
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Declaración heredada necesaria para Lint del código compartido; no se
+         registra plugin de avisos ni se solicita/concede permiso alguno. -->
+    <application android:label="FinControl · Prueba local de facturas" tools:replace="android:label">
+        <activity android:name="ec.fincontrol.app.MainActivity" tools:node="remove" />
+        <provider android:name="ec.fincontrol.app.CsvExportProvider" tools:node="remove" />
+        <provider android:name="ec.fincontrol.app.ReceiptCameraProvider" tools:node="remove" />
+        <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+        <activity android:name="ec.fincontrol.app.ReceiptReviewActivity" android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,30 @@
+{
+  "phase": 6,
+  "status": "BLOQUEADA",
+  "trial": "7dc3bbd2-71ea-417d-a374-7c05eac418e6",
+  "synthetic_email": "mobile-reset-7dc3bbd2-71ea-417d-a374-7c05eac418e6@example.test",
+  "database": "fincontrol_dev",
+  "real_https": true,
+  "real_smtp_tls": true,
+  "physical_android": true,
+  "owner_account_password_changed": false,
+  "external_mail_sent": false,
+  "checks": [
+    "development_database_ready",
+    "synthetic_account_registered",
+    "synthetic_old_password_login",
+    "request_uniform_202",
+    "real_local_smtp_captured_only_synthetic_recipient",
+    "captured_link_extracted_in_memory"
+  ],
+  "stage": "physical_form",
+  "failure": "DEVICE_TRIAL_COMMAND_FAILED",
+  "synthetic_cleanup_status": "not_confirmed",
+  "http_statuses": [
+    202,
+    200,
+    202
+  ],
+  "private_fixture_removed": true,
+  "services_closed": true
+}

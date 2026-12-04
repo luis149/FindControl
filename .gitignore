@@ -1,0 +1,57 @@
+# Dependencias y salidas generadas
+node_modules/
+dist/
+www/
+coverage/
+.angular/
+frontend/src/public-config.generated.ts
+frontend/src/index.html
+.cache/
+frontend/.tools/
+*.tsbuildinfo
+*.log
+
+# Variables privadas; solo plantillas sin secretos se versionan
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Credenciales, certificados privados y firmas Android
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.dpapi
+*.mobileprovision
+keystore.properties
+key.properties
+google-services.json
+
+# Archivos privados del backend y respaldos
+backend/storage/
+backend/uploads/
+backups/
+*.dump
+*.backup
+
+# Android: conservar fuentes, wrapper y configuración compartida
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+*.apk
+*.aab
+
+# Configuración local del editor/sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Preparaciones/fixtures locales; nunca son una entrega pública.
+.local/

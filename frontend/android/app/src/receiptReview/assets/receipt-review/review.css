@@ -1,0 +1,11 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+body { margin: 0; }
+header { background: #064e3b; color: white; padding: 24px 20px; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.1rem; }
+main { padding: 16px; max-width: 640px; margin: auto; }
+section { background: white; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin: 16px 0; }
+.notice { border: 2px solid #166534; }
+p, li { line-height: 1.6; }
+li { padding: 8px 0; overflow-wrap: anywhere; }
+#status { font-weight: 700; }

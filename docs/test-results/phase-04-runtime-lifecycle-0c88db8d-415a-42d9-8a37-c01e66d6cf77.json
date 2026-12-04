@@ -1,0 +1,23 @@
+{
+  "status": "EN_REVISION",
+  "real_https": true,
+  "real_postgres": true,
+  "database_read_only": true,
+  "database_modified": false,
+  "android_modified": false,
+  "global_trust_modified": false,
+  "untrusted_ca_rejected": true,
+  "concurrent_close_once_verified": true,
+  "listener_closed_and_connection_refused": true,
+  "logs_allowlist_verified": true,
+  "events": [
+    "api_started",
+    "request_completed",
+    "request_completed",
+    "request_completed",
+    "shutdown_started",
+    "api_stopped"
+  ],
+  "cli_startup_failure_sanitized": true,
+  "checked_at": "2026-11-27T23:34:21.185Z"
+}

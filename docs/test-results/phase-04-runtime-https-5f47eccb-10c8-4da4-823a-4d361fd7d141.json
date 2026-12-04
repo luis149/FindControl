@@ -1,0 +1,14 @@
+{
+  "status": "EN_REVISION",
+  "transport": "real_loopback_https",
+  "database": "fincontrol_dev",
+  "explicit_ca": true,
+  "tls_validation_enabled": true,
+  "manual_android_ca_installation": "CONFIRMADA_POR_OPERADOR",
+  "adb_reverse_port": 3443,
+  "android_browser_verified": false,
+  "live_status": 200,
+  "ready_status": 200,
+  "private_status": 401,
+  "checked_at": "2026-11-27T22:28:27.354Z"
+}

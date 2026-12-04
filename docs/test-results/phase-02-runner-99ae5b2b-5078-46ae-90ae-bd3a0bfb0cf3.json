@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-11-27T06:00:13.635Z",
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "runner_version": "9.0.0",
+  "driver_version": "8.23.1",
+  "runner_uses_real_postgres": true,
+  "transaction_mode": "outer ROLLBACK; runner BEGIN/COMMIT mapped to savepoints",
+  "first_migrations": 1,
+  "second_migrations": 0,
+  "constraint_checks": 17,
+  "lock_contention_verified": true,
+  "migration_failure_rolled_back": true,
+  "effective_grants_verified": true,
+  "application_authenticated": true,
+  "application_crud_executed": false,
+  "outer_rollback_verified": true,
+  "locks_released": true,
+  "limitation": "Ensayo externo con ROLLBACK; no COMMIT persistente, CRUD de aplicación ni API A/B/anónimo.",
+  "version_table_verified": true,
+  "schema_tables": 15,
+  "uncommitted_schema_invisible": true,
+  "boundaries": {
+    "savepoints": 2,
+    "releases": 1,
+    "rollbacks": 1
+  },
+  "logger_counts": {
+    "info": 7,
+    "warn": 2,
+    "error": 1
+  },
+  "finished_at": "2026-11-27T06:00:14.581Z"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "68a8b3e5-417a-464b-9b95-ef327483fadd",
+  "status": "EN_REVISION",
+  "checks": {
+    "dashboard_totals_and_historical_balance": true,
+    "empty_month": true,
+    "applied_filter_summary": true,
+    "network_error_and_retry": true,
+    "csv_uses_applied_not_edited_filter": true,
+    "native_save_cancel_and_cleanup": true,
+    "native_save_bytes_and_cleanup": true,
+    "native_chooser_opened_only": true,
+    "temporary_cache_empty_on_resume": true,
+    "continuation_fresh_login_logout": true,
+    "logout_and_cache_empty": true
+  },
+  "api_transport": "synthetic_double",
+  "native_csv_plugin": "real",
+  "session_storage": "synthetic_ram_double",
+  "owner_account_accessed": false,
+  "database_accessed": false,
+  "recipient_delivery_verified": false,
+  "source_evidence": "result.json",
+  "historical_checks": {
+    "dashboard_totals_and_historical_balance": true,
+    "empty_month": true,
+    "applied_filter_summary": true,
+    "network_error_and_retry": true,
+    "csv_uses_applied_not_edited_filter": true,
+    "native_save_cancel_and_cleanup": true,
+    "native_save_bytes_and_cleanup": true,
+    "native_chooser_opened_only": true
+  },
+  "continuation_session": "new_synthetic_ram_login_logout"
+}

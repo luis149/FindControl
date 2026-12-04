@@ -1,0 +1,33 @@
+{
+  "phase": 6,
+  "status": "EN_PROGRESO",
+  "authorization": "Hazlo para preparar flujo de recuperación; activación SMTP y ensayo separados",
+  "implementation": {
+    "screen": "/reset-password",
+    "entry": "Acceso > Olvidé mi contraseña > Ya tengo un enlace",
+    "link_delivery": "manual, solo enlaceHTTPS origenAPI exacto /reset-password#token=canónico",
+    "automatic_android_app_links": false,
+    "native_url_intent_handler": false,
+    "password": "15–128 puntosUnicode/máximo512bytes, sin recorte ni normalización, confirmación exacta",
+    "token": "solo memoria/cuerpoPOST, no query, logs ni webstorage",
+    "cleanup": "campos eliminados al terminar/salir, sesión local borrada durablemente tras204; fallo de borrado explícito",
+    "auto_login_or_auto_retry": false
+  },
+  "commands": [
+    { "command": "npm test vía Node24 portable", "exit_code": 0, "tests": 36, "new_recovery_tests": 6 },
+    { "command": "npm run lint vía portable", "exit_code": 0 },
+    { "command": "npm run typecheck vía portable", "exit_code": 0 },
+    { "command": "npm run cap:sync vía portable", "exit_code": 0 },
+    { "command": "npm run android:build vía portable", "exit_code": 0 }
+  ],
+  "new_apk_installed": false,
+  "smtp_activated": false,
+  "real_reset_attempted": false,
+  "persistent_account_password_changed": false,
+  "database_or_backend_env_changed": false,
+  "verification_limit": "Tests use explicit transport doubles. Backend previous integration evidence retained, not repeated.",
+  "pending": "Authorize local SMTP/reset trial and decide synthetic account versus owner-created persistent account. Automatic Android links remain pending.",
+  "independent_review": false,
+  "phase6_approved": false,
+  "commit_push": false
+}

@@ -1,0 +1,57 @@
+{
+  "phase": 6,
+  "status": "BLOQUEADA",
+  "trial": "2d8d75c9-ee0a-4e67-8931-d6eb7fad676f",
+  "synthetic_email": "mobile-lifecycle-2d8d75c9-ee0a-4e67-8931-d6eb7fad676f@example.test",
+  "checks": [
+    "phone_awake_unlocked",
+    "no_existing_reverse_3443",
+    "no_existing_fixture",
+    "development_database_ready",
+    "synthetic_account_registered",
+    "synthetic_operator_login",
+    "android_phase_signed-in"
+  ],
+  "real_https": true,
+  "real_postgresql": true,
+  "physical_android": true,
+  "smtp_activated": false,
+  "owner_account_modified": false,
+  "real_access_expiry_mode": true,
+  "screen_return_control": false,
+  "absolute_session_expiry_tested": false,
+  "test_failure_locations": [
+    "AuthenticatedLifecycleInstrumentedTest.java:177"
+  ],
+  "generic_exception_types": [],
+  "android_diagnostic": [],
+  "failure": "physical_authenticated_lifecycle_passed",
+  "elapsed_since_mobile_login_ms": 1109566,
+  "successful_refreshes_after_mobile_login": 0,
+  "phone_awake_at_end": true,
+  "phone_unlocked_at_end": false,
+  "visual_captures": [
+    "../docs/test-results/phase-06-lifecycle-visual-2d8d75c9-ee0a-4e67-8931-d6eb7fad676f/keyboard.png",
+    "../docs/test-results/phase-06-lifecycle-visual-2d8d75c9-ee0a-4e67-8931-d6eb7fad676f/login-error.png",
+    "../docs/test-results/phase-06-lifecycle-visual-2d8d75c9-ee0a-4e67-8931-d6eb7fad676f/home.png",
+    "../docs/test-results/phase-06-lifecycle-visual-2d8d75c9-ee0a-4e67-8931-d6eb7fad676f/profile.png"
+  ],
+  "android_progress": "access-wait-completed",
+  "synthetic_cleanup_status": 204,
+  "reverse_removed": true,
+  "private_fixture_removed": true,
+  "services_closed": true,
+  "synthetic_account_retained": true,
+  "http_statuses": [
+    202,
+    200,
+    204,
+    401,
+    204,
+    200,
+    204,
+    200,
+    200,
+    204
+  ]
+}

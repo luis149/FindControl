@@ -1,0 +1,51 @@
+{
+  "phase": 6,
+  "status": "EN_REVISION",
+  "authorization": "Sigue con lo siguiente",
+  "scope": "Accesibilidad de acceso, sin API ni datos de cuenta",
+  "changes": "NavigationInstrumentedTest amplía etiquetas, idioma español, viewport sin restricción de zoom, altura visible de controles y reflujo de main con WebView textZoom 200; restaura zoom original en finally",
+  "commands": [
+    {"command": "android-gradle.mjs instrumentation-apk mediante Node móvil", "result": "BUILD SUCCESSFUL, 31s"},
+    {"command": "adb install -r app-debug-androidTest.apk", "result": "Success"},
+    {"command": "am instrument NavigationInstrumentedTest", "result": "Finalizado: 2 pruebas, 1 correcta y 1 fallida, 394.547s"}
+  ],
+  "blocking_evidence": "dumpsys power: mWakefulness=Dozing; dumpsys window: mDreamingLockscreen=true",
+  "background_shell": "sh_22f8967d4001uV4Z9puJ2RUISQ",
+  "final_result": {
+    "navigation_background": "PASS",
+    "accessibility_double_text": "FAIL antes de aserciones: startActivitySync no pudo iniciar MainActivity dentro de 45000ms",
+    "cause": "No confirmada; teléfono Dozing/lockscreen observado durante ejecución. No atribuir exclusivamente al bloqueo sin reproducir",
+    "running": false
+  },
+  "targeted_retry": {
+    "authorization": "Propietario: listo",
+    "preflight": "mWakefulness=Awake, mDreamingLockscreen=false",
+    "command": "adb shell am instrument -w -r -e class ec.fincontrol.app.NavigationInstrumentedTest#accessLabelsTargetsAndDoubleTextSize ec.fincontrol.app.test/androidx.test.runner.AndroidJUnitRunner",
+    "result": "OK (1 test)",
+    "seconds": 2.214,
+    "checks": [
+      "Documento en español",
+      "Viewport no deshabilita zoom",
+      "Inputs de acceso con etiquetas asociadas",
+      "Controles visibles de acceso con nombre y altura mínima 48px (tolerancia 0.5px)",
+      "Main de acceso sin desborde horizontal con WebView textZoom200",
+      "Etiquetas presentes con texto aumentado"
+    ],
+    "scope": "Solo pantalla de acceso; zoom local restaurado en finally, sin configuración global ni datos de cuenta"
+  },
+  "contrast_calculation": {
+    "method": "Luminancia relativa sRGB WCAG, colores CSS opacos, (Lmax+0.05)/(Lmin+0.05)",
+    "166534_on_ffffff": 7.13,
+    "475569_on_ffffff": 7.58,
+    "334155_on_ffffff": 10.35,
+    "0f172a_on_f8fafc": 17.06,
+    "ffffff_on_064e3b": 9.72
+  },
+  "limits": [
+    "Cálculo de cinco pares no es auditoría visual completa ni verifica controles deshabilitados",
+    "Reensayo acredita solo aserciones de pantalla de acceso; no todas las pantallas, tamaños táctiles en ancho ni lectura visual completa",
+    "No TalkBack ni navegación con lector de pantalla verificados",
+    "No cambios a bloqueo, ajustes globales de texto, API, SMTP o cuenta habitual"
+  ],
+  "phase6_approved": false
+}

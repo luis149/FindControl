@@ -1,0 +1,12 @@
+{
+  "status": "EN_REVISION",
+  "read_only": true,
+  "listener_started": false,
+  "trust_installed": false,
+  "database_modified": false,
+  "runtime_config_valid": true,
+  "app_readiness_verified": true,
+  "tls_key_matches_current_certificate": true,
+  "git_ignored": true,
+  "checked_at": "2026-11-27T21:02:39.357Z"
+}

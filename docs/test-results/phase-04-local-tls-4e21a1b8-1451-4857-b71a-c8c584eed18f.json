@@ -1,0 +1,18 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "real_https_socket": true,
+  "database_double": true,
+  "real_postgres": false,
+  "trust_store_modified": false,
+  "android_tested": false,
+  "persistent_listener": false,
+  "valid_chain_and_hostname": true,
+  "untrusted_chain_rejected": true,
+  "wrong_hostname_rejected": true,
+  "liveness_status": 200,
+  "private_status": 401,
+  "readiness_status": 503,
+  "listener_closed": true,
+  "checked_at": "2026-11-27T20:02:24.534Z"
+}

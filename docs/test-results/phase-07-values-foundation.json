@@ -1,0 +1,23 @@
+{
+  "phase": 7,
+  "status": "EN_PROGRESO",
+  "authorization": "Propietario si: cierre6 con excepciónDEC039 e inicio7",
+  "branch": "feature/f07-transactions",
+  "scope": "Validadores financieros y huella canónica, sin nuevas rutas",
+  "commands": [
+    {"command": "npm.cmd test desde backend", "exit_code": 0, "tests": 104, "new_tests": 10},
+    {"command": "npm.cmd run lint desde backend", "exit_code": 0},
+    {"command": "npm.cmd run typecheck desde backend", "exit_code": 0}
+  ],
+  "money": "BigInt centavos interno, cadena decimal JSON; sin floats",
+  "idempotency": "Solo huella; persistencia/replay/concurrencia pendientes",
+  "database_accessed": false,
+  "migrations_run": false,
+  "new_dependencies": false,
+  "financial_routes_registered": false,
+  "new_mobile_functionality_installed": false,
+  "owner_account_modified": false,
+  "independent_review": false,
+  "phase7_approved": false,
+  "commit_push": false
+}

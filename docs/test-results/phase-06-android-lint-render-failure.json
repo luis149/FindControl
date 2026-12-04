@@ -1,0 +1,14 @@
+{
+  "phase": 6,
+  "command": "node operations/mobile-node.mjs npm run android:verify",
+  "exit_code": 1,
+  "assembleDebug": "completed",
+  "testDebugUnitTest": "completed",
+  "assembleDebugAndroidTest": "completed, not installed or executed",
+  "failed_task": ":app:lintReportDebug",
+  "exception": "Index 24 out of bounds for length 19",
+  "text_report": { "errors": 0, "warnings": 19 },
+  "diagnosis": "Initial HTML hypothesis disproved. Failure persists without HTML; stacktrace identifies com.android.tools.lint.SarifReporter.computeContext(SarifReporter.kt:537).",
+  "next": "Disable only SARIF rendering; restore HTML, retain lint checks/failure policy and text/XML reports. Manifest permission ordering corrected.",
+  "device_tested": false
+}

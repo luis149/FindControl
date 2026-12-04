@@ -1,0 +1,17 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_dev",
+  "read_only": true,
+  "admin_connection_attempted": false,
+  "database_modified": false,
+  "migrations_applied": false,
+  "runtime_env_created": false,
+  "trust_installed": false,
+  "migrator_authenticated_and_scoped": true,
+  "application_authenticated_and_scoped": true,
+  "application_limited_privileges_verified": true,
+  "empty_database_verified": true,
+  "ownership_and_markers_verified": true,
+  "checked_at": "2026-11-27T20:39:27.604Z"
+}

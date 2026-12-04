@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-11-27T05:43:22.561Z",
+  "status": "BLOQUEADA",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "roles_created": true,
+  "database_created": true,
+  "schema_constraints_passed": false,
+  "rollback_verified": false,
+  "application_authenticated": false,
+  "application_ddl_denied": false,
+  "credentials": "backend/.env.test.dpapi (Windows DPAPI; sin contraseña administrativa)",
+  "limitation": "No prueba API, A/B/anónimo ni runner node-pg-migrate.",
+  "provisioning_mode": "pgadmin",
+  "stage": "schema-constraints",
+  "pgadmin_preparation_verified": true,
+  "failure_category": "sql_or_process_failure",
+  "failure_message": "La operación SQL o el proceso no pudo completarse.",
+  "schema_diagnostic": "psql:F:/Users/lv528/Downloads/Luis Vidal - Sexto Semestre - Nueva Malla/Desarrollo de aplicaciones moviles/FinControl/backend/tests/schema-constraints.sql:145: ERROR:  llave duplicada viola restricción de unicidad «notifications_budget_id_period_event_type_key»\r\nDETALLE:  Ya existe la llave (budget_id, period, event_type)=(e738a106-293a-4813-9aa5-23b0c0ffb2db, 2026-11-01, zero_exceeded).\r\nCONTEXTO:  sentencia SQL: «INSERT INTO fincontrol.notifications(user_id, budget_id, period, event_type)\r\n      VALUES (user_b, budget_a, '2026-11-01', 'zero_exceeded')»\r\nfunción PL/pgSQL inline_code_block en la línea 101 en sentencia SQL\r\n",
+  "error": "schema-constraints: La operación SQL o el proceso no pudo completarse. (salida 3). No reintentar sin revisar el informe.",
+  "finished_at": "2026-11-27T05:43:23.737Z"
+}

@@ -1,0 +1,174 @@
+{
+  "mode": "read_only",
+  "database": "fincontrol_test",
+  "checks": [
+    {
+      "role": "migrator",
+      "code": "identity",
+      "correct_database": true,
+      "read_only": true,
+      "limited": true
+    },
+    {
+      "role": "migrator",
+      "code": "public_schema_usage",
+      "result": [
+        {
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "role": "migrator",
+      "code": "version_privilege_by_name",
+      "result": [
+        {
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "role": "migrator",
+      "code": "version_privilege_by_oid",
+      "result": [
+        {
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "role": "migrator",
+      "code": "app_schema_usage",
+      "result": [
+        {
+          "allowed": true
+        }
+      ]
+    },
+    {
+      "role": "application",
+      "code": "identity",
+      "correct_database": true,
+      "read_only": true,
+      "limited": true
+    },
+    {
+      "role": "application",
+      "code": "public_schema_usage",
+      "result": [
+        {
+          "allowed": false
+        }
+      ]
+    },
+    {
+      "role": "application",
+      "code": "version_privilege_by_name",
+      "sqlstate": "42501"
+    },
+    {
+      "role": "application",
+      "code": "version_privilege_by_oid",
+      "result": [
+        {
+          "allowed": false
+        }
+      ]
+    },
+    {
+      "role": "application",
+      "code": "app_schema_usage",
+      "result": [
+        {
+          "allowed": true
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "tablename": "access_tokens",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "budgets",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "categories",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "deletion_jobs",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "goal_entries",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "goals",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "idempotency_operations",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "notifications",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "password_reset_tokens",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "preferences",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "profiles",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "refresh_tokens",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "sessions",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "transactions",
+      "tableowner": "fincontrol_test_migrator"
+    },
+    {
+      "tablename": "users",
+      "tableowner": "fincontrol_test_migrator"
+    }
+  ],
+  "counts": {
+    "access_tokens": 3,
+    "budgets": 0,
+    "categories": 10,
+    "deletion_jobs": 0,
+    "goal_entries": 0,
+    "goals": 0,
+    "idempotency_operations": 3,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "preferences": 2,
+    "profiles": 2,
+    "refresh_tokens": 3,
+    "sessions": 3,
+    "transactions": 3,
+    "users": 2
+  },
+  "migrations": [
+    {
+      "name": "1795651200000_core"
+    }
+  ],
+  "status": "EN_REVISION",
+  "checked_at": "2026-12-01T15:39:44.190Z"
+}

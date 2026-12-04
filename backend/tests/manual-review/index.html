@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>FinControl · revisión guiada de fase 5</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./panel.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="white" d="M42 4C17 4 5 16 7 31c2 12 16 18 25 9C42 30 39 17 42 4Z"/><path fill="#064e3b" d="M16 27h5v12h-5zm8-7h5v19h-5zm8-7h5v22h-5z"/></svg>
+    <div><strong>FinControl</strong><div>Tu dinero, en buenas manos</div></div></div>
+    <p>REVISIÓN GUIADA · FASE 5 · NO ES LA APP ANDROID FINAL</p>
+    <h1>Comprueba lo que debe funcionar</h1>
+    <p>Una acción a la vez. Lee qué revisas, observa el resultado y marca tu propia valoración.</p>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="instructions">
+      <h2 id="instructions">Antes de empezar</h2>
+      <ol>
+        <li>Usa solo esta demostración y los usuarios ficticios A/B. No escribas datos personales.</li>
+        <li>Sigue los pasos en orden. «Rechazado» es correcto cuando se prueba una acción que debe impedirse.</li>
+        <li>El resultado técnico no es tu aprobación: marca tú «Correcto», «Hay un fallo» o «No pude revisar».</li>
+        <li>Si no coincide o aparece un error, detente y anota el número del paso. No repitas ni reinicies por tu cuenta.</li>
+      </ol>
+      <p class="status" id="connection" role="status" aria-live="polite">GUÍA SIN CONEXIÓN · puedes leer e imprimir. Las acciones reales están desactivadas hasta activar la sesión de revisión.</p>
+      <p id="run-label">Revisión humana: pendiente. Leer esta guía no ejecuta ni aprueba ninguna prueba.</p>
+      <button id="connect" type="button" hidden>Conectar demostración autorizada</button>
+      <button id="print" type="button">Imprimir guía / Guardar PDF</button>
+      <p class="print-tip">Para papel o PDF: usa este botón o Ctrl+P, tamaño A4. Desactiva encabezados/pies del navegador si no quieres imprimir la ruta local. Nunca compartas la URL de acceso de una revisión activa.</p>
+    </section>
+    <section aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Tu lista de comprobación</h2>
+      <p class="counter" id="progress">0 pasos ejecutados · 0 valoraciones humanas</p>
+      <div id="cases"></div>
+      <noscript>Activa JavaScript para mostrar el panel. La versión de lectura también está disponible en la guía Markdown indicada por el operador.</noscript>
+    </section>
+    <section class="closing">
+      <h2>Al terminar, dime lo que observaste</h2>
+      <p>Ejemplo: «Revisé los pasos 1 al 11. El 5 no mostró el nombre nuevo. Los demás coincidieron».</p>
+      <p>No pegues contraseñas, enlaces, tokens ni datos de otras aplicaciones. Una captura debe mostrar solo este panel.</p>
+      <p>El operador cerrará los servicios y retirará únicamente los datos del ensayo con el permiso correspondiente. Cerrar esta pestaña no apaga los servicios ni borra la base de pruebas.</p>
+      <p><strong>Esto no cierra automáticamente la fase 5 ni autoriza comenzar la fase 6.</strong></p>
+      <label for="general">Observaciones generales (sin datos personales)</label>
+      <textarea id="general" rows="4" maxlength="1500" placeholder="Escribe aquí tus observaciones para imprimirlas. No se guardan automáticamente."></textarea>
+      <p>Nombre/iniciales del revisor: ____________________ Fecha: ____________________</p>
+    </section>
+  </main>
+  <footer>Herramienta temporal de QA · API real solo al activar sesión autorizada · no certifica Android, accesibilidad integral ni seguridad completa.</footer>
+</body>
+</html>

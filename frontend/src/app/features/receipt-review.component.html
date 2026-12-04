@@ -1,0 +1,109 @@
+<div class="receipt-review" [attr.aria-busy]="vm.stage === 'loading'">
+  <app-receipt-preview />
+  <section class="demo-notice" aria-labelledby="receipt-demo-title">
+    <p class="eyebrow">DEMOSTRACIÓN LOCAL · DATOS FICTICIOS</p>
+    <h2 id="receipt-demo-title">Revisa antes de preparar un gasto</h2>
+    <p>Demostración independiente: los campos siguientes no proceden de la imagen que elijas arriba.</p>
+    <p>Este ejemplo no lee facturas ni usa un motor OCR. No abre la cámara, no envía datos y no registra movimientos.</p>
+    <p class="hint">No introduzcas datos reales. La demostración no activa el OCR ni cambia tus preferencias de privacidad.</p>
+  </section>
+
+  @if (vm.stage !== 'prepared') {
+    <figure class="receipt-paper" aria-labelledby="receipt-example-title">
+      <figcaption id="receipt-example-title">Comprobante ficticio · no es una fotografía</figcaption>
+      <strong>{{ vm.example.merchant }}</strong>
+      <p>Fecha de ejemplo: {{ vm.example.date }}</p>
+      <div class="paper-row"><span>Material educativo · ejemplo</span><span>20.05 USD</span></div>
+      <div class="paper-row paper-total"><span>Total ficticio</span><strong>{{ vm.example.total }} USD</strong></div>
+      <p class="hint">Vista ilustrativa en pantalla. No se procesa ninguna imagen.</p>
+    </figure>
+    <section class="card demo-options" aria-labelledby="receipt-options-title">
+      <h2 id="receipt-options-title">Probar el recorrido</h2>
+      <label for="receipt-scenario">Escenario ficticio</label>
+      <select id="receipt-scenario" [ngModel]="vm.scenario" (ngModelChange)="vm.setScenario($event)"
+        [disabled]="vm.stage === 'loading' || vm.stage === 'review'">
+        <option value="complete">Campos de ejemplo disponibles</option>
+        <option value="incomplete">Campos por completar manualmente</option>
+        <option value="error">Fallo ficticio del extractor</option>
+      </select>
+      <label class="check-row" for="receipt-demo-consent">
+        <input id="receipt-demo-consent" type="checkbox" [ngModel]="vm.consent" (ngModelChange)="vm.setConsent($event)">
+        <span>Acepto probar el ejemplo ficticio. Esto no activa el OCR ni envía datos.</span>
+      </label>
+      @if (vm.stage === 'idle' || vm.stage === 'error') {
+        <button type="button" class="primary" (click)="start()" [disabled]="!vm.consent">
+          {{ vm.stage === 'error' ? 'Volver a cargar el ejemplo' : 'Cargar campos ficticios' }}
+        </button>
+      }
+    </section>
+  }
+
+  @if (vm.stage === 'loading') { <p role="status" aria-live="polite">Cargando campos ficticios… Puedes cancelar sin guardar nada.</p> }
+  @if (vm.notice) { <p class="notice" role="status" aria-live="polite">{{ vm.notice }}</p> }
+  @if (vm.error) { <p id="receipt-error" class="error" role="alert" tabindex="-1">{{ vm.error }}</p> }
+
+  @if (vm.stage === 'review') {
+    <section class="card">
+      <h2 id="receipt-editor-title" tabindex="-1">Corrige los datos del ejemplo</h2>
+      <p>Los campos son candidatos ficticios, no datos verificados. La hora y la categoría debes elegirlas tú.</p>
+      @if (!vm.candidates?.merchant || !vm.candidates?.date || !vm.candidates?.total) {
+        <p class="missing" role="status">El ejemplo no aporta todos los campos. Completa los que faltan antes de continuar.</p>
+      }
+      @if (vm.candidates?.category) { <p class="hint">Categoría sugerida ficticia: {{ vm.candidates?.category }}. No se selecciona automáticamente.</p> }
+      <form #receiptForm="ngForm" (ngSubmit)="prepare()" autocomplete="off">
+        <label for="receipt-merchant">Establecimiento · ejemplo</label>
+        <input id="receipt-merchant" name="merchant" type="text" required maxlength="240"
+          [ngModel]="vm.form.merchant" (ngModelChange)="edit('merchant', $event)">
+        <div class="date-time">
+          <div><label for="receipt-date">Fecha del gasto</label>
+            <input id="receipt-date" name="date" type="date" required [ngModel]="vm.form.date" (ngModelChange)="edit('date', $event)">
+          </div>
+          <div><label for="receipt-time">Hora del gasto</label>
+            <input id="receipt-time" name="time" type="time" required [ngModel]="vm.form.time" (ngModelChange)="edit('time', $event)">
+          </div>
+        </div>
+        <p class="hint">Zona fija de la demostración: {{ vm.zone }}. No se supone una hora a partir de la fecha.</p>
+        <label for="receipt-total">Importe positivo · USD</label>
+        <input id="receipt-total" name="total" type="text" inputmode="decimal" required maxlength="30"
+          [ngModel]="vm.form.total" (ngModelChange)="edit('total', $event)" aria-describedby="receipt-money-hint">
+        <p id="receipt-money-hint" class="hint">Ejemplo: 20.05 o 20,05. Sin separadores de miles ni conversión de moneda.</p>
+        <label for="receipt-category">Categoría de demostración</label>
+        <select id="receipt-category" name="category" required [ngModel]="vm.form.category_id" (ngModelChange)="edit('category_id', $event)">
+          <option value="">Selecciona una categoría ficticia</option>
+          @for (category of vm.categories; track category.id) { <option [value]="category.id">{{ category.name }}</option> }
+        </select>
+        <p class="hint">Estas categorías son del ejemplo, no de tu cuenta.</p>
+        <label class="check-row" for="receipt-reviewed">
+          <input id="receipt-reviewed" name="reviewed" type="checkbox" [ngModel]="vm.reviewed" (ngModelChange)="vm.setReviewed($event)">
+          <span>He revisado los campos y entiendo que solo se preparará un borrador ficticio, sin guardar un gasto.</span>
+        </label>
+        <p class="hint">Si vuelves a editar un campo, tendrás que confirmar la revisión otra vez.</p>
+        <button type="submit" class="primary" [disabled]="!vm.reviewed || receiptForm.invalid">Preparar borrador ficticio</button>
+      </form>
+    </section>
+  }
+
+  @if (vm.draft; as draft) {
+    <section class="card draft" aria-labelledby="receipt-draft-title">
+      <p class="eyebrow">SOLO EN ESTA PANTALLA · NO GUARDADO</p>
+      <h2 id="receipt-draft-title" tabindex="-1">Borrador de demostración</h2>
+      <dl>
+        <dt>Establecimiento</dt><dd>{{ draft.description }}</dd>
+        <dt>Fecha y hora · {{ vm.zone }}</dt><dd>{{ vm.draftLocal }}</dd>
+        <dt>Importe de gasto</dt><dd>{{ draft.amount }} USD</dd>
+        <dt>Categoría ficticia</dt>
+        <dd>@for (category of vm.categories; track category.id) { @if (category.id === draft.category_id) { {{ category.name }} } }</dd>
+      </dl>
+      <p>No se ha creado ningún movimiento. Este borrador no se enviará a la API y no se transferirá al formulario real.</p>
+      <button type="button" (click)="cancel()">Descartar borrador</button>
+    </section>
+  }
+
+  <div class="actions">
+    @if (vm.stage !== 'prepared') { <button type="button" (click)="cancel()">Cancelar y descartar</button> }
+    <button type="button" (click)="leave('Perfil')">Volver a Perfil</button>
+    <button type="button" (click)="leave('Movimientos')">Salir del ejemplo y abrir registro manual</button>
+  </div>
+  <p class="hint">Al cancelar, cambiar de pantalla o enviar la app al fondo se retiran los datos del ejemplo. No se recargan automáticamente.</p>
+  <p class="hint">La detección de duplicados y el guardado real todavía no están disponibles.</p>
+</div>

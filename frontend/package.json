@@ -1,0 +1,45 @@
+{
+  "name": "fincontrol-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.5 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "config": "node operations/public-config.mjs",
+    "start": "npm run config && ng serve --host 127.0.0.1",
+    "build": "npm run config && ng build",
+    "typecheck": "npm run config && ngc -p tsconfig.app.json --noEmit",
+    "lint": "eslint src",
+    "test": "tsc -p tsconfig.tests.json && node --test tests/*.test.mjs",
+    "test:native:crypto": "node operations/test-native-crypto.mjs",
+    "cap:sync": "npm run build && cap sync android",
+    "android:build": "node operations/prepare-debug-signing.mjs && node operations/android-gradle.mjs assemble",
+    "android:verify": "node operations/prepare-debug-signing.mjs && node operations/android-gradle.mjs verify"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/forms": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@angular/router": "22.3.0",
+    "@capacitor/android": "9.0.0",
+    "@capacitor/app": "9.0.0",
+    "@capacitor/core": "9.0.0",
+    "@ionic/angular": "9.0.14",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "zone.js": "0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@capacitor/cli": "9.0.0",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

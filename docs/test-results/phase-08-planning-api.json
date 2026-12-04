@@ -1,0 +1,49 @@
+{
+  "phase": 8,
+  "decision": "DEC-052",
+  "date": "2026-12-01",
+  "status": "EN_REVISION",
+  "phase_status": "EN_PROGRESO",
+  "increment": "protected_planning_api_and_transactional_alert_reconciliation",
+  "branch": "feature/f08-budgets-goals",
+  "environment": { "platform": "win32", "shell": "PowerShell", "node": "v22.23.5", "npm": "10.9.9", "git": "2.54.0.windows.1" },
+  "verification": [
+    { "command": "npm.cmd test", "directory": "backend", "exit_code": 0, "tests": 176, "passed": 176, "failed": 0, "skipped": 0, "suite_duration_ms": 38402.6453, "includes_build": true },
+    { "command": "npm.cmd run lint", "directory": "backend", "exit_code": 0 },
+    { "command": "npm.cmd run typecheck", "directory": "backend", "exit_code": 0 },
+    { "command": "npm.cmd run docs:openapi:check", "directory": "backend", "exit_code": 0, "includes_build": true }
+  ],
+  "openapi": { "operations": 38, "paths": 25, "new_planning_operations": 14, "reproducible": true },
+  "new_api_tests": { "file": "backend/tests/planning-api.test.mjs", "count": 20, "http": "Fastify inject real", "identity": "explicit test double", "persistence": "explicit in-memory and SQL test doubles" },
+  "coverage": [
+    "anonymous_denied_before_validation_on_14_operations",
+    "budget_goal_entry_notification_ownership_with_doubles",
+    "body_allowlist_money_dates_and_output_serialization",
+    "shared_idempotency_namespace_and_replay_before_deleted_resource",
+    "zero_budget_and_exact_threshold_calculations",
+    "goal_overcontribution_and_excess_withdrawal",
+    "archived_goal_blocks_new_entries_until_reactivated",
+    "notification_read_is_idempotent",
+    "sql_call_order_rollback_and_owner_filters_with_doubles",
+    "alert_reconciliation_hooks_in_financial_and_timezone_changes"
+  ],
+  "limits": {
+    "postgres_accessed_this_run": false,
+    "phase8_real_postgres_verified": false,
+    "sql_syntax_and_locks_verified_against_postgres": false,
+    "real_concurrent_withdrawal_verified": false,
+    "real_durable_alert_deduplication_verified": false,
+    "https_or_android_tested_this_run": false,
+    "new_mobile_screens": false,
+    "preferences_api_implemented": false,
+    "notification_os_delivery_activated": false,
+    "migrations_executed": false,
+    "services_started": false,
+    "owner_account_modified": false,
+    "phase8_approved": false,
+    "independent_reviewer": false,
+    "commits_push_pr": false
+  },
+  "frontend": "Unchanged; previous 61/61 evidence not rerun.",
+  "next": "Dedicated isolated PostgreSQL trial executor pending; operational permission required before SQL."
+}

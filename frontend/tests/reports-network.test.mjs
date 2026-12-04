@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+test('Android reportes real usa fetch/TLS normales, fixture opt-in y solo sesiónRAMdoble, sinAPIfixture', () => {
+  const activity = read('../android/app/src/debug/java/ec/fincontrol/app/ReportsNetworkActivity.java');
+  const testJava = read('../android/app/src/androidTest/java/ec/fincontrol/app/ReportsNetworkInstrumentedTest.java');
+  const manifest = read('../android/app/src/debug/AndroidManifest.xml');
+  assert.match(activity, /reports-network-/); assert.match(activity, /synthetic-only/);
+  assert.match(activity, /CsvExportPlugin.class, ReportsNetworkMemorySessionPlugin.class, AppPlugin.class/);
+  assert.match(activity, /127.0.0.1/); assert.match(activity, /uri.getPort\(\) == 3443/);
+  assert.match(activity, /reports\/\(summary\|transactions/);
+  assert.doesNotMatch(activity, /setWebContentsDebuggingEnabled\(true\)|onReceivedSslError|SessionVault|SecureSessionPlugin.class|fixture.js|window.fetch/);
+  assert.match(manifest, /ReportsNetworkActivity" android:exported="false"/);
+  assert.match(manifest, /taskAffinity="ec.fincontrol.app.reportsnetwork" android:excludeFromRecents="true"/);
+  assert.match(testJava, /REPORTS_EXISTING_EXPORTS_REFUSE_TEST/);
+  assert.match(testJava, /csv_sha256/); assert.match(testJava, /REPORTS_SYSTEM_DOCUMENT_PICKER_REQUIRED/);
+  assert.match(testJava, /sendKeyDownUpSync\(KeyEvent.KEYCODE_BACK\)/);
+  assert.match(testJava, /real_logout_and_cache_empty/);
+  assert.doesNotMatch(testJava, /pm grant|localStorage|SessionVault\.|SecureSessionPlugin\.|MainActivity.class/);
+});

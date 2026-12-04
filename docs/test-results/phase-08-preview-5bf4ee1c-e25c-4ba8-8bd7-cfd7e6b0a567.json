@@ -1,0 +1,17 @@
+{
+  "phase": 8,
+  "decision": "DEC-055",
+  "id": "5bf4ee1c-e25c-4ba8-8bd7-cfd7e6b0a567",
+  "status": "EN_REVISION",
+  "api": "explicit in-memory test double",
+  "real_android_webview_angular": true,
+  "postgres_accessed": false,
+  "native_bridge_used": false,
+  "owner_activity_opened": false,
+  "owner_session_accessed": false,
+  "notification_permission_requested": false,
+  "notification_delivery_tested": false,
+  "adb_exit_code": 0,
+  "passed": true,
+  "checked_at": "2026-12-02T05:50:52.255Z"
+}

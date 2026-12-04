@@ -1,0 +1,42 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.55; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #064e3b; color: white; padding: 32px max(24px, calc((100vw - 1000px) / 2)); }
+header h1 { margin: 16px 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+header p { max-width: 70ch; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { width: 48px; height: 48px; }
+.brand strong { font-size: 1.5rem; }
+main { max-width: 1048px; margin: 24px auto; padding: 0 24px; }
+.intro, .case, .closing { background: white; border: 1px solid #cbd5e1; border-radius: 16px; margin: 20px 0; padding: 24px; overflow-wrap: anywhere; }
+h2 { font-size: 1.35rem; margin-top: 0; }
+h3 { font-size: 1.05rem; margin-bottom: 4px; }
+p { margin: 10px 0; }
+.expected { padding: 12px; border-left: 4px solid #166534; background: #f0fdf4; }
+.observed { padding: 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; }
+.status { padding: 16px; background: #fffbeb; border: 1px solid #92400e; color: #78350f; font-weight: 600; }
+button { font: inherit; background: #166534; color: white; border: 2px solid #166534; border-radius: 8px; padding: 10px 16px; min-height: 48px; cursor: pointer; margin: 8px 8px 8px 0; }
+button:disabled { background: #e2e8f0; color: #475569; border-color: #94a3b8; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+fieldset { border: 1px solid #94a3b8; border-radius: 8px; padding: 12px; margin-top: 16px; }
+fieldset label { display: inline-flex; align-items: center; min-height: 48px; margin-right: 16px; gap: 8px; }
+input[type="radio"] { width: 20px; height: 20px; }
+textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid #64748b; border-radius: 8px; resize: vertical; }
+.counter { font-weight: 700; }
+.print-tip, footer { color: #475569; font-size: .95rem; }
+footer { max-width: 1048px; padding: 24px; margin: auto; }
+.paper-only { display: none; }
+@media (max-width: 520px) { main { padding: 0 12px; } .intro, .case, .closing { padding: 16px; } fieldset label { display: flex; } }
+@page { size: A4; margin: 16mm; }
+@media print {
+  :root { background: white; color: black; font-size: 10pt; }
+  header { background: white; color: black; padding: 0; border-bottom: 2px solid black; }
+  .brand svg, button, textarea, .print-tip { display: none !important; }
+  main { padding: 0; margin: 0; max-width: none; }
+  .intro, .case, .closing { border: 1px solid #777; box-shadow: none; border-radius: 0; padding: 10pt; margin: 12pt 0; }
+  .case, fieldset, .observed, .expected { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .status, .expected, .observed { color: black; background: white; border-color: #777; }
+  .paper-only { display: block; min-height: 40pt; border-bottom: 1px solid #777; white-space: pre-wrap; }
+  footer { padding: 10pt 0; }
+}

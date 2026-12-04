@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Solo debug: sandbox de QA no exportado, sin bridge ni sesión nativa. -->
+        <activity android:name=".LedgerPreviewActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <activity android:name=".LedgerNetworkActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <activity android:name=".PlanningPreviewActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <activity android:name=".NativeAlertsPreviewActivity" android:exported="false"
+            android:theme="@style/AppTheme.NoActionBarLaunch" />
+        <activity android:name=".PlanningNetworkActivity" android:exported="false"
+            android:theme="@style/AppTheme.NoActionBarLaunch" />
+        <activity android:name=".ReportsNetworkActivity" android:exported="false"
+            android:taskAffinity="ec.fincontrol.app.reportsnetwork" android:excludeFromRecents="true"
+            android:theme="@style/AppTheme.NoActionBarLaunch" />
+    </application>
+</manifest>

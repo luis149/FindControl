@@ -1,0 +1,30 @@
+{
+  "status": "BLOQUEADA",
+  "stage": "reset-smtp-real",
+  "database": "fincontrol_test",
+  "real_postgres": true,
+  "real_argon2": true,
+  "http_transport": "Fastify inject; no socket HTTPS ni Android",
+  "development_modified": false,
+  "credentials_modified": false,
+  "smtp_started": true,
+  "migration_committed": true,
+  "synthetic_auth_committed": true,
+  "own_objects_removed": false,
+  "failure_preserves_state": true,
+  "checks": [
+    "initial_test_empty",
+    "limited_app_role_no_dev_or_ddl",
+    "registration_duplicate_uniform_and_atomic",
+    "profile_sessions_A_B_anonymous_and_reauth",
+    "refresh_rotation_reuse_revokes_all_accesses",
+    "concurrent_refresh_one_success_then_family_revoked",
+    "access_refresh_absolute_expiry",
+    "SMTP_real_new_request_invalidates_old_reset_single_use_concurrent",
+    "reset_revokes_all_A_sessions_refresh_and_old_password_not_B"
+  ],
+  "reset_smtp_mode": true,
+  "real_smtp_tls": true,
+  "failure_code": "RESET_PERSISTENCE_NOT_HASH_OR_BOUNDED",
+  "checked_at": "2026-11-30T22:10:05.197Z"
+}

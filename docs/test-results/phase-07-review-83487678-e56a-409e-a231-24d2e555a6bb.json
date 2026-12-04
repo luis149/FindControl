@@ -1,0 +1,32 @@
+{
+  "decision": "DEC-049",
+  "capture_id": "83487678-e56a-409e-a231-24d2e555a6bb",
+  "status": "BLOQUEADA",
+  "stage": "native_cancel",
+  "android_seconds": 9.578,
+  "tests": 1,
+  "failures": 1,
+  "failure_code": "REVIEW_NATIVE_BUTTON_Cancelar",
+  "adb_exit_is_not_test_success": true,
+  "passed_before_failure": [
+    "isolated_Angular_without_native_session",
+    "heading_focus",
+    "paging_30_60_65_unique_order",
+    "expense_filter_30_then_33",
+    "search_one_result",
+    "editor_heading_focus"
+  ],
+  "not_verified": [
+    "native_cancel_no_write",
+    "native_confirm_one_delete",
+    "zoom_200",
+    "error_focus_and_retry",
+    "final_captures"
+  ],
+  "development_accessed": false,
+  "owner_session_used": false,
+  "api_mocked": true,
+  "database_used": false,
+  "diagnostic_change": "Comparación de texto nativo ahora ignora mayúsculas/minúsculas; fallo futuro distingue raíz accesible ausente/presente. Causa no confirmada todavía.",
+  "retest_pending": true
+}

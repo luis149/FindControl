@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --forest: #064e3b;
+  --primary: #166534;
+  --income: #15803d;
+  --expense: #b91c1c;
+  --text: #0f172a;
+  --muted: #475569;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --line: #cbd5e1;
+  --income-soft: #e9f7ee;
+  --expense-soft: #fef0f0;
+  --orange: #9a3412;
+  --blue: #1d4ed8;
+  --purple: #7e22ce;
+  --yellow: #854d0e;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --radius: 16px;
+  --shadow: 0 4px 18px #0f172a08;
+  --touch: 48px;
+}

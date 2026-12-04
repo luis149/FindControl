@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>FinControl · Prototipo de diseño</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="validation.js" defer></script>
+  <script src="secondary.js" defer></script>
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <aside class="demo-banner">PROTOTIPO · Datos ficticios · Sin conexión a la API</aside>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand"><img src="logo.svg" alt="" width="32" height="36"><span>FinControl</span></div>
+      <button type="button" id="notifications" class="header-button" aria-label="Ver notificaciones de ejemplo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3ZM10 20h4M12 2v2"/></svg></button>
+      <div class="heading"><p id="greeting">Tu dinero, en buenas manos</p><h1 id="page-title" tabindex="-1">Inicio</h1></div>
+    </header>
+    <main id="main-content"></main>
+    <nav id="navigation" aria-label="Navegación principal"></nav>
+  </div>
+  <details class="demo-tools">
+    <summary>Herramientas del prototipo</summary>
+    <label for="demo-state">Estado de la pantalla</label>
+    <select id="demo-state">
+      <option value="ready">Con datos ficticios</option><option value="loading">Carga</option>
+      <option value="empty">Vacío</option><option value="error">Error</option><option value="offline">Sin conexión</option>
+    </select>
+    <p>Sin persistencia, correo, autenticación, IA ni operaciones financieras. No introduzcas datos reales.</p>
+  </details>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="editor" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <div class="dialog-heading"><h2 id="dialog-title"></h2><button type="button" data-close aria-label="Cerrar diálogo">×</button></div>
+      <details class="dialog-tools"><summary>Variantes de esta pantalla (diseño)</summary>
+        <label for="secondary-state">Estado de ejemplo</label>
+        <select id="secondary-state"><option value="ready">Con datos ficticios</option><option value="loading">Carga</option><option value="empty">Vacío</option><option value="error">Error</option><option value="offline">Sin conexión</option></select>
+      </details>
+      <section id="secondary-feedback" class="notice" role="status" hidden></section>
+      <div id="dialog-fields"></div>
+      <p id="form-feedback" role="alert"></p>
+      <div class="actions"><button type="button" data-close>Cancelar</button><button type="submit" class="primary">Simular confirmación</button></div>
+    </form>
+  </dialog>
+  <dialog id="discard" aria-labelledby="discard-title" aria-describedby="discard-message">
+    <h2 id="discard-title">¿Descartar cambios de ejemplo?</h2>
+    <p id="discard-message">Los campos editados se perderán. No se ha guardado información.</p>
+    <div class="actions"><button type="button" id="keep-editing" autofocus>Seguir editando</button><button type="button" class="danger" id="discard-changes">Descartar cambios</button></div>
+  </dialog>
+</body>
+</html>

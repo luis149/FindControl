@@ -1,0 +1,63 @@
+{
+  "id": "938ca41d-36aa-4bcd-9458-29aa5bca2b48",
+  "phase": 9,
+  "decision": "DEC-063",
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_test",
+  "api_transport": "Fastify inject real; sin socket HTTPS ni Android",
+  "real_postgres": true,
+  "real_auth_argon2": true,
+  "real_reports_repository": true,
+  "failure_preserves_state": true,
+  "migration_committed": true,
+  "synthetic_data_committed": true,
+  "own_objects_removed": true,
+  "final_test_empty_verified": true,
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "credentials_modified": false,
+  "mobile_tests_deferred": true,
+  "checks": [
+    "empty_test_identity_hashes_roles_exclusive",
+    "migration_grants_limited_app_no_dev_or_version_write",
+    "empty_zero_trend_anonymous_allowlists_invalid_filters",
+    "real_exact_historical_month_distribution_trend_boundaries_microseconds_A_B",
+    "csv_real_query_headers_owner_literal_search_formula_quote_CRLF",
+    "edit_delete_reconciled_concurrent_reads_consistent_statements",
+    "profile_zone_UTC_boundaries_DST_23_hour_day_B_unchanged",
+    "virtual_goal_250_over_200_does_not_change_balance",
+    "real_CSV_5001_rejected_5000_complete_5MiB_UTF8_rejected_own_bulk_removed",
+    "new_app_pool_repository_instances_preserve_report_not_process_restart",
+    "exact_auth_categories_history_financial_empty_logs_verified",
+    "own_schema_version_removed_locked_snapshot_test_empty_verified"
+  ],
+  "bulk_batches": [
+    {
+      "category_id": "38c14a1e-2692-4326-89c0-76667abe58fd",
+      "user_id": "87b4c9ff-2c32-48a2-940d-c656d8160473",
+      "count": 5001,
+      "occurred_at": "2030-01-15T12:00:00Z",
+      "description_hash": "d1bb92afc036f397855bd239284bdd9d0ed093b57b7afdf0091961000619107c",
+      "removed_count": 5001,
+      "id_hash": "859bc13bf0e318a2c14a8e047714ae4795affdf9cc391236f10d280db38c5bb5"
+    },
+    {
+      "category_id": "be8cbbd1-f32a-477f-a81b-2a6c6ed65f90",
+      "user_id": "87b4c9ff-2c32-48a2-940d-c656d8160473",
+      "count": 1500,
+      "occurred_at": "2031-01-15T12:00:00Z",
+      "description_hash": "135615ca535f424c46bd06d4845cc99bc5b31c298cfea71cd52c6efed97a7fab",
+      "removed_count": 1500,
+      "id_hash": "3280ab3b15690e3ac79d640a2d1de1076216a414ccea05277282bfe06fda3dd9"
+    }
+  ],
+  "initial_inventory_hash": "145b82b4d82e6d7038d1148e4f224573882dabbff9d0045d8b54e1788bc9af8e",
+  "initial_seed_hash": "d40ca692b4a112ea0a9a45ecccd4ac8b02d68649aa432d33fedd9c2264480e83",
+  "synthetic_owner_ids": [
+    "87b4c9ff-2c32-48a2-940d-c656d8160473",
+    "e2feab3c-8c2b-44ea-aefb-5ce92f798605"
+  ],
+  "successful_idempotent_operations": 29,
+  "checked_at": "2026-12-02T16:03:19.736Z"
+}

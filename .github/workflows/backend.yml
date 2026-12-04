@@ -1,0 +1,32 @@
+name: Backend base
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: backend
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.23.5
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm.cmd ci --ignore-scripts --no-fund
+      - run: node ../operations/check-repository.mjs
+      - run: node --test ../operations/repository.test.mjs
+      - run: npm.cmd run lint
+      - run: npm.cmd run typecheck
+      - run: npm.cmd test
+      - run: npm.cmd audit --audit-level=moderate
+      # Sin secretos/DPAPI, PostgreSQL ni certificados en CI.
+      # No afirma ejecutar test:db:base ni HTTPS Android.

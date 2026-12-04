@@ -1,0 +1,16 @@
+{
+  "id": "29b89e8b-df58-4f78-b768-157b40acea50",
+  "phase": 9,
+  "decision": "DEC-065",
+  "status": "BLOQUEADA",
+  "stage": "powershell-script-loading",
+  "failure_code": "EXECUTION_POLICY_SCRIPT_DISABLED",
+  "exception_type": "PSSecurityException",
+  "synthetic_fixtures_prepared": true,
+  "real_excel_started": false,
+  "existing_user_workbooks_accessed": false,
+  "execution_policy_changed": false,
+  "protection_bypassed": false,
+  "spreadsheet_validation_claimed": false,
+  "evidence_source": "Salida real de PowerShell: UnauthorizedAccess al cargar verify-csv-excel.ps1, antes de ejecutar el arnes. Registro documental, no salida del arnes Excel."
+}

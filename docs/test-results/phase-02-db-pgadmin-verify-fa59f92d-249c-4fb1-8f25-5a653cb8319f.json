@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-11-27T05:44:33.683Z",
+  "status": "EN_REVISION",
+  "database": "fincontrol_test",
+  "host": "127.0.0.1",
+  "roles_created": true,
+  "database_created": true,
+  "schema_constraints_passed": true,
+  "rollback_verified": true,
+  "application_authenticated": true,
+  "application_ddl_denied": true,
+  "credentials": "backend/.env.test.dpapi (Windows DPAPI; sin contraseña administrativa)",
+  "limitation": "No prueba API, A/B/anónimo ni runner node-pg-migrate.",
+  "provisioning_mode": "pgadmin",
+  "stage": "completed",
+  "pgadmin_preparation_verified": true,
+  "constraint_checks": 17,
+  "finished_at": "2026-11-27T05:44:35.059Z"
+}

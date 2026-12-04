@@ -1,0 +1,16 @@
+{
+  "status": "EN_PROGRESO",
+  "android_version": "15",
+  "device_authorized": true,
+  "ca_public_copied": true,
+  "ca_fingerprint_matches_preparation": true,
+  "ca_sha256": "C0:F3:FE:52:86:10:5D:80:53:82:66:C7:51:D1:C1:86:DF:8D:D9:F1:05:D0:C6:D4:E7:C0:DA:E2:49:36:23:AE",
+  "remote_file_hash_verified": true,
+  "remote_path": "/sdcard/Download/FinControl-CA-C0F3FE52.crt",
+  "private_files_transferred": false,
+  "manual_ca_installation": "PENDIENTE",
+  "adb_reverse_configured": false,
+  "api_started": false,
+  "android_https_verified": false,
+  "checked_at": "2026-11-27T22:04:36.665Z"
+}

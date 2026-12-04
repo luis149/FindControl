@@ -1,0 +1,18 @@
+{
+  "phase": 6,
+  "status": "BLOQUEADA",
+  "attempt": "first native assembly",
+  "command": "node operations/mobile-node.mjs npm run android:build",
+  "exit_code": 1,
+  "gradle": "9.8.2",
+  "agp": "9.4.1",
+  "java": "25.0.5.1",
+  "failed_task": ":app:validateSigningDebug",
+  "reason": "Isolated frontend/.tools/android-debug.keystore not yet generated; default global profile key deliberately not used",
+  "java_app_and_capacitor_compilation": "passed in this attempt",
+  "sdk_packages_installed": false,
+  "phone_or_database_accessed": false,
+  "global_settings_modified": false,
+  "next": "Generate only isolated local debug-signing key, preserve this failed report, rebuild with latest synchronized web assets",
+  "limitations": "First attempt ran before final web sync; never installed on a device. This is not an AndroidKeyStore runtime failure."
+}

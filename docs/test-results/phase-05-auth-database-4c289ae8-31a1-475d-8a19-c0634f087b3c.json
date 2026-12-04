@@ -1,0 +1,29 @@
+{
+  "status": "EN_REVISION",
+  "stage": "completed",
+  "database": "fincontrol_test",
+  "real_postgres": true,
+  "real_argon2": true,
+  "http_transport": "Fastify inject; no socket HTTPS ni Android",
+  "development_modified": false,
+  "credentials_modified": false,
+  "smtp_started": false,
+  "migration_committed": true,
+  "synthetic_auth_committed": true,
+  "own_objects_removed": true,
+  "failure_preserves_state": true,
+  "checks": [
+    "initial_test_empty",
+    "limited_app_role_no_dev_or_ddl",
+    "registration_duplicate_uniform_and_atomic",
+    "profile_sessions_A_B_anonymous_and_reauth",
+    "refresh_rotation_reuse_revokes_all_accesses",
+    "concurrent_refresh_one_success_then_family_revoked",
+    "access_refresh_absolute_expiry",
+    "logout_and_logout_all_durable",
+    "failed_identifier_quota_across_IP_and_recovery_unavailable",
+    "only_token_hashes_persisted_and_no_secrets_in_logs"
+  ],
+  "final_test_empty_verified": true,
+  "checked_at": "2026-11-30T21:52:29.063Z"
+}

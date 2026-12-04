@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-27T05:44:22.361Z",
+  "status": "EN_REVISION",
+  "database": "fincontrol_test",
+  "user": "fincontrol_test_migrator",
+  "schema_absent": true,
+  "user_objects": 0,
+  "preceding_report": "phase-02-db-pgadmin-verify-c096fce4-1870-4bbb-9d7a-15764d35228c.json",
+  "read_only": true
+}

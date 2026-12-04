@@ -1,0 +1,29 @@
+{
+  "status": "EN_REVISION",
+  "decision": "DEC-025",
+  "date": "2026-11-30",
+  "manual_format": "Visual y guía imprimible",
+  "manual_steps": 11,
+  "human_review": "PENDIENTE",
+  "commands": [
+    { "command": "npm.cmd test", "exit_code": 0, "tests": 85, "passed": 85, "includes_build": true },
+    { "command": "npm.cmd run lint", "exit_code": 0 },
+    { "command": "npm.cmd run typecheck", "exit_code": 0 },
+    { "command": "npm.cmd run test:review:browser", "exit_code": 0, "checks": 10 }
+  ],
+  "browser_report": "../reviews/phase-05-review-browser-62f4d222-1f88-4048-952c-b851346d7372.json",
+  "printable_pdf": "../reviews/phase-05-guia-62f4d222-1f88-4048-952c-b851346d7372.pdf",
+  "pdf_pages": 7,
+  "new_local_tests": 5,
+  "local_repository_and_smtp": "explicit doubles, real Argon2 and Fastify inject",
+  "persistent_demo_launcher_executed": false,
+  "database_accessed": false,
+  "runtime_env_ca_modified": false,
+  "api_smtp_started": false,
+  "android_or_adb_accessed": false,
+  "new_dependencies": false,
+  "new_installs": false,
+  "independent_review": false,
+  "phase_approved": false,
+  "commit_push_pr": false
+}

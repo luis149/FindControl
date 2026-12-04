@@ -1,0 +1,57 @@
+{
+  "status": "EN_REVISION",
+  "android_version": "15",
+  "browser": "Navegador Android; nombre/version no registrados",
+  "physical_device": true,
+  "evidence": {
+    "live": {
+      "source": "Captura recibida en conversacion, inspeccion visual",
+      "path": "/v1/health/live",
+      "response": {
+        "data": {
+          "status": "ok"
+        }
+      },
+      "http_status_captured": false
+    },
+    "ready": {
+      "source": "Confirmacion explicita del propietario; sin captura recibida",
+      "path": "/v1/health/ready",
+      "reported_status_ok": true,
+      "http_status_captured": false
+    },
+    "private": {
+      "source": "Captura recibida en conversacion, inspeccion visual",
+      "path": "/v1/me",
+      "code": "UNAUTHENTICATED",
+      "message": "Se requiere una sesi?n v?lida.",
+      "http_status_captured": false
+    },
+    "tls": {
+      "source": "Confirmacion del propietario",
+      "no_warning_or_exception_reported": true,
+      "android_trust_store_audited": false
+    },
+    "raw_screenshots_saved_to_repository": false
+  },
+  "local_https_reference": "phase-04-runtime-https-5f47eccb-10c8-4da4-823a-4d361fd7d141.json",
+  "cleanup": {
+    "authorized_by": "Hazlo tras propuesta de registrar evidencia y cerrar API/reverse",
+    "api_process_identity_verified": true,
+    "api_stopped": true,
+    "listener_3443_absent": true,
+    "reverse_3443_removed": true,
+    "reverse_3443_absent": true,
+    "other_ports_or_services_modified": false,
+    "postgresql_stopped": false,
+    "ca_removed_from_android": false,
+    "public_ca_copy_removed": false,
+    "private_files_modified": false,
+    "initial_stop_guard_refused_due_to_submillisecond_timestamp_precision": true,
+    "guard_verified_unix_milliseconds_before_stop": true,
+    "background_shell_exit_code": 1,
+    "background_exit_reason": "Cierre intencional del proceso propio; no fallo de inicio"
+  },
+  "phase_04_closed": false,
+  "checked_at": "2026-11-27T22:40:26.974Z"
+}

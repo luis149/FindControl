@@ -1,0 +1,39 @@
+{
+  "id": "751b98e9-ca6e-4e11-9b27-a74e495468f9",
+  "status": "EN_REVISION",
+  "real_desktop_browser": true,
+  "android_tested": false,
+  "angular_rendered": false,
+  "fixture_synthetic": true,
+  "existing_user_profile_used": false,
+  "api_or_account_used": false,
+  "csp_disabled": false,
+  "cases": [
+    {
+      "name": "baseline",
+      "phase": "image",
+      "result": "error",
+      "violation": "img-src",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "name": "fixed",
+      "phase": "image",
+      "result": "load",
+      "violation": "none",
+      "width": 720,
+      "height": 960
+    },
+    {
+      "name": "revoked",
+      "phase": "image",
+      "result": "error",
+      "violation": "none",
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "fixture_mime": "image/png",
+  "canvas_normalization_checked": false
+}

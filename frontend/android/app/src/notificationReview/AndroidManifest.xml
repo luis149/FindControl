@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <application android:label="FinControl · Prueba de avisos" tools:replace="android:label">
+        <activity android:name="ec.fincontrol.app.MainActivity" tools:node="remove" />
+        <provider android:name="androidx.core.content.FileProvider" tools:node="remove" />
+        <provider android:name="ec.fincontrol.app.CsvExportProvider" tools:node="remove" />
+        <provider android:name="ec.fincontrol.app.ReceiptCameraProvider" tools:node="remove" />
+        <activity android:name="ec.fincontrol.app.NotificationReviewActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,21 @@
+{
+  "phase": 8,
+  "decision": "DEC-056",
+  "id": "9b84f130-5d97-4bae-a726-c552f4d00230",
+  "status": "EN_REVISION",
+  "native_bridge_real": true,
+  "notification_delivery_verified": true,
+  "native_dedupe_verified": true,
+  "denied_permission_verified": true,
+  "own_cleanup_verified": true,
+  "owner_session_accessed": false,
+  "postgres_accessed": false,
+  "permissions_granted_by_agent": false,
+  "adb_exit_code": 0,
+  "adb_signal": null,
+  "initial_permission_granted": false,
+  "final_permission_granted": true,
+  "junit_passed": true,
+  "coverage": "native_delivery_and_dedupe_verified",
+  "checked_at": "2026-12-02T06:25:38.306Z"
+}

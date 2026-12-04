@@ -1,0 +1,20 @@
+{
+  "trial": "1f2eb6ef-fe27-4594-afa1-c0a36d454c35",
+  "decision": "DEC-047",
+  "mode": "browser_transparent",
+  "source": "adb shell logcat -d -s System.out:I -e LEDGER_NET_RETRY_",
+  "observed_marker": "LEDGER_NET_RETRY_BROWSER",
+  "device_log_time": "12-01 10:45:08.214",
+  "host_confirmation": {
+    "same_key_replay_observed": true,
+    "unique_keys": 8,
+    "unique_movement_creates": 4,
+    "unique_movement_deletes": 2,
+    "balance_after_original_and_replay": "80.05"
+  },
+  "original_report_preserved": true,
+  "report_telemetry_limit": "El informe original dice android_replay_mode:not_observed porque System.out se envió a logcat, no al stream de am instrument.",
+  "future_telemetry_fix": "Cambiar marcadores a Instrumentation.addResults para que el modo aparezca en futuros informes; no se repite el ensayo por esta mejora.",
+  "conclusion": "En el reensayo se observó recuperación transparente del navegador tras perder respuesta antes de cabeceras. UI confirmó la operación sin aviso; replay real misma clave no añadió otra fila.",
+  "original_failed_trial_limit": "El primer intento no registró estadoDOM/replay al fallar; no se altera ni se declara que tenga esa misma evidencia."
+}

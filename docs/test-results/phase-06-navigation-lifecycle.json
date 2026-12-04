@@ -1,0 +1,50 @@
+{
+  "phase": 6,
+  "status": "EN_REVISION",
+  "authorization": "Haz lo que tengas que hacer: pendientes técnicos de fase 6",
+  "implementation": [
+    "Atrás nativo: registro/solicitud a login, confirmación a acceso, pestaña privada a Inicio; suscripciones liberadas al salir",
+    "Ocultación DOM e inert al fondo; limpieza RAM de campos sensibles y perfil",
+    "Retorno autenticado revalida perfil mediante API; error de conexión no presenta vista privada y ofrece reintento",
+    "Foco programático de títulos y enlaces con altura mínima 48px"
+  ],
+  "dependency": {
+    "name": "@capacitor/app",
+    "version": "9.0.0",
+    "license": "MIT",
+    "compatibility": "@capacitor/core >=9.0.0-beta.0, proyecto core9",
+    "reason": "Eventos nativos pause/appStateChange y soporte de botón atrás de Ionic",
+    "cost": "Sin servicio contratado ni coste de ejecución externo"
+  },
+  "verification": {
+    "frontend_tests": { "passed": 39, "failed": 0, "new_structural_checks": 3 },
+    "lint": "PASS",
+    "angular_typecheck": "PASS",
+    "cap_sync_and_build": "PASS",
+    "initial_web_bundle_kb": 531.28,
+    "android_gradle_verify": "PASS: assembleDebug, testDebugUnitTest, assembleDebugAndroidTest, lintDebug",
+    "android_lint": { "errors": 0, "warnings": 18 },
+    "physical_navigation": {
+      "class": "ec.fincontrol.app.NavigationInstrumentedTest",
+      "device": "Infinix X6885",
+      "passed": 1,
+      "seconds": 2.96,
+      "checks": ["Registro a acceso con Atrás nativo", "Contraseña sintética no enviada borrada tras HOME y retorno", "Outlet visible tras retorno sin sesión", "Labels email/password presentes"]
+    },
+    "install": "App y test APK mediante install -r, sin borrar datos"
+  },
+  "limits": [
+    "Pruebas nuevas de archivo son estructurales, no sustituyen pruebas de lógica Angular",
+    "No se ensayó retorno autenticado con API caída, expiración ni ráfagas de lifecycle",
+    "Ocultación DOM no certifica privacidad de miniaturas Android ni sustituye FLAG_SECURE o biometría",
+    "Sin revisión TalkBack, zoom, contraste completo ni capturas comparativas en este incremento",
+    "App Links verificados pendientes: requieren dominio controlado y assetlinks.json; no se publicó ni contrató dominio"
+  ],
+  "api_started": false,
+  "smtp_activated": false,
+  "database_changed": false,
+  "owner_password_changed": false,
+  "independent_review": false,
+  "phase6_approved": false,
+  "commit_push": false
+}

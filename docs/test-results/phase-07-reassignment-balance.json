@@ -1,0 +1,51 @@
+{
+  "phase": 7,
+  "date": "2026-12-01",
+  "status": "EN_REVISION",
+  "decision": "DEC-042",
+  "environment": {
+    "shell": "PowerShell",
+    "node": "22.23.5",
+    "npm": "10.9.9",
+    "git": "2.54.0.windows.1",
+    "branch": "feature/f07-transactions"
+  },
+  "commands": [
+    { "command": "npm.cmd run docs:openapi", "result": "PASS; build y generación de OpenAPI" },
+    { "command": "npm.cmd run lint", "result": "PASS" },
+    { "command": "npm.cmd run typecheck", "result": "PASS" },
+    { "command": "npm.cmd test", "result": "PASS; build y 127/127 pruebas, 0 fallos, 0 omitidas; 9 pruebas nuevas" },
+    { "command": "node operations/generate-openapi.mjs --check", "result": "PASS; 24 operaciones, 18 rutas" },
+    { "command": "git diff --check; git diff --stat; git diff --cached --stat; git status --short", "result": "Sin diff ni staging; archivos sin seguimiento preexistentes conservados. Git diff no inspecciona estos archivos." }
+  ],
+  "implemented": [
+    "POST /v1/categories/{id}/reassign según contrato existente, Idempotency-Key obligatorio y confirm:true",
+    "Origen/destino propios, distintos, mismo tipo, destino activo; globales403, ajeno/inexistente404",
+    "Transacción mueve referencias de movimientos/presupuestos, elimina origen y guarda resultado204",
+    "Colisión de presupuestos del mismo mes409 BUDGET_CONFLICT sin fusión ni sobrescritura",
+    "Replay antes de consultar origen borrado y espacio de claves compartido con movimientos",
+    "LedgerRepository.balance interno: income/expense/balance históricos propios en cadenas USD, SUM numeric exacto, sin nueva ruta pública"
+  ],
+  "test_boundary": {
+    "real": ["Fastify inject", "validadores y serializadores", "TypeScript build", "generador OpenAPI"],
+    "doubles": ["Identidad en pruebas de rutas financieras", "Persistencia financiera", "Cliente SQL y resultados de agregación"],
+    "not_verified": [
+      "SQL financiero en PostgreSQL real",
+      "Locks y concurrencia reales",
+      "Replay persistente después de reinicio",
+      "Aritmética de agregación PostgreSQL: los resultados de este ensayo son dobles",
+      "Pantalla Movimientos y pruebas Android de finanzas"
+    ]
+  },
+  "safety": {
+    "database_access": false,
+    "migrations_executed": false,
+    "services_started": false,
+    "owner_account_modified": false,
+    "dependencies_changed": false,
+    "frontend_changed": false,
+    "commits_or_push": false
+  },
+  "phase_approval": "PENDIENTE",
+  "independent_review": "No disponible; requiere revisión humana"
+}

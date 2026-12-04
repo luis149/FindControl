@@ -1,0 +1,43 @@
+{
+  "phase": 7,
+  "status": "EN_PROGRESO",
+  "authorization": "Comienza a hacer eso; continuación de fase7 autorizada DEC040",
+  "implementation": {
+    "category_operations": ["GET /categories", "POST /categories", "PATCH /categories/{id}", "DELETE /categories/{id}"],
+    "movement_operations": ["GET /transactions", "POST /transactions", "GET /transactions/{id}", "PATCH /transactions/{id}", "DELETE /transactions/{id}"],
+    "postgres_repository": "Implementado; pendiente ejecutar con PostgreSQL real",
+    "identity": "Bearer verificado antes de parseo; revalidación de usuario activo/sesión/propiedad dentro de transacción",
+    "idempotency": "Usuario+UUID, método/ruta/cuerpo; mutación y status/body en misma transacción, historial consultado antes del recurso, conflicto409",
+    "filters": "Fechas civiles en zona del perfil, tipo, categoría, q literal mediante strpos parametrizado, cursor vinculado a propietario/zona/filtros",
+    "timestamps": "SalidaUTC con6decimales; cursor conserva microsegundos sin conversión pgDate",
+    "category_reassign": "PENDIENTE, no registrado ni documentado como disponible",
+    "runtime_registration": "Runtime con PostgresDatabase conecta repositorio; createApp sin auth/ledger mantiene barrera privada"
+  },
+  "verification": {
+    "backend_tests": 118,
+    "new_tests": 14,
+    "build": "PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "openapi_check": "PASS",
+    "openapi_operations": 23,
+    "openapi_paths": 17,
+    "initial_targeted_failure": "11/12: test esperaba422 para headerUUIDmalformado, pero esquema lo rechaza400. Expectativa corregida conforme contrato, sin cambiar validador."
+  },
+  "evidence_limits": [
+    "Fastify inject real, persistencia e identidad de prueba dobles explícitos",
+    "Repositorios SQL ejercitados con clientes dobles, no locks ni COMMIT PostgreSQL real",
+    "No ensayo de concurrencia/reinicio/respuesta perdida sobre BD real en este incremento",
+    "No integración móvil nueva ni APK actualizado",
+    "Saldo agregado y reasignación siguen pendientes de fase7"
+  ],
+  "database_accessed": false,
+  "migrations_run": false,
+  "server_started": false,
+  "smtp_activated": false,
+  "owner_account_modified": false,
+  "new_dependencies": false,
+  "independent_review": false,
+  "phase7_approved": false,
+  "commit_push": false
+}

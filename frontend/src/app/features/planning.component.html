@@ -1,0 +1,108 @@
+<section class="planning" [attr.aria-busy]="loading() || saving()">
+  @if (error()) { <div class="error" role="alert" tabindex="-1"><h2>No se pudo completar</h2><p>{{ error() }}</p></div> }
+  @if (notice()) { <p role="status">{{ notice() }}</p> }
+  @if (uncertain()) {
+    <section class="warning"><h2>Respuesta sin confirmar</h2><p>Consulta los registros. No vuelvas a crear la misma operación con otra clave.</p>
+      @if (retryable()) { <button type="button" (click)="write()" [disabled]="saving() || loading()">Reintentar la misma operación</button> }
+      <button type="button" (click)="acknowledge()" [disabled]="saving() || loading()">Ya revisé mis registros</button>
+    </section>
+  }
+  @if (loading()) { <p role="status">Consultando tus datos…</p> }
+  @if (saving()) { <p role="status">Esperando confirmación de la API…</p> }
+  @if (mode === 'list') {
+    @if (section === 'budgets') {
+      <form class="month-picker" (ngSubmit)="load()">
+        <label for="budget-month">Mes del presupuesto</label>
+        <input id="budget-month" type="month" name="month" [ngModel]="month" (ngModelChange)="selectMonth($event)" required [disabled]="loading() || saving()" />
+        <button type="submit" [disabled]="loading() || saving()">Consultar mes</button>
+      </form>
+      @if (general(); as summary) {
+        <section class="card summary"><h2>Gasto total del mes</h2><strong>USD {{ summary.spent }}</strong><p>de USD {{ summary.amount }}</p>
+          @if (summary.amount === '0.00') { <p>Sin gasto permitido · {{ summary.status === 'exceeded' ? 'Límite excedido' : 'Sin gastos' }}</p> }
+          @else { <progress max="100" [value]="progress(summary.spent, summary.amount)" aria-label="Consumo del presupuesto general"></progress><p>{{ summary.percentage }}% del límite</p> }
+        </section>
+      } @else if (!loading()) { <p class="hint">No hay un presupuesto general en los registros mostrados. Los límites de categorías no se suman como si fueran un límite general.</p> }
+      <div class="actions"><h2>Mis presupuestos</h2><button class="create-planning" type="button" (click)="openBudget()" [disabled]="loading() || saving() || uncertain()">＋ Crear presupuesto</button></div>
+      @for (row of budgets(); track row.id) {
+        <article class="card item">
+          <div class="item-heading">@if (row.category_id) { <app-category-icon [name]="categoryLabel(row.category_id)" /> }
+            <h3>{{ categoryLabel(row.category_id) }}</h3></div>
+          <p>USD {{ row.spent }} de USD {{ row.amount }}</p>
+          @if (row.amount === '0.00') { <p>Sin gasto permitido · {{ row.status === 'exceeded' ? 'Límite excedido' : 'Sin gastos' }}</p> }
+          @else { <progress max="100" [value]="progress(row.spent, row.amount)" [attr.aria-label]="'Consumo de ' + categoryLabel(row.category_id)"></progress>
+            <p [class.exceeded]="row.status === 'exceeded'">{{ row.percentage }}% · {{ row.status === 'exceeded' ? 'Excedido' : row.status === 'reached' ? 'Límite alcanzado' : 'Dentro del límite' }}</p> }
+          <button type="button" (click)="openBudget(row)" [disabled]="loading() || saving() || uncertain()" [attr.aria-label]="'Editar ' + categoryLabel(row.category_id)">Editar límite</button>
+        </article>
+      } @empty { @if (!loading() && !error()) { <p>No tienes presupuestos para este mes. Crea uno general o por categoría.</p> } }
+    } @else {
+      <section class="card summary"><h2>Ahorro virtual en metas activas mostradas</h2><strong>USD {{ virtualTotal() }}</strong>
+        <p>No es dinero adicional: los aportes y retiros virtuales no modifican tu saldo financiero.</p>
+        @if (next()) { <p class="hint">Hay más metas por cargar; este total aún es parcial.</p> }
+      </section>
+      <div class="actions"><h2>Mis metas</h2><button class="create-planning" type="button" (click)="openGoal()" [disabled]="loading() || saving() || uncertain()">＋ Crear meta</button></div>
+      @for (row of goals(); track row.id) {
+        <article class="card item"><h3>⚑ {{ row.name }}</h3><p>{{ row.status === 'archived' ? 'Archivada' : 'Activa' }} · Fecha objetivo: {{ row.target_date }}</p>
+          <p>USD {{ row.accumulated }} de USD {{ row.target_amount }}</p><progress max="100" [value]="progress(row.accumulated, row.target_amount)" [attr.aria-label]="'Progreso de ' + row.name"></progress>
+          <p>{{ row.percentage }}% @if (progress(row.accumulated, row.target_amount) === 100) { · Objetivo alcanzado }</p>
+          <div class="actions">
+            <button type="button" (click)="openEntry(row)" [disabled]="row.status === 'archived' || loading() || saving() || uncertain()" [attr.aria-label]="'Aportar o retirar de ' + row.name">Aportar / retirar</button>
+            <button type="button" (click)="history(row)" [disabled]="loading() || saving()" [attr.aria-label]="'Ver historial de ' + row.name">Historial</button>
+            <button type="button" (click)="openGoal(row)" [disabled]="loading() || saving() || uncertain()" [attr.aria-label]="'Editar ' + row.name">Editar</button>
+            <button type="button" (click)="archive(row)" [disabled]="loading() || saving() || uncertain()">{{ row.status === 'archived' ? 'Reactivar' : 'Archivar' }}</button>
+          </div>
+        </article>
+      } @empty { @if (!loading() && !error()) { <p>Aún no tienes metas. Define un objetivo para empezar.</p> } }
+    }
+    <div class="actions"><button type="button" (click)="load()" [disabled]="loading() || saving()">Actualizar / reintentar</button>
+      @if (next()) { <button type="button" (click)="load(true)" [disabled]="loading() || saving()">Cargar más</button> }
+    </div>
+  } @else {
+    <button type="button" (click)="close()" [disabled]="saving() || loading()">Volver al listado</button>
+    @if (mode === 'budget') {
+      <form class="card editor" (ngSubmit)="saveBudget()"><h2 tabindex="-1">{{ editingBudget ? 'Editar límite' : 'Crear presupuesto' }}</h2>
+        <p>Mes: {{ month }}. El presupuesto no modifica tu saldo.</p>
+        <fieldset [disabled]="saving() || loading() || uncertain()">
+          @if (!editingBudget) {
+            <label for="budget-category">Ámbito</label><select id="budget-category" name="category" [(ngModel)]="budgetForm.category_id">
+              <option value="">General: todos los gastos</option>@for (row of budgetCategories(); track row.id) { <option [value]="row.id">{{ row.name }}</option> }
+            </select>
+          } @else { <p>{{ categoryLabel(editingBudget.category_id) }} · Mes y categoría no se modifican.</p> }
+          <label for="budget-limit">Límite en USD (puede ser 0)</label><input id="budget-limit" name="amount" inputmode="decimal" [(ngModel)]="budgetForm.amount" required />
+          <p class="hint">USD 0.00 significa «Sin gasto permitido», no ausencia de presupuesto.</p>
+          <button type="submit" class="primary">Guardar presupuesto</button>
+        </fieldset>
+        @if (editingBudget) { <button type="button" class="danger" (click)="remove()" [disabled]="saving() || loading() || uncertain()">Eliminar presupuesto</button> }
+      </form>
+    } @else if (mode === 'goal') {
+      <form class="card editor" (ngSubmit)="saveGoal()"><h2 tabindex="-1">{{ editingGoal ? 'Editar meta' : 'Crear meta' }}</h2>
+        <fieldset [disabled]="saving() || loading() || uncertain()">
+          <label for="goal-name">Nombre de la meta</label><input id="goal-name" name="name" [(ngModel)]="goalForm.name" required />
+          <label for="goal-target">Objetivo en USD</label><input id="goal-target" name="target" inputmode="decimal" [(ngModel)]="goalForm.target_amount" required />
+          <label for="goal-date">Fecha objetivo</label><input id="goal-date" name="date" type="date" [(ngModel)]="goalForm.target_date" required />
+          <p class="hint">Se permiten aportes superiores al objetivo. Una meta no descuenta dinero de tu saldo.</p>
+          <button type="submit" class="primary">Guardar meta</button>
+        </fieldset>
+        @if (editingGoal) { <button type="button" class="danger" (click)="remove()" [disabled]="saving() || loading() || uncertain()">Eliminar meta e historial</button> }
+      </form>
+    } @else if (mode === 'entry') {
+      <form class="card editor" (ngSubmit)="saveEntry()"><h2 tabindex="-1">Aportar o retirar virtualmente</h2><p>{{ editingGoal?.name }} · Disponible virtual: USD {{ editingGoal?.accumulated }}</p>
+        <fieldset [disabled]="saving() || loading() || uncertain()">
+          <label for="entry-type">Operación</label><select id="entry-type" name="type" [(ngModel)]="entryForm.type"><option value="contribution">Aporte virtual</option><option value="withdrawal">Retiro virtual</option></select>
+          <label for="entry-amount">Monto en USD</label><input id="entry-amount" name="amount" inputmode="decimal" [(ngModel)]="entryForm.amount" required />
+          <label for="entry-date">Fecha y hora ({{ zone }})</label><input id="entry-date" name="date" type="datetime-local" [(ngModel)]="entryForm.local" required />
+          <p class="hint">No es un gasto ni una transferencia real. No se permite retirar más que el acumulado.</p>
+          <button type="submit" class="primary">Confirmar entrada virtual</button>
+        </fieldset>
+      </form>
+    } @else {
+      <section class="card"><h2 tabindex="-1">Historial de {{ editingGoal?.name }}</h2><p>Entradas virtuales · Zona: {{ zone }}</p>
+        @for (row of entries(); track row.id) { <article class="history-row"><h3>{{ row.type === 'contribution' ? 'Aporte' : 'Retiro' }} · USD {{ row.amount }}</h3><p>{{ row.occurred_at }} (UTC)</p></article> }
+        @empty { @if (!loading() && !error()) { <p>Esta meta aún no tiene entradas.</p> } }
+        @if (editingGoal; as goal) {
+          <button type="button" (click)="history(goal)" [disabled]="loading()">Actualizar historial</button>
+          @if (entryNext()) { <button type="button" (click)="history(goal, true)" [disabled]="loading()">Cargar más entradas</button> }
+        }
+      </section>
+    }
+  }
+</section>

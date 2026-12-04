@@ -1,0 +1,43 @@
+{
+  "phase": 8,
+  "decision": "DEC-051",
+  "status": "EN_REVISION",
+  "increment": "pure_values_and_calculations",
+  "branch": "feature/f08-budgets-goals",
+  "backend_tests": { "total": 156, "passed": 156, "failed": 0, "new_planning_tests": 14 },
+  "lint": "PASS",
+  "typecheck": "PASS",
+  "build": "PASS",
+  "openapi_reproducibility": "PASS",
+  "cases": [
+    "nonnegative_budget_including_zero_and_exact_field_limit",
+    "YYYY-MM_contract_and_civil_dates",
+    "body_allowlist_no_client_identity",
+    "Unicode_goal_name_and_positive_target",
+    "goal_entries_positive_and_timestamp_offset_microseconds",
+    "exact_80_and_100_thresholds",
+    "zero_budget_no_division_and_zero_exceeded_only",
+    "presentation_rounding_never_used_for_threshold",
+    "aggregated_totals_beyond_field_limit_without_float",
+    "alert_plan_create_resolve_reopen_without_duplicate_creation",
+    "zero_budget_transition_with_existing_spending",
+    "goal_50_plus_200_on_target200_is125percent",
+    "withdrawal_up_to_accumulated_only",
+    "invalid_values_rejected_without_mutation"
+  ],
+  "limits": {
+    "pure_functions_only": true,
+    "new_endpoints": false,
+    "database_accessed": false,
+    "migrations_executed": false,
+    "new_mobile_screens": false,
+    "notification_delivery_activated": false,
+    "concurrent_withdrawal_sql_verified": false,
+    "durable_alert_uniqueness_verified": false,
+    "phase8_approved": false
+  },
+  "previous_frontend_evidence": "61/61 from phase7; unchanged, not rerun",
+  "server_and_usb_reverse": "closed_and_absence_verified",
+  "owner_data_modified_by_agent": false,
+  "commits_push_PR": false
+}

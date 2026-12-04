@@ -1,0 +1,26 @@
+{
+  "phase": 6,
+  "status": "EN_PROGRESO",
+  "user_symptom": "Crear cuenta muestra sin conexión aunque API/WebView health responde",
+  "root_cause": "ApiClient invoked stored native fetch as this.transport(...), passing ApiClient as WebIDL receiver. Physical WebView rejects with TypeError Illegal invocation, mapped to ApiFailure(0).",
+  "fix": "Extract transport to local const and call without ApiClient receiver",
+  "files": ["frontend/src/app/core/api-client.ts", "frontend/tests/core.test.mjs", "frontend/android/app/src/androidTest/java/ec/fincontrol/app/WebViewConnectivityInstrumentedTest.java"],
+  "checks": {
+    "frontend_tests_passed": 30,
+    "eslint_exit": 0,
+    "web_build_and_cap_sync_exit": 0,
+    "android_verify_exit": 0,
+    "android_lint_errors": 0,
+    "android_lint_warnings": 18,
+    "physical_regression": "OK1test2.155s: object-method native fetch reproduces Illegal invocation; detached fetch health200 and registration{}400",
+    "registration_probe_creates_account": false,
+    "corrected_app_install_r": "Success, preserving application data"
+  },
+  "previous_diagnostic_gap": "Standalone fetch passed, but did not exercise ApiClient receiver binding; corrected diagnostic now tests old and new invocation patterns",
+  "account_password_read_or_reset": false,
+  "database_account_created_deleted_or_cleaned": false,
+  "tls_cors_or_certificates_weakened": false,
+  "pending": "Owner retry actual registration and login; not yet claimed successful",
+  "phase_approved": false,
+  "commit_push": false
+}

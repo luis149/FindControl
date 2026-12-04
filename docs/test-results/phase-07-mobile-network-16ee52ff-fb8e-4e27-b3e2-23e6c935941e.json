@@ -1,0 +1,23 @@
+{
+  "phase": 7,
+  "decision": "DEC-046",
+  "trial": "16ee52ff-fb8e-4e27-b3e2-23e6c935941e",
+  "status": "BLOQUEADA",
+  "stage": "preflight",
+  "database": "fincontrol_test",
+  "physical_android": true,
+  "real_https": true,
+  "real_postgres": true,
+  "api_mocked": false,
+  "native_session_used": false,
+  "production_MainActivity_opened": false,
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "credentials_modified": false,
+  "migration_committed": false,
+  "own_objects_removed": false,
+  "failure_preserves_sql_state": true,
+  "checks": [],
+  "failure_code": "PHONE_AWAKE_UNLOCKED_REQUIRED",
+  "checked_at": "2026-12-01T15:36:55.917Z"
+}

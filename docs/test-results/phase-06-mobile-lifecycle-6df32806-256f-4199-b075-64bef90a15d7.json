@@ -1,0 +1,42 @@
+{
+  "phase": 6,
+  "status": "BLOQUEADA",
+  "trial": "6df32806-256f-4199-b075-64bef90a15d7",
+  "synthetic_email": "mobile-lifecycle-6df32806-256f-4199-b075-64bef90a15d7@example.test",
+  "checks": [
+    "phone_awake_unlocked",
+    "no_existing_reverse_3443",
+    "no_existing_fixture",
+    "development_database_ready",
+    "synthetic_account_registered",
+    "synthetic_operator_login",
+    "android_phase_signed-in",
+    "android_phase_offline"
+  ],
+  "real_https": true,
+  "real_postgresql": true,
+  "physical_android": true,
+  "smtp_activated": false,
+  "owner_account_modified": false,
+  "failure": "INSTRUMENT_TIMEOUT",
+  "synthetic_cleanup_status": 204,
+  "private_fixture_removed": true,
+  "services_closed": true,
+  "synthetic_account_retained": true,
+  "http_statuses": [
+    202,
+    200,
+    204,
+    200,
+    204,
+    200,
+    204,
+    200,
+    204,
+    200,
+    204,
+    200,
+    200,
+    204
+  ]
+}

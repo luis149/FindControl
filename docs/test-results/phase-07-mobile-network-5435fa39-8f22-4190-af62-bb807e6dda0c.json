@@ -1,0 +1,43 @@
+{
+  "phase": 7,
+  "decision": "DEC-046",
+  "trial": "5435fa39-8f22-4190-af62-bb807e6dda0c",
+  "status": "BLOQUEADA",
+  "stage": "android-financial-ui",
+  "database": "fincontrol_test",
+  "physical_android": true,
+  "real_https": true,
+  "real_postgres": true,
+  "api_mocked": false,
+  "native_session_used": false,
+  "production_MainActivity_opened": false,
+  "development_accessed": false,
+  "owner_account_modified": false,
+  "credentials_modified": false,
+  "migration_committed": true,
+  "own_objects_removed": false,
+  "failure_preserves_sql_state": true,
+  "checks": [
+    "phone_unlocked_no_mapping_fixture_or_listener_collision",
+    "test_empty_identity_markers_limited_roles_exclusive",
+    "real_https_ca_hostname_validation_and_limited_postgres_ready",
+    "HTTPS_A_B_anonymous_isolation_and_global_categories"
+  ],
+  "initial_inventory_hash": "6fc40d583198407ba1349ea2f9dfd0f69a14b6ef012c4508f5769013254c6380",
+  "initial_seed_hash": "c4c6fc875cf93a5970549d8de68b9f7ff8a9fb96162cfeed995b99a47f95e199",
+  "synthetic_users_committed": true,
+  "real_response_destroyed_after_commit": true,
+  "android_diagnostic": [
+    "LEDGER_NET_EXPECTATION_lost_response"
+  ],
+  "android_failure_locations": [
+    "LedgerNetworkInstrumentedTest.java:34",
+    "LedgerNetworkInstrumentedTest.java:101"
+  ],
+  "android_seconds": 23.711,
+  "failure_code": "PHYSICAL_FINANCIAL_TEST_FAILED",
+  "api_closed": true,
+  "reverse_removed": true,
+  "private_synthetic_fixture_removed": true,
+  "checked_at": "2026-12-01T15:38:41.954Z"
+}

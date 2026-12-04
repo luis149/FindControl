@@ -1,0 +1,22 @@
+{
+  "status": "EN_REVISION",
+  "environment": "Edge headless Windows, file local; NO Android, API, PostgreSQL ni SMTP",
+  "human_approval": "PENDIENTE",
+  "checks": [
+    "Once pasos con propósito, acción, resultado esperado y observado",
+    "Acciones reales desactivadas al abrir guía sin conexión",
+    "No hay valoraciones humanas ficticias",
+    "Cada paso tiene tres valoraciones y opción no revisado",
+    "Sin desborde horizontal 320px",
+    "Sin desborde horizontal 390px",
+    "Sin desborde horizontal 1000px",
+    "Botón de impresión disponible",
+    "Marca humana y notas se reflejan sin ejecutar acciones",
+    "Papel oculta botones y muestra espacio de observaciones"
+  ],
+  "screenshots": [
+    "phase-05-panel-62f4d222-1f88-4048-952c-b851346d7372.png"
+  ],
+  "printable_pdf": "phase-05-guia-62f4d222-1f88-4048-952c-b851346d7372.pdf",
+  "checked_at": "2026-11-30T22:39:24.077Z"
+}
