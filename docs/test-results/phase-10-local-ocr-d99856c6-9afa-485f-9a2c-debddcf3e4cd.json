@@ -1,0 +1,117 @@
+{
+  "id": "d99856c6-9afa-485f-9a2c-debddcf3e4cd",
+  "status": "completed",
+  "engine": "tesseract.js@7.0.0",
+  "sharp": "0.35.6",
+  "modelRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+  "models": [
+    {
+      "name": "eng.traineddata",
+      "bytes": 4113088,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    {
+      "name": "spa.traineddata",
+      "bytes": 2294433,
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464"
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "transport": "stdin bytes to isolated Node process",
+  "network": "Node hooks deny network in child and inherited workers; not OS sandbox",
+  "realEngine": true,
+  "syntheticOnly": true,
+  "apiEnabled": false,
+  "writesFinancialData": false,
+  "results": [
+    {
+      "name": "spanish-decimal-dot",
+      "pass": true,
+      "inputSha256": "9bcf74638c6b528d8224a5e1814554fae395bc7c986fbffd9059befe4a893b24",
+      "candidates": {
+        "merchant": "TIENDA FICTICIA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "warnings": [
+        "MANUAL_REVIEW_REQUIRED",
+        "CATEGORY_REQUIRED"
+      ],
+      "recognizeMs": 436,
+      "sampledRssBytes": 136060928,
+      "normalizedBytes": 39628,
+      "sharpVersion": "0.35.6",
+      "elapsedMs": 1565
+    },
+    {
+      "name": "comma-and-local-date",
+      "pass": true,
+      "inputSha256": "6698c31795e350ce24416d7a852da79db39e5a5698f6f5068cc19b2cec17c74c",
+      "candidates": {
+        "merchant": "LIBRERIA FICTICIA",
+        "date": "2026-12-04",
+        "total": "42.70",
+        "currency": "USD",
+        "category": null
+      },
+      "warnings": [
+        "MANUAL_REVIEW_REQUIRED",
+        "CATEGORY_REQUIRED"
+      ],
+      "recognizeMs": 468,
+      "sampledRssBytes": 136417280,
+      "normalizedBytes": 36481,
+      "sharpVersion": "0.35.6",
+      "elapsedMs": 1577
+    },
+    {
+      "name": "ambiguous-total",
+      "pass": true,
+      "inputSha256": "0ba56b3be547e0680f508f1e4342ba5e4eb507dd684149a8fa114274f28169f9",
+      "candidates": {
+        "merchant": "TIENDA FICTICIA",
+        "date": "2026-12-04",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "warnings": [
+        "MANUAL_REVIEW_REQUIRED",
+        "CATEGORY_REQUIRED"
+      ],
+      "recognizeMs": 693,
+      "sampledRssBytes": 144261120,
+      "normalizedBytes": 38424,
+      "sharpVersion": "0.35.6",
+      "elapsedMs": 1811
+    },
+    {
+      "name": "synthetic-transfer-not-expense",
+      "pass": true,
+      "inputSha256": "789a2169f83abfedff0d2ca61af55bb55d1f61d925a3fee76626acba3e0cb3cd",
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "warnings": [
+        "MANUAL_REVIEW_REQUIRED",
+        "CATEGORY_REQUIRED",
+        "NOT_A_RECEIPT"
+      ],
+      "recognizeMs": 393,
+      "sampledRssBytes": 136065024,
+      "normalizedBytes": 33396,
+      "sharpVersion": "0.35.6",
+      "elapsedMs": 1516
+    }
+  ]
+}

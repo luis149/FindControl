@@ -1,0 +1,17 @@
+{
+  "status": "EN_REVISION",
+  "angular": false,
+  "android": false,
+  "synthetic_only": true,
+  "api_used": false,
+  "checks": [
+    "Sin desborde y colores calculados correctos a320px",
+    "Sin desborde y colores calculados correctos a390px",
+    "Sin desborde y colores calculados correctos a720px",
+    "Foco visible al navegar por teclado al campo de mes"
+  ],
+  "html": "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\palette-review\\fc-palette-9u5ZSw.html",
+  "screenshots": [
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\palette-review\\fc-palette-9u5ZSw-390.png"
+  ]
+}

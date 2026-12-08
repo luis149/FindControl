@@ -1,0 +1,39 @@
+{
+  "id": "fc-design-ZNRPjd",
+  "status": "EN_REVISION",
+  "angular": false,
+  "android": false,
+  "account_used": false,
+  "providers_enabled": false,
+  "checks": [
+    "inicio: 320px sin desborde, 5 destinos SVG y tacto>=48px",
+    "inicio: 390px sin desborde, 5 destinos SVG y tacto>=48px",
+    "inicio: 768px sin desborde, 5 destinos SVG y tacto>=48px",
+    "inicio: zoom200% sin desborde y foco por teclado",
+    "movimientos: 320px sin desborde, 5 destinos SVG y tacto>=48px",
+    "movimientos: 390px sin desborde, 5 destinos SVG y tacto>=48px",
+    "movimientos: 768px sin desborde, 5 destinos SVG y tacto>=48px",
+    "movimientos: zoom200% sin desborde y foco por teclado",
+    "presupuestos: 320px sin desborde, 5 destinos SVG y tacto>=48px",
+    "presupuestos: 390px sin desborde, 5 destinos SVG y tacto>=48px",
+    "presupuestos: 768px sin desborde, 5 destinos SVG y tacto>=48px",
+    "presupuestos: zoom200% sin desborde y foco por teclado",
+    "asistente: 320px sin desborde, 5 destinos SVG y tacto>=48px",
+    "asistente: 390px sin desborde, 5 destinos SVG y tacto>=48px",
+    "asistente: 768px sin desborde, 5 destinos SVG y tacto>=48px",
+    "asistente: zoom200% sin desborde y foco por teclado",
+    "Movimiento reducido respeta preferencias del sistema"
+  ],
+  "screenshots": [
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-inicio-390.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-movimientos-390.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-presupuestos-390.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-asistente-390.png"
+  ],
+  "pages": [
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-inicio.html",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-movimientos.html",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-presupuestos.html",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\layout-review\\fc-design-ZNRPjd-asistente.html"
+  ]
+}

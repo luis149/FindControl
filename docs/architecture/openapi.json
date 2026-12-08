@@ -54,6 +54,549 @@
     }
   },
   "paths": {
+    "/v1/assistant/analyze": {
+      "post": {
+        "operationId": "assistant_analyze",
+        "summary": "Solicitar orientación educativa del mes",
+        "description": "Sesión obligatoria. Desactivado por defecto y sin respuestas simuladas. Consentimiento guardado y literal por consulta. Solo pregunta y agregados mensuales autorizados; sin IDs, perfil, movimientos o facturas. No ejecuta acciones financieras. Una solicitud global activa, cuota diaria UTC persistente, timeout, sin reintento ni historial remoto.",
+        "tags": [
+          "Asistente"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación completada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "summary",
+                        "suggestions",
+                        "month",
+                        "notice",
+                        "saved"
+                      ],
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "maxLength": 1800
+                        },
+                        "suggestions": {
+                          "type": "array",
+                          "maxItems": 3,
+                          "items": {
+                            "type": "string",
+                            "maxLength": 500
+                          }
+                        },
+                        "month": {
+                          "type": "string"
+                        },
+                        "notice": {
+                          "type": "string",
+                          "const": "Orientación educativa generada por IA; puede contener errores. No es asesoría financiera ni ejecuta operaciones."
+                        },
+                        "saved": {
+                          "type": "boolean",
+                          "const": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Petición o esquema inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión/credencial válida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Recurso de solo lectura.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Tipo de contenido no admitido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validación semántica o enlace inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Cuota por IP excedida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "Retry-After": {
+                "description": "Segundos hasta nuevo intento según cuota IP.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno genérico.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia/autenticación saturada o recuperación deshabilitada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "month",
+                  "question",
+                  "consent"
+                ],
+                "properties": {
+                  "month": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}$"
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "consent": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/assistant/status": {
+      "get": {
+        "operationId": "assistant_status",
+        "summary": "Consultar disponibilidad del asistente Gemini",
+        "description": "Sesión obligatoria. Desactivado por defecto y sin respuestas simuladas. Consentimiento guardado y literal por consulta. Solo pregunta y agregados mensuales autorizados; sin IDs, perfil, movimientos o facturas. No ejecuta acciones financieras. Una solicitud global activa, cuota diaria UTC persistente, timeout, sin reintento ni historial remoto.",
+        "tags": [
+          "Asistente"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación completada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "available",
+                        "provider",
+                        "reason",
+                        "daily_request_limit",
+                        "max_question_length"
+                      ],
+                      "properties": {
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "provider": {
+                          "type": "string",
+                          "const": "gemini"
+                        },
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "ready",
+                            "not_configured"
+                          ]
+                        },
+                        "daily_request_limit": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10
+                        },
+                        "max_question_length": {
+                          "type": "integer",
+                          "const": 400
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Petición o esquema inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión/credencial válida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Recurso de solo lectura.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Tipo de contenido no admitido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validación semántica o enlace inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Cuota por IP excedida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "Retry-After": {
+                "description": "Segundos hasta nuevo intento según cuota IP.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno genérico.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia/autenticación saturada o recuperación deshabilitada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
     "/v1/auth/login": {
       "post": {
         "operationId": "loginUser",
@@ -167,7 +710,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -382,7 +925,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -544,7 +1087,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -683,7 +1226,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -879,7 +1422,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -1087,7 +1630,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -1325,7 +1868,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -1495,7 +2038,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -1877,7 +2420,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -2191,7 +2734,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -2527,7 +3070,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -2815,7 +3358,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -3142,7 +3685,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -3460,7 +4003,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -3810,7 +4353,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -4142,7 +4685,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -4414,7 +4957,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -4713,7 +5256,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -4990,7 +5533,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -5436,7 +5979,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -5775,7 +6318,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -6102,7 +6645,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -6388,7 +6931,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -6715,7 +7258,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -7033,7 +7576,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -7406,7 +7949,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -7742,7 +8285,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -8390,7 +8933,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -8516,7 +9059,7 @@
       "get": {
         "operationId": "planning_preferences",
         "summary": "Consultar preferencias propias",
-        "description": "Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available permanecen false. La preferencia notification_enabled no concede permiso Android ni elimina historial.",
+        "description": "Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available reflejan motores habilitados explícitamente. La preferencia notification_enabled no concede permiso Android ni elimina historial.",
         "tags": [
           "Perfil"
         ],
@@ -8567,12 +9110,10 @@
                           "type": "boolean"
                         },
                         "ai_available": {
-                          "type": "boolean",
-                          "const": false
+                          "type": "boolean"
                         },
                         "receipt_available": {
-                          "type": "boolean",
-                          "const": false
+                          "type": "boolean"
                         }
                       }
                     }
@@ -8677,7 +9218,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -8802,7 +9343,7 @@
       "patch": {
         "operationId": "planning_updatePreferences",
         "summary": "Cambiar preferencias propias sin activar proveedores",
-        "description": "Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available permanecen false. La preferencia notification_enabled no concede permiso Android ni elimina historial.",
+        "description": "Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available reflejan motores habilitados explícitamente. La preferencia notification_enabled no concede permiso Android ni elimina historial.",
         "tags": [
           "Perfil"
         ],
@@ -8853,12 +9394,10 @@
                           "type": "boolean"
                         },
                         "ai_available": {
-                          "type": "boolean",
-                          "const": false
+                          "type": "boolean"
                         },
                         "receipt_available": {
-                          "type": "boolean",
-                          "const": false
+                          "type": "boolean"
                         }
                       }
                     }
@@ -8963,7 +9502,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -9315,7 +9854,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -9655,7 +10194,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -9806,6 +10345,582 @@
             }
           }
         ]
+      }
+    },
+    "/v1/receipts/extract": {
+      "post": {
+        "operationId": "receipts_extract",
+        "summary": "Extraer candidatos de una imagen sin crear gasto",
+        "description": "Sesión obligatoria. OCR apagado por defecto. JPEG/PNG hasta5MiB/12MP/6000px. Consentimiento literal por petición para PC; Gemini requiere además provider_consent=google-gemini antes de enviar píxeles normalizados a Google. Sin rutas/URLs, persistencia propia ni mutaciones financieras. Un trabajo global, cuotas IP/usuario, cuota diaria persistente separada para Gemini, timeout y reautenticación. Confirmar revisión no guarda un gasto.",
+        "tags": [
+          "Facturas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación completada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "candidates",
+                        "warnings",
+                        "saved"
+                      ],
+                      "properties": {
+                        "candidates": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "merchant",
+                            "date",
+                            "total",
+                            "currency",
+                            "category"
+                          ],
+                          "properties": {
+                            "merchant": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "maxLength": 120
+                            },
+                            "date": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                            },
+                            "total": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "pattern": "^[0-9]{1,12}\\.[0-9]{2}$"
+                            },
+                            "currency": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "enum": [
+                                "USD",
+                                null
+                              ]
+                            },
+                            "category": {
+                              "type": "null"
+                            }
+                          }
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "maxItems": 3,
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "MANUAL_REVIEW_REQUIRED",
+                              "CATEGORY_REQUIRED",
+                              "NOT_A_RECEIPT"
+                            ]
+                          }
+                        },
+                        "saved": {
+                          "type": "boolean",
+                          "const": false
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Petición o esquema inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión/credencial válida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Recurso de solo lectura.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Tipo de contenido no admitido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validación semántica o enlace inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Cuota por IP excedida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "Retry-After": {
+                "description": "Segundos hasta nuevo intento según cuota IP.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno genérico.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia/autenticación saturada o recuperación deshabilitada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "consent",
+                  "mime",
+                  "data"
+                ],
+                "properties": {
+                  "consent": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "mime": {
+                    "type": "string",
+                    "enum": [
+                      "image/jpeg",
+                      "image/png"
+                    ]
+                  },
+                  "data": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 6990508
+                  },
+                  "provider_consent": {
+                    "type": "string",
+                    "const": "google-gemini"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/receipts/ocr": {
+      "get": {
+        "operationId": "receipts_ocr_status",
+        "summary": "Consultar disponibilidad y proveedor de lectura",
+        "description": "Sesión obligatoria. OCR apagado por defecto. JPEG/PNG hasta5MiB/12MP/6000px. Consentimiento literal por petición para PC; Gemini requiere además provider_consent=google-gemini antes de enviar píxeles normalizados a Google. Sin rutas/URLs, persistencia propia ni mutaciones financieras. Un trabajo global, cuotas IP/usuario, cuota diaria persistente separada para Gemini, timeout y reautenticación. Confirmar revisión no guarda un gasto.",
+        "tags": [
+          "Facturas"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación completada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "available",
+                        "max_bytes"
+                      ],
+                      "properties": {
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "max_bytes": {
+                          "type": "integer",
+                          "const": 5242880
+                        },
+                        "provider": {
+                          "type": "string",
+                          "enum": [
+                            "local",
+                            "google-gemini"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Petición o esquema inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin sesión/credencial válida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Recurso de solo lectura.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Tipo de contenido no admitido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validación semántica o enlace inválido.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Cuota por IP excedida.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "Retry-After": {
+                "description": "Segundos hasta nuevo intento según cuota IP.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno genérico.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Dependencia/autenticación saturada o recuperación deshabilitada.",
+            "headers": {
+              "Cache-Control": {
+                "description": "No almacenar respuestas.",
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
       }
     },
     "/v1/reports/summary": {
@@ -10005,7 +11120,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -10252,7 +11367,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -10632,7 +11747,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -11009,7 +12124,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -11308,7 +12423,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -11637,7 +12752,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",
@@ -11957,7 +13072,7 @@
             }
           },
           "413": {
-            "description": "Cuerpo mayor de64KiB.",
+            "description": "Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).",
             "headers": {
               "Cache-Control": {
                 "description": "No almacenar respuestas.",

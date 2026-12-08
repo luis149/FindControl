@@ -1,0 +1,32 @@
+{
+  "id": "ed39791e-372b-4d62-add3-a54424435bc7",
+  "decision": "DEC-103",
+  "status": "completed",
+  "syntheticOnly": true,
+  "realSharp": true,
+  "realOcr": false,
+  "realCamera": false,
+  "api": false,
+  "sql": false,
+  "inputSha256": "dba51d0110a5dcf2a7757e438f5418494d594c3b99e1eb6fcde8a29153c6947e",
+  "jpegBytes": 2592241,
+  "legacyRgbPngBytes": 9178674,
+  "outputs": [
+    {
+      "name": "normalized",
+      "bytes": 3020520,
+      "width": 2048,
+      "height": 1536,
+      "channels": 1,
+      "space": "b-w"
+    },
+    {
+      "name": "enhanced",
+      "bytes": 3035358,
+      "width": 2048,
+      "height": 1536,
+      "channels": 1,
+      "space": "b-w"
+    }
+  ]
+}

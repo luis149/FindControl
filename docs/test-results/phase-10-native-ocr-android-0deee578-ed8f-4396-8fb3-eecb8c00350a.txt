@@ -1,0 +1,43 @@
+INSTRUMENTATION_STATUS: class=ec.fincontrol.ocrtrial.NativeOcrTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+ec.fincontrol.ocrtrial.NativeOcrTest:
+INSTRUMENTATION_STATUS: test=fixedPhotosAndNegativeControls
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: fincontrol_mlkit_report={"results":[{"name":"handwritten","elapsedMs":785,"completed":true,"rejected":false,"recognizedCharacters":33,"merchantExact":false,"dateExact":false,"amountExact":false,"usdPresent":false,"commerceLabel":false,"dateLabel":false,"totalLabel":true},{"name":"printed","elapsedMs":254,"completed":true,"rejected":false,"recognizedCharacters":128,"merchantExact":true,"dateExact":true,"amountExact":true,"usdPresent":true,"commerceLabel":true,"dateLabel":true,"totalLabel":true},{"name":"blank","elapsedMs":130,"completed":true,"rejected":false,"recognizedCharacters":0,"merchantExact":false,"dateExact":false,"amountExact":false,"usdPresent":false,"commerceLabel":false,"dateLabel":false,"totalLabel":false},{"name":"corrupt","elapsedMs":1,"completed":false,"rejected":true,"recognizedCharacters":0,"merchantExact":false,"dateExact":false,"amountExact":false,"usdPresent":false,"commerceLabel":false,"dateLabel":false,"totalLabel":false}],"cleanup":true,"rawTextSaved":false,"financialApiUsed":false}
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=ec.fincontrol.ocrtrial.NativeOcrTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: LEGIBLE_PHOTO_NOT_RECOGNIZED
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at ec.fincontrol.ocrtrial.NativeOcrTest.fixedPhotosAndNegativeControls(NativeOcrTest.java:137)
+
+INSTRUMENTATION_STATUS: stream=
+Error in fixedPhotosAndNegativeControls(ec.fincontrol.ocrtrial.NativeOcrTest):
+java.lang.AssertionError: LEGIBLE_PHOTO_NOT_RECOGNIZED
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at ec.fincontrol.ocrtrial.NativeOcrTest.fixedPhotosAndNegativeControls(NativeOcrTest.java:137)
+
+INSTRUMENTATION_STATUS: test=fixedPhotosAndNegativeControls
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 3.16
+There was 1 failure:
+1) fixedPhotosAndNegativeControls(ec.fincontrol.ocrtrial.NativeOcrTest)
+java.lang.AssertionError: LEGIBLE_PHOTO_NOT_RECOGNIZED
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at ec.fincontrol.ocrtrial.NativeOcrTest.fixedPhotosAndNegativeControls(NativeOcrTest.java:137)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

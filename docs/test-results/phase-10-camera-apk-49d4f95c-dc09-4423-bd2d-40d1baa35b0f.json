@@ -1,0 +1,16 @@
+{
+    "id":  "49d4f95c-dc09-4423-bd2d-40d1baa35b0f",
+    "decision":  "DEC-102",
+    "status":  "EN_REVISION",
+    "mainApkSha256":  "795d20f53b1fb503315384cc10e00411c07f7cf3d3ad18521a27c24ec9e26722",
+    "mainApkBytes":  8708468,
+    "testApkSha256":  "00b7afc746bc1c952041880b7feb761f12fd4237e5d768f1e7a8c8998b2ecf60",
+    "verifiedWwwAssets":  20,
+    "signatureV2":  true,
+    "sameCertificate":  true,
+    "permissionsUnchanged":  true,
+    "testFixtureHashVerified":  true,
+    "isolatedTestDirectoryCompiled":  true,
+    "installed":  false,
+    "realAndroidTestsExecuted":  false
+}

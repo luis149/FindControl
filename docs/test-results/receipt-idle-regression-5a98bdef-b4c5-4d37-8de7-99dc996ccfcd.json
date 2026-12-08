@@ -1,0 +1,14 @@
+{
+  "id": "5a98bdef-b4c5-4d37-8de7-99dc996ccfcd",
+  "real_https": true,
+  "google_requests": 0,
+  "sql_used": false,
+  "auth_doubled": true,
+  "engine_doubled": true,
+  "delay_ms": 11500,
+  "status": "PASS",
+  "processing_socket_timeout_ms": 35000,
+  "restored_socket_timeout_ms": 10000,
+  "elapsed_ms": 11560,
+  "http_status": 200
+}

@@ -1,0 +1,19 @@
+{
+  "id": "98ad755b-912f-4ca4-abaa-8442ae411776",
+  "status": "completed",
+  "realFastify": true,
+  "realOcrEngine": true,
+  "syntheticOnly": true,
+  "realAuthentication": false,
+  "realDatabase": false,
+  "realHttpsSocket": false,
+  "android": false,
+  "financialWrites": false,
+  "checks": [
+    "anonymous_denied",
+    "explicit_consent_required",
+    "synthetic_A_real_extraction_no_save",
+    "synthetic_B_real_extraction_no_save"
+  ],
+  "inputSha256": "28840188c1ff7ddb123ea30521157d6557fa39a73d8f4455f3e90dd971d68210"
+}

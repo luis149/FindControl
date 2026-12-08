@@ -1,0 +1,176 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>FinControl · Revisión de colores</title>
+<style>
+
+
+
+
+:root {
+  color-scheme: dark;
+  --fc-background: #0e0d19;
+  --fc-surface: #171525;
+  --fc-surface-raised: #211c35;
+  --fc-border: #3b3352;
+  --fc-input-border: #847798;
+  --fc-text: #f5f2ff;
+  --fc-muted: #bcb4ce;
+  --fc-accent: #c4a7ff;
+  --fc-primary: #7540c8;
+  --fc-primary-end: #5935b0;
+  --fc-primary-gradient: linear-gradient(125deg, #7540c8, #5935b0);
+  --fc-selected: #302148;
+  --fc-focus: #d8bdff;
+  --fc-income: #6ee7b7;
+  --fc-expense: #fda4af;
+  --fc-error-surface: #341d2d;
+  --fc-warning: #fcd38a;
+  --fc-warning-surface: #30251d;
+  --fc-shadow: #05030d66;
+  --fc-icon-orange-bg: #38251e;
+  --fc-icon-orange: #fdba74;
+  --fc-icon-blue-bg: #1e2943;
+  --fc-icon-blue: #93c5fd;
+  --fc-icon-violet-bg: #302148;
+  --fc-icon-violet: #c4a7ff;
+  --fc-icon-amber-bg: #332b1c;
+  --fc-icon-amber: #fcd38a;
+  --fc-icon-rose-bg: #381e32;
+  --fc-icon-rose: #fda4af;
+  --fc-icon-green-bg: #17342e;
+  --fc-icon-green: #6ee7b7;
+  --ion-font-family: system-ui, sans-serif;
+  --ion-background-color: var(--fc-background);
+  --ion-background-color-rgb: 14, 13, 25;
+  --ion-text-color: var(--fc-text);
+  --ion-text-color-rgb: 245, 242, 255;
+  --ion-color-primary: var(--fc-primary);
+  --ion-color-primary-rgb: 117, 64, 200;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6738b0;
+  --ion-color-primary-tint: #8353ce;
+  --ion-item-background: var(--fc-surface);
+  --ion-toolbar-background: var(--fc-surface);
+  --ion-border-color: var(--fc-border);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fc-background); color: var(--fc-text); }
+ion-toolbar { --background: var(--fc-surface); --color: var(--fc-text); padding: 8px 16px; }
+.compact-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; }
+.compact-header h1 { font-size: 22px; margin: 0; overflow-wrap: anywhere; }
+.compact-header span { font-size: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--fc-accent); }
+ion-toolbar .brand { color: var(--fc-text); }
+ion-toolbar .brand svg { background: var(--fc-surface-raised); border-radius: 12px; }
+.brand svg { width: 48px; height: 48px; flex: none; }
+.brand strong { font-size: 28px; display: block; letter-spacing: -1px; }
+.brand small { display: block; font-size: 13px; }
+.access { max-width: 480px; margin: auto; padding: max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+.access > .brand, .access app-brand { display: block; margin-bottom: 32px; }
+.card { background: var(--fc-surface); border: 1px solid var(--fc-border); border-radius: 20px; padding: 24px; box-shadow: 0 6px 24px var(--fc-shadow); }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 750; margin: 8px 0 16px; }
+h2 { font-size: 21px; }
+p { line-height: 1.6; }
+.eyebrow { color: var(--fc-accent); font-size: 12px; font-weight: 750; letter-spacing: 1px; }
+.hint { font-size: 13px; color: var(--fc-muted); }
+label { display: block; margin: 20px 0 8px; font-weight: 600; }
+input { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--fc-input-border); border-radius: 10px; background: var(--fc-surface-raised); color: var(--fc-text); font: inherit; }
+input, select, textarea, progress { accent-color: var(--fc-accent); }
+input::placeholder, textarea::placeholder { color: var(--fc-muted); opacity: 1; }
+button { min-height: 48px; padding: 12px; border: 1px solid var(--fc-input-border); border-radius: 10px; background: var(--fc-surface-raised); color: var(--fc-accent); font: inherit; cursor: pointer; }
+button.primary { width: 100%; background: var(--fc-primary-gradient); border-color: var(--fc-primary); color: white; font-weight: 650; }
+button.danger { color: var(--fc-expense); display: block; width: 100%; margin-top: 16px; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--fc-focus); outline-offset: 3px; }
+.access-links { display: grid; gap: 8px; margin-top: 16px; }
+[role="status"] { color: var(--fc-muted); }
+.workspace { max-width: 720px; padding: 24px 16px; margin: auto; }
+app-shell { display: flex; flex-direction: column; height: 100%; }
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--fc-surface); border-top: 1px solid var(--fc-border); padding-bottom: env(safe-area-inset-bottom); }
+.tabs button { border: 0; border-radius: 0; font-size: 12px; padding: 8px 2px; min-height: 64px; min-width: 0; color: var(--fc-muted); background: var(--fc-surface); }
+.tabs span { display: block; font-size: 24px; line-height: 32px; }
+.tabs button[aria-current] { color: var(--fc-accent); background: var(--fc-selected); font-weight: 700; }
+.privacy-screen { position: fixed; inset: 0; z-index: 10000; background: var(--fc-background); display: grid; align-content: center; justify-items: center; padding: 24px; text-align: center; }
+ion-router-outlet[hidden] { display: none !important; }
+a { display: inline-flex; align-items: center; min-height: 48px; color: var(--fc-accent); }
+input:disabled { opacity: .75; }
+.tabs button { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+:host { display:block; min-width:0; }
+.reporting { display:grid; gap:16px; }
+.greeting,.section-title,.balance-title { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+h2 { margin:0 0 12px; } .greeting h2 { margin:0; }
+.greeting .eyebrow { margin-top:0; } .greeting button { flex-shrink:0; }
+.period-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:end; }
+.period-form label { grid-column:1/-1; margin:0; }
+.report-filters { display:grid; gap:8px; } .report-filters label { margin:8px 0 0; }
+select { min-height:48px; width:100%; font:inherit; padding:12px; color:var(--fc-text); background:var(--fc-surface-raised); border:1px solid var(--fc-input-border); border-radius:10px; }
+.balance { background:var(--fc-primary-gradient); color:white; border-radius:20px; padding:24px; }
+.balance button { background:var(--fc-selected); color:white; border-color:var(--fc-accent); }
+.balance p { margin-bottom:0; } .balance-amount { font-size:32px; font-weight:750; overflow-wrap:anywhere; margin:12px 0; }
+.totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.totals .card { padding:16px; } .totals h2 { font-size:16px; } .totals strong { font-size:24px; overflow-wrap:anywhere; }
+.income { color:var(--fc-income); } .expense { color:var(--fc-expense); } .net { margin:0; overflow-wrap:anywhere; }
+.distribution { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+.donut { width:144px; height:144px; flex-shrink:0; border-radius:50%; position:relative; margin:auto; }
+.donut::after { content:''; position:absolute; inset:32px; border-radius:50%; background:var(--fc-surface); }
+ul { margin:0; padding:0; list-style:none; } .legend { flex:1; min-width:160px; }
+.legend li { display:flex; align-items:center; gap:10px; margin:12px 0; overflow-wrap:anywhere; }
+.swatch { width:14px; height:14px; flex-shrink:0; border-radius:50%; }
+.trend li { display:grid; gap:8px; padding:12px 0; border-bottom:1px solid var(--fc-border); }
+.trend span { font-size:14px; overflow-wrap:anywhere; }
+.bars { display:grid; gap:4px; background:var(--fc-surface-raised); } .bars div { height:8px; border-radius:4px; }
+.income-bar { background:var(--fc-income); } .expense-bar { background:var(--fc-expense); }
+.recent li { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; padding:16px 0; border-bottom:1px solid var(--fc-border); overflow-wrap:anywhere; }
+.recent li div { flex:1; min-width:150px; } .recent span { display:block; color:var(--fc-muted); font-size:14px; margin-top:6px; }
+.recent strong { white-space:pre-wrap; } .quick-actions { display:flex; gap:12px; flex-wrap:wrap; }
+#report-error { border-left:4px solid var(--fc-expense); padding:12px; color:var(--fc-expense); background:var(--fc-error-surface); margin:0; }
+@media(max-width:350px) { .totals { grid-template-columns:1fr; } .period-form { grid-template-columns:1fr; } }
+
+.assistant { display: grid; gap: 16px; max-width: 760px; margin: auto; }
+.assistant-heading { display: flex; gap: 12px; align-items: center; color: var(--fc-accent); }
+.assistant-heading h2, .assistant-heading p { margin: 0; }
+.robot { border: 2px solid var(--fc-accent); border-radius: 16px; padding: 12px; font-size: 28px; }
+.configuration { border-left: 4px solid var(--fc-accent); }
+.suggestions, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.suggestions button { text-align: left; }
+form { display: grid; gap: 10px; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid var(--fc-input-border); border-radius: 10px; padding: 12px; resize: vertical; background: var(--fc-surface-raised); color: var(--fc-text); }
+.consent { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; }
+.consent input { min-width: 24px; min-height: 24px; margin: 0; }
+.exchange { display: grid; gap: 8px; margin: 16px 0; overflow-wrap: anywhere; }
+.question { background: var(--fc-selected); padding: 16px; border-radius: 14px; margin-left: 24px; }
+.answer { padding: 16px; border: 1px solid var(--fc-border); border-radius: 14px; background: var(--fc-surface); margin-right: 24px; }
+.answer p { white-space: pre-wrap; }
+.error { color: var(--fc-expense); }
+button { min-height: 48px; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--fc-focus); outline-offset: 3px; }
+
+/* Solo encuadre de la lámina; los componentes conservan su CSS real. */
+/* Equivalente a la fuente base del import Ionic omitido en esta lámina offline. */
+body{font-family:var(--ion-font-family)}
+.preview-header{padding:16px;background:var(--fc-surface)}
+.preview-note{padding:12px 16px;margin:0;background:var(--fc-selected);color:var(--fc-accent);font-size:13px}
+.preview-header .brand{color:var(--fc-text)}
+.tabs{position:sticky;bottom:0}.reporting{padding-bottom:16px}
+</style></head><body>
+<header class="preview-header"><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true">
+    <path fill="var(--fc-primary)" d="M57 3C44 14 17 6 8 28-3 55 20 68 40 57 59 46 56 25 57 3Z"/>
+    <path d="M13 48C18 28 33 23 47 17" stroke="white" fill="none" stroke-width="3"/>
+    <path fill="white" d="M24 43h6v11h-6zm10-8h6v19h-6zm10-9h6v28h-6z"/>
+    </svg><div><strong>FinControl</strong><small>Tu dinero, en buenas manos</small></div></div></header>
+<p class="preview-note">Vista de colores · datos ficticios · no es una sesión de la app</p>
+<main class="workspace"><section class="reporting">
+<div class="greeting"><div><p class="eyebrow">TU ESPACIO PERSONAL</p><h1>Inicio</h1></div></div>
+<section class="balance"><div class="balance-title"><h2>Saldo disponible</h2><button type="button" aria-label="Ocultar saldo de ejemplo">◉</button></div><p class="balance-amount">$ 485.50</p><p>USD · Ejemplo sin conexión</p></section>
+<div class="totals"><section class="card"><h2>Ingresos del mes</h2><strong class="income">+ $ 850.00</strong></section><section class="card"><h2>Gastos del mes</h2><strong class="expense">− $ 364.50</strong></section></div>
+<section class="card"><h2>Resumen mensual</h2><div class="distribution"><div class="donut" role="img" aria-label="Gráfico ficticio de distribución" style="background:conic-gradient(#b58af6 0% 45%,#93c5fd 45% 75%,#fcd38a 75% 100%)"></div><ul class="legend"><li><i class="swatch" style="background:#b58af6"></i>Alimentación · 45%</li><li><i class="swatch" style="background:#93c5fd"></i>Transporte · 30%</li><li><i class="swatch" style="background:#fcd38a"></i>Otros · 25%</li></ul></div></section>
+<section class="card"><h2>Consultar asistente IA</h2><p class="hint">Orientación educativa. No ejecuta operaciones.</p><button class="primary" type="button">Consultar asistente IA</button></section>
+<section class="card"><label for="month">Mes de consulta</label><input id="month" type="month" value="2026-12"><p class="hint">Texto secundario y campos con contraste revisado.</p></section>
+<p id="report-error" role="alert">Ejemplo de error: no hay conexión con el servidor.</p>
+</section></main>
+<nav class="tabs" aria-label="Navegación principal de ejemplo"><button aria-current="page"><span>⌂</span>Inicio</button><button><span>≡</span>Movimientos</button><button><span>▤</span>Presupuestos</button><button><span>⚑</span>Metas</button><button><span>♙</span>Perfil</button></nav>
+</body></html>

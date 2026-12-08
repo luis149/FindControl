@@ -1,0 +1,34 @@
+{
+  "id": "a6c5b2a2-1201-486e-b6d4-a440b01340b0",
+  "decision": "DEC-094",
+  "status": "failed",
+  "stage": "https",
+  "database": "fincontrol_test",
+  "realHttps": true,
+  "realAuthentication": true,
+  "realDatabase": true,
+  "realOcrEngine": true,
+  "syntheticOnly": true,
+  "android": false,
+  "financialWrites": false,
+  "developmentAccessed": false,
+  "ownerAccountModified": false,
+  "failurePreservesState": true,
+  "checks": [
+    "local_models_TLS_key_and_synthetic_images_verified",
+    "empty_test_scope_limited_roles_markers_and_exclusivity",
+    "real_TLS_validated_and_wrong_hostname_rejected",
+    "anonymous_denied_before_OCR",
+    "real_registration_Argon2_login_and_distinct_profiles",
+    "explicit_consent_and_external_owner_rejected"
+  ],
+  "migration_committed": true,
+  "own_objects_removed": false,
+  "inputHashes": [
+    "9c27a4bb6966541f6b5f65cdb025b739b5c853ac8f70be453730d60d41137dce",
+    "50d9de98dd7ef72ce02bd9028cc8a6706208e43fa310d6c3d8df1465fd86ff85"
+  ],
+  "initial_inventory_hash": "51864d32145f0b2505c329d99b689eae279f235c8cb9f7c97c2e60cc642dd92e",
+  "initial_seed_hash": "d86ea4490f0139aa226f56548822c5dee3b0accab813142f2a042b3bcd096414",
+  "failure": "RECEIPT_HTTPS_FAILED_AT_HTTPS"
+}

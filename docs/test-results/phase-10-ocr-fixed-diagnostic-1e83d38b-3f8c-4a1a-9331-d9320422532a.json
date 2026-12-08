@@ -1,0 +1,47 @@
+{
+  "id": "1e83d38b-3f8c-4a1a-9331-d9320422532a",
+  "syntheticOnly": true,
+  "fixedFixture": "receipt-camera-synthetic.png",
+  "rawTextSaved": false,
+  "api": false,
+  "sql": false,
+  "rows": [
+    {
+      "mode": "6",
+      "recognizedCharacters": 156,
+      "confidence": 82,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      }
+    },
+    {
+      "mode": "3",
+      "recognizedCharacters": 158,
+      "confidence": 85,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      }
+    },
+    {
+      "mode": "11",
+      "recognizedCharacters": 159,
+      "confidence": 83,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      }
+    }
+  ],
+  "status": "completed"
+}

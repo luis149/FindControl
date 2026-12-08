@@ -1,0 +1,237 @@
+{
+  "id": "855c97f7-f99b-461f-952b-4d03f28a8bcc",
+  "decision": "DEC-107",
+  "status": "completed",
+  "rawTextSaved": false,
+  "networkGuard": "python-audit-hook-not-OS-sandbox",
+  "importMs": 43056,
+  "initializeMs": 37174,
+  "originalsUnchanged": true,
+  "blockedNetworkAttempts": 4,
+  "totalProcessMs": 117365,
+  "rows": [
+    {
+      "name": "handwritten",
+      "elapsedMs": 8259,
+      "processPeakWorkingSetBytes": 1000890368,
+      "recognizedCharacters": 17,
+      "recognizedLines": 2,
+      "scores": [
+        0,
+        0.787
+      ],
+      "directCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "handwritten-warm",
+      "elapsedMs": 5224,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 17,
+      "recognizedLines": 2,
+      "scores": [
+        0,
+        0.787
+      ],
+      "directCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "printed",
+      "elapsedMs": 9108,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 127,
+      "recognizedLines": 6,
+      "scores": [
+        0.996,
+        1,
+        0.998,
+        0.992,
+        0.976,
+        0.98
+      ],
+      "directCandidates": {
+        "merchant": "TIENDAALFA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": "TIENDAALFA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": true,
+        "amountExact": true
+      }
+    },
+    {
+      "name": "blank",
+      "elapsedMs": 2180,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 0,
+      "recognizedLines": 0,
+      "scores": [],
+      "directCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "ambiguous-total",
+      "elapsedMs": 4081,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 72,
+      "recognizedLines": 4,
+      "scores": [
+        1,
+        0.999,
+        1,
+        0.985
+      ],
+      "directCandidates": {
+        "merchant": "LOCAL BETA",
+        "date": "2026-12-05",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": "LOCAL BETA",
+        "date": "2026-12-05",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "subtotal-only",
+      "elapsedMs": 3660,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 59,
+      "recognizedLines": 3,
+      "scores": [
+        1,
+        1,
+        0.997
+      ],
+      "directCandidates": {
+        "merchant": "LOCAL GAMMA",
+        "date": "2026-12-06",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": "LOCAL GAMMA",
+        "date": "2026-12-06",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "subtotal-and-total",
+      "elapsedMs": 4008,
+      "processPeakWorkingSetBytes": 1024659456,
+      "recognizedCharacters": 76,
+      "recognizedLines": 4,
+      "scores": [
+        1,
+        0.999,
+        0.989,
+        0.991
+      ],
+      "directCandidates": {
+        "merchant": "LOCAL DELTA",
+        "date": "2026-12-06",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "geometricCandidates": {
+        "merchant": "LOCAL DELTA",
+        "date": "2026-12-06",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "signals": {
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": true
+      }
+    }
+  ],
+  "childExitCode": 0,
+  "stderrBytes": 75,
+  "realOcr": true,
+  "api": false,
+  "sql": false,
+  "productionChanged": false,
+  "lockSha256": "a358de6d7e05c23135bafde369201ab00c27c13a2e4c0ec4e9f8293c6a1276fb"
+}

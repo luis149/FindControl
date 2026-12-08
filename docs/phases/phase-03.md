@@ -1,5 +1,82 @@
 # Fase 3 — Diseño, navegación y prototipo
 
+## DEC-126 — Icono F y limpieza visual instalados
+- ActualizaciónAPK/launcher/splash autorizada y completada sin desinstalar.
+  [Evidencia](../test-results/launcher-cleanup-android-update.md):
+  197tests/lint/typecheck/capsyncPASS,Androidverify0errores18avisos,
+  install-r/hashpostflight/firma/manifiesto/permisosPASS.
+- Revisión humana launcher/splash/Perfil/Reportes PENDIENTE. Sin cuenta examinada.
+
+## Incremento DEC-125 — Limpieza visual autorizada
+- Perfil sin bloquealertas/preferencias ni pie técnico;Reportes con lenguaje
+  sencillo. [Evidencia](../test-results/profile-report-copy-cleanup.md).
+- 196frontend/lint/typecheck/buildPASS. RevisiónhumanaEN_REVISION,sinAPK.
+  RF09/RF15 siguen en implementación, UIaplazada por orden humana.
+
+## DEC-124 — Nombre MichiConsulta aprobado e instalado
+- Nombre/subtítulo/acceso solicitados implementados sin cambio de diseño.
+  [Evidencia](../test-results/michiconsulta-name-update.md):194tests/
+  lint/typecheck/buildsync/androidverifyPASS/install-rhashPASS.
+- PrivacidadGooglepreservada, sin datosborrados. TextosAndroid revisiónhumana pendiente.
+
+## DEC-123 — API disponible para revisión humana en el teléfono
+- Arranque autorizado después de instalarAPKDEC122,proveedoresapagados,
+  máximo2hdesde07:58:09UTC,HTTPS/USB3443verificados200/200/401.
+- RevisiónhumanaAndroid aún no declarada;sinaprobarotrafunción/fase.
+
+## Incremento DEC-122 — Mascota aprobada y diseño instalado
+- «Me parece bien integralo al telefono» aprueba mascotaDEC121 y actualización.
+  [APK y evidencia](../test-results/design-mascot-android-update.md):
+  AndroidverifyPASS0errores17avisos/install-rSuccess/hashpostflightigual.
+- appId/primera instalación/permisos conservados;sin cuenta consultada.
+  RevisiónvisualAndroid/TalkBack PENDIENTE. API/Geminiapagados/sinlaunchernuevo.
+
+## Incremento DEC-121 — DiseñoDEC120 aprobado; mascota en revisión
+- Humano confirma diseño y autoriza integrar ilustración de Pelusita.
+  [Entrega](../test-results/assistant-mascot-review.md):194frontend/
+  lint/typecheck/buildPASS/40AngularchecksPASS. Nombre pendiente.
+- Mascota EN_REVISION, sin Androidnuevo ni aprobaciónintegral adicional.
+
+## Incremento DEC-120 — Referencia nueva y logo F aplicados
+- Propietario pide «Hazmelo así» y aporta logoF; cambia identidad de interfaz
+  explícitamente, sin borrar la referencia oficial histórica.
+- [Entrega](../test-results/reference-logo-review.md):192frontend/lint/
+  typecheck/buildPASS,35checksAngularreal/ReportingrealconDOBLEPASS.
+- Inicio/marca/relieve/ondas/gráficos EN_REVISION; sinAPK/install/launcher,
+  aprobaciónintegral o mascota. ValidaciónAndroid física PENDIENTE.
+
+## Incremento DEC-119 — Oscuro renovado sin cambiar controles
+- «ya» fueraPlan autoriza oscuro/morado contrastado solicitado por propietario.
+  [Entrega](../test-results/dark-amethyst-review.md):189frontendPASS/lint/
+  typecheck/buildPASS/29checksAngularaisladoPASS. GeometríaDEC118intacta.
+- Nueva revisión cromática EN_REVISION; sin APK/install/mascota ni aceptación
+  integral. Referencias y evidencia anteriores conservadas.
+
+## Incremento DEC-118 — Diseño previo no aceptado, nueva revisión clara
+- Humano rechaza resultadoDEC117 y pide controles/registros/selectores modernos.
+  Paletaclara/botonespíldora/panelespropios EN_REVISION, sinaprobaciónnueva.
+- [Evidencia](../test-results/lavender-controls-review.md):188frontendPASS/
+  lint/typecheck/buildPASS/27checksAngularrealaisladoPASS. Validación móvil
+  completa PENDIENTE. Pelusita aplazada hasta acordar la interfaz.
+
+## Incremento DEC-117 — Colores aprobados y diseño en revisión
+- Propietario aprueba paletaDEC116 y autoriza diseño con «Ya esta bien,
+  continua con el diseño». Solo el incremento cromático queda APROBADO.
+- [Entrega](../test-results/violet-design-review.md): jerarquía tipográfica local,
+  iconos propios por categoría/navSVG, tarjetas/controles y fuentes sin red.
+  185frontend/lint/typecheck/buildPASS;17checksEdgeaisladoPASS.
+- Rama feature/f03-violet-design con cambiosprevios conservados. SinAPKnuevo,
+  revisiónAndroid/E2EAngular/aprobaciónintegraldiseño. Pelusita al final.
+
+## Incremento DEC-116 — Nueva paleta autorizada, revisión PENDIENTE
+- 2026-12-08: propietario autoriza pasar la implementación a fondo oscuro/violeta
+  manteniendo diseño actual. No revoca la aprobación histórica de fase3 ni
+  aprueba este incremento antes de verlo.
+- [Evidencia](../test-results/palette-violet-review.md): 182frontendPASS,
+  lint/typecheck/buildPASS y láminaEdge320/390/720/focoPASS.
+- Fuente, iconos y distribución sin cambios. Diseño y mascota se harán después
+  de revisión humana de colores. Sin APK/servidor/Gemini ni aprobaciónincremento.
+
 - Fecha: 2026-11-27. Estado: APROBADA por propietario «Si, cierra» (DEC-013), con las limitaciones de evidencia registradas abajo.
 - Responsable: agente principal en roles Director/UX/QA secuenciales, sin revisión independiente.
 - Dependencia: fase 2 APROBADA por propietario «Si» (DEC-010); inicio fase 3 «Comienz» (DEC-011). Continuación autorizada «Completa la fase 3» y «Comienza» después de salir de Plan (DEC-012); revisión inicial positiva no es cierre.

@@ -1,0 +1,35 @@
+{
+  "id": "fc-lavender-cEzBCY",
+  "status": "BLOQUEADA",
+  "real_angular": true,
+  "real_choice_component": true,
+  "android": false,
+  "account_used": false,
+  "financial_api_started": false,
+  "checks": [
+    "home: sin desborde 320px",
+    "home: sin desborde 390px",
+    "home: sin desborde 768px",
+    "home: zoom200% sin desborde",
+    "form: sin desborde 320px",
+    "form: sin desborde 390px",
+    "form: sin desborde 768px",
+    "form: zoom200% sin desborde",
+    "signup: sin desborde 320px",
+    "signup: sin desborde 390px",
+    "signup: sin desborde 768px",
+    "signup: zoom200% sin desborde",
+    "Required bloquea el formulario vacío",
+    "Diálogo modal real, no select nativo",
+    "Etiqueta visible apunta al botón real",
+    "Flecha mueve foco sin confirmar"
+  ],
+  "screenshots": [
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-cEzBCY-home.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-cEzBCY-form.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-cEzBCY-signup.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-cEzBCY-selector.png"
+  ],
+  "failure": "Enter confirma sin enviar formulario\n\nfalse !== true\n",
+  "asset_server_closed": true
+}

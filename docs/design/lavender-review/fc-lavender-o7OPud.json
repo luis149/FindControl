@@ -1,0 +1,43 @@
+{
+  "id": "fc-lavender-o7OPud",
+  "status": "EN_REVISION",
+  "real_angular": true,
+  "real_choice_component": true,
+  "android": false,
+  "account_used": false,
+  "financial_api_started": false,
+  "checks": [
+    "home: sin desborde 320px",
+    "home: sin desborde 390px",
+    "home: sin desborde 768px",
+    "home: zoom200% sin desborde",
+    "form: sin desborde 320px",
+    "form: sin desborde 390px",
+    "form: sin desborde 768px",
+    "form: zoom200% sin desborde",
+    "signup: sin desborde 320px",
+    "signup: sin desborde 390px",
+    "signup: sin desborde 768px",
+    "signup: zoom200% sin desborde",
+    "Required bloquea el formulario vacío",
+    "Diálogo modal real, no select nativo",
+    "Etiqueta visible apunta al botón real",
+    "Flecha mueve foco sin confirmar",
+    "Enter confirma sin enviar formulario",
+    "Cierre devuelve foco al disparador",
+    "Espacio sobre la misma opción no emite cambio duplicado",
+    "NgModel y required habilitan solo con datos",
+    "Escape cancela sin modificar selección",
+    "Fondo cierra panel sin cambiar datos",
+    "Fieldset deshabilitado cierra y bloquea selector",
+    "Destruir control retira diálogo sin residuos",
+    "Selector no ejecutó envío automático"
+  ],
+  "screenshots": [
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-o7OPud-home.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-o7OPud-form.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-o7OPud-signup.png",
+    "F:\\Users\\lv528\\Downloads\\Luis Vidal - Sexto Semestre - Nueva Malla\\Desarrollo de aplicaciones moviles\\FinControl\\docs\\design\\lavender-review\\fc-lavender-o7OPud-selector.png"
+  ],
+  "asset_server_closed": true
+}

@@ -1,0 +1,35 @@
+{
+  "id": "5a3c8687-a1b0-4e9d-9c5c-dc924443b76d",
+  "decision": "DEC-109",
+  "apks": [
+    {
+      "name": "app",
+      "packageId": "ec.fincontrol.ocrtrial",
+      "relativePath": ".tools/native-ocr-trial/build/app/outputs/apk/debug/app-debug.apk",
+      "bytes": 50182594,
+      "sha256": "3e117c3ff2a9fa288d04c4f96aadb1c5001c85e9e7b02704ad515e492fb73afe",
+      "signerSha256": "745784dac29c37e1d818329d134763ddce4dc796f2f37de2a8240dab4199d92d",
+      "permissions": [
+        "ec.fincontrol.ocrtrial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    {
+      "name": "instrumentation",
+      "packageId": "ec.fincontrol.ocrtrial.test",
+      "relativePath": ".tools/native-ocr-trial/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 867883,
+      "sha256": "220c56ea8e4ffa1d6c2204fa5b6dd07dd3686a939c2f6a130cb808c5b9d31153",
+      "signerSha256": "745784dac29c37e1d818329d134763ddce4dc796f2f37de2a8240dab4199d92d",
+      "permissions": [
+        "android.permission.REORDER_TASKS"
+      ]
+    }
+  ],
+  "lintErrors": 0,
+  "lintWarnings": 2,
+  "realAndroidRun": false,
+  "accountAccessed": false,
+  "installed": false,
+  "rawTextSaved": false
+}

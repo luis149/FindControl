@@ -1,0 +1,35 @@
+{
+  "id": "a6c5b2a2-1201-486e-b6d4-a440b01340b0",
+  "diagnosticOnly": true,
+  "readOnly": true,
+  "status": "completed",
+  "database": "fincontrol_test",
+  "changesApplied": false,
+  "engineDiagnostic": {
+    "expectedMerchant": "TIENDA FICTICIA A",
+    "actualMerchant": "TIENDA FICTICIAA",
+    "dateMatched": true,
+    "totalMatched": true
+  },
+  "counts": {
+    "access_tokens": 2,
+    "budgets": 0,
+    "categories": 10,
+    "deletion_jobs": 0,
+    "goal_entries": 0,
+    "goals": 0,
+    "idempotency_operations": 0,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "preferences": 2,
+    "profiles": 2,
+    "refresh_tokens": 2,
+    "sessions": 2,
+    "transactions": 0,
+    "users": 2
+  },
+  "activeSessions": 2,
+  "snapshotHash": "76f508a852e6695a92ab2fc7708ac131a79cda49cdb0a10ba1d77dd1e75addc0",
+  "originalInventoryAndSeedsMatch": true,
+  "syntheticUsersAndOwnersMatch": true
+}

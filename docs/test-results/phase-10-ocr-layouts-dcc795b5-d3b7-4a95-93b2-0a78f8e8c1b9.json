@@ -1,0 +1,95 @@
+{
+  "id": "dcc795b5-d3b7-4a95-93b2-0a78f8e8c1b9",
+  "decision": "DEC-097",
+  "status": "completed",
+  "syntheticOnly": true,
+  "realOcr": true,
+  "realCamera": false,
+  "api": false,
+  "sql": false,
+  "rawOcrSaved": false,
+  "results": [
+    {
+      "name": "no-colon-emission-time",
+      "parserPass": true,
+      "enginePass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "81808bb80664d56b55f1983b2a767dd455c951fd5d3c122e5d8c6814ae7ef45c",
+      "elapsedMs": 1410
+    },
+    {
+      "name": "separated-lines",
+      "parserPass": true,
+      "enginePass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "725b9a8d935313059fa25679862c5bb3fed44261b0368657ad53b57289c244c7",
+      "elapsedMs": 1347
+    },
+    {
+      "name": "simulated-blur-tilt-jpeg",
+      "parserPass": true,
+      "enginePass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-04",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "39d29f019f799982cd453468e68c9a686cf6c88c4906a8f76838043789cc3ef0",
+      "elapsedMs": 1380
+    },
+    {
+      "name": "ambiguous-currency",
+      "parserPass": true,
+      "enginePass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-04",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "inputSha256": "c973a35668d5a6dd745708c7cecef15f6e8c892e47faad03382b456337a56450",
+      "elapsedMs": 1552
+    },
+    {
+      "name": "multiple-conflicting-totals",
+      "parserPass": true,
+      "enginePass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-04",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "inputSha256": "97f21517400d516c79846906f26f6a22d7f94bee1c6902cd1f68e62be841a481",
+      "elapsedMs": 1591
+    }
+  ],
+  "legacyPreviewFixture": {
+    "candidates": {
+      "merchant": null,
+      "date": null,
+      "total": null,
+      "currency": null,
+      "category": null
+    },
+    "anyRecognized": false,
+    "previousAllNullReproduced": true,
+    "elapsedMs": 2044
+  }
+}

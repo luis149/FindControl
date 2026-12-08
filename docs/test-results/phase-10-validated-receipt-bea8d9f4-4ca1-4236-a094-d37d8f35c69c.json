@@ -1,0 +1,38 @@
+{
+  "id": "bea8d9f4-4ca1-4236-a094-d37d8f35c69c",
+  "decision": "DEC-098",
+  "status": "completed",
+  "syntheticOnly": true,
+  "name": "FinControl-OCR-VALIDADA-bea8d9f4.jpg",
+  "expected": {
+    "merchant": "TIENDA ALFA",
+    "date": "2026-12-04",
+    "total": "20.05",
+    "currency": "USD",
+    "category": null
+  },
+  "realOcr": true,
+  "realAndroid": false,
+  "rawTextSaved": false,
+  "sql": false,
+  "api": false,
+  "originalCandidates": {
+    "merchant": "TIENDA ALFA",
+    "date": "2026-12-04",
+    "total": "20.05",
+    "currency": "USD",
+    "category": null
+  },
+  "recompressedCandidates": {
+    "merchant": "TIENDA ALFA",
+    "date": "2026-12-04",
+    "total": "20.05",
+    "currency": "USD",
+    "category": null
+  },
+  "sha256": "719650f62a54a8c345f9d6fc3ef2d804165da9648408f2eaee5b5155e3197dfb",
+  "bytes": 73009,
+  "width": 1500,
+  "height": 1050,
+  "localPath": "backend/storage/receipt-fixtures/FinControl-OCR-VALIDADA-bea8d9f4.jpg"
+}

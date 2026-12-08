@@ -1,5 +1,25 @@
 # Contrato REST v1 — núcleo
 
+**Vigente DEC-111:** proveedor del asistente sustituido por Gemini por elección
+humana. GET `/v1/assistant/status` ahora devuelve `provider:'gemini'`, incluso
+pendiente; cliente anterior OpenAI no debe consentir silenciosamente. Mismas
+rutas/payload/errores, 47operaciones33paths. Consentimiento UI nombra Google
+Gemini y advierte condiciones del nivel gratuito. Conector Interactions backend
+preparado, desactivado por defecto; sin fallback OpenAI ni inferencia realizada.
+[Evidencia vigente](../test-results/phase-11-gemini-preparation.md).
+
+**Vigente DEC-110:** 47 operaciones/33 rutas en OpenAPI generado. Dos rutas
+Bearer del asistente implementadas pero desactivadas sin configuración:
+GET `/v1/assistant/status` devuelve disponibilidad/proveedor/motivo/cuotas;
+POST `/v1/assistant/analyze` recibe exclusivamente `{month,question,consent:true}`,
+sin query, 4KiB máximo, pregunta hasta 400 caracteres. Exige consentimiento
+guardado y sesión revalidada, deriva agregados propios. Devuelve
+`{data:{summary,suggestions,month,notice,saved:false}}`; no escritura financiera.
+503 `AI_NOT_CONFIGURED` al estar pendiente, 403 consentimiento faltante,
+429 cuota/capacidad, 503 análisis fallido sin reintento. GET/PATCH preferencias
+ahora reflejan `ai_available:boolean`; consentimiento no activa motores.
+[Evidencia, minimización y límites](../test-results/phase-11-assistant-preparation.md).
+
 **Vigente DEC-063/064:** fases0–8APROBADAS;9EN_PROGRESO. Tres rutas dashboard/resumen/CSV, OpenAPI43operaciones/29paths; **227backendPASS/lint/typecheck/build/OpenAPIcheckPASS** y [ensayo PostgreSQLreal12checksPASS](../database/phase-09-reports-validation.md). Inicio/consultaReportescliente integrados,95frontendPASS, sin listeneractivo ni pruebasmóvilesnuevas. GuardadoCSVAndroid/herramientaCSVreal yAndroidpendientes; móvil alfinalconUSBhumano.
 
 **Vigente DEC-054:** GET/PATCH `/v1/me/preferences` implementados en módulosplanning, sesión/propietario revalidados y booleanos estrictos. Respuesta `{data:{notification_enabled,ai_consent,receipt_consent,ai_available:false,receipt_available:false}}`; GETsin cuerpo/query, PATCHparcial no vacío sin claveidempotente obligatoria; no activa proveedores ni concede permisoAndroid. OpenAPI40operaciones/26paths. Pruebas186backend incluyen preferencias con dobles, sin nuevoSQLreal de esas rutas. [UI/capacidadlocal y límites](../test-results/phase-08-mobile-planning.md). Dashboard/reportes/exportación/borrado siguen pendientes; notas siguientes sobre preferencias no implementadas son historial.
@@ -132,8 +152,59 @@ CSV escapa comillas/saltos y neutraliza prefijos peligrosos (=,+,-,@ y controles
 - CSV: filtros from/to/type/category_id/q opcionales; máximo5000filas/5MiBUTF8, exceso422 `EXPORT_TOO_LARGE` sin archivo parcial, sin cursor/limit. Respuesta `text/csv; charset=utf-8`, nombre fijo `fincontrol-movimientos.csv`, attachment/no-store/nosniff, sin archivo persistido.10solicitudes/IP/minuto; JSONdashboard/resumen120/IP/minuto.
 - Errores CSV siguen en JSON, sin attachment. A/B/anónimo, validación de query, campos extra y límites cubiertos localmente con dobles. Descarga/apertura en herramienta real y Android pendientes.
 
+## Extracción local de facturas — DEC-091
+
+DEC-097 mantiene esquemaHTTP: el parser admite separadores `:`/`=`/espacio,
+valor en línea siguiente, RAZON SOCIAL/NOMBRE COMERCIAL, FECHA DE EMISION y
+VALOR TOTAL. Fecha con año4dígitos/hora opcional; importe exacto conUSD
+explícito o declaraciónMONEDA USD sin contradicciones. `$`aislado no identifica
+USD. Comercio sin etiqueta/categoría no se inventan, conflicto→null.
+MotorAUTO+unaSPARSEsi faltancampos, mismo timeoutglobal/límites; no garantía
+de lectura de fotografías variadas. [Evidencia](../test-results/phase-10-ocr-layouts.md).
+
+Autorización inicial del propietario «hazlo» para integrar extracciónAPI y
+formulario corregible, sin registrar gastos. DEC127 añade estructura opcional
+Gemini con consentimiento específico; no activa proveedor externo ni autoriza
+retención de originales, migraciones o nuevas mutaciones financieras.
+
+| Método/ruta | Contrato |
+|---|---|
+| GET /receipts/ocr | Sesión; sin cuerpo/query.200 `{data:{available:boolean,max_bytes:5242880,provider?:"local" o "google-gemini"}}`. Modo disabled por defecto; local exige modelos verificados; gemini exige configuración explícita y cuota propia. Instalar paquetes no activa proveedores. |
+| POST /receipts/extract | Sesión; JSON exacto `{consent:true,mime:"image/jpeg" o "image/png",data:"base64canónico",provider_consent?:"google-gemini"}`. Gemini exige consentimiento específico por petición; cliente antiguo sin ese campo recibe422 sin envío a Google. Si el proveedor cambió, repetir comprobación/consentimiento. Sin query/user_id/URL/ruta/claveidempotente.200 `{data:{candidates:{merchant,date,total,currency,category:null},warnings:[...],saved:false}}`. Campos ambiguos→null, monedaUSDsoloidentificada, categoría humana. |
+
+- Consentimiento literal específico de envío a PC por solicitud, separado de
+  vista local. No altera preferencias durables ni habilita motor.
+- Máximo5MiBbinarios/12MP/6000lado; cuerpoJSON hasta ceil(5MiB/3)*4+512bytes
+  solo en esta ruta,64KiBgeneral sin cambio. Validarbase64/MIME/cabecera antes
+  de decoder, normalizar/eliminar metadatos en hijo.
+- Un puesto global reservado antes de parsear JSON grande;5entradas/usuario/min,
+ 10/IP/min, sin reintentoautomático. Motorlocal15s; Gemini30s incluyendo
+  normalización, cliente30s para transporte/servidor. Cancelación termina hijo
+  o petición externa; reautenticar sesión al finalizar.
+-400esquema/consentimiento/query/campoextra,401sesión,413cuerpo,415contenttype,
+ 422imagen/consentimientoGoogle ausente o proveedor cambiado,
+ 429cuota/busy (incluye OCR_LIMIT_REACHED diario),503apagado/proceso/cancelación,
+ 500internogenérico.
+- Sin IDs de factura ni caché pública que permitan recuperar datos ajenos:
+  resultado responde solo a la petición autenticada. No persistir imagen/texto
+  OCR. No devolver métricas, texto crudo, metadatos o contenido de errores.
+- Estado inicial disabled; sin importar motor/descargas si no se habilita
+  expresamente. Failstartup si modo local carece de modelos válidos o
+  modoGemini de clave/modelo/límites válidos. CuotaGemini propia persistente
+  en storage/receipt-gemini-budget,3intentos/díaUTC por defecto.
+- EnsayoDEC129: restricción de identidad opcional en status/extract devuelve403
+  a otra cuenta antes de leer imagen o usar proveedor;401 anónimo. No otorga
+  permisos nuevos. Runtime admite motor temporal limitado, sin activar.env.
+- Confirmar formulario solo produce borradorNO GUARDADO. Futuroregistro requiere
+  contrato dedicado con advertencia deduplicados/idempotencia y pruebas reales.
+- `GET/PATCH /me/preferences` conservan booleanos y ai_available:false;
+  receipt_available refleja capacidad habilitada, no el consentimiento.
+
 ## Fuera del núcleo actual
-Rutas de OCR/IA/cuentas/transferencias/deudas/recurrencias/calendario/PDF/offline se concretarán con sus migraciones en sus fases, sin omitir RF12–14/RF17–25 ni prometer API disponible. Cada nueva ruta hereda sesión/propiedad, validación, idempotencia y matriz A/B/anónimo.
+Rutas de confirmación financieraOCR/IA/cuentas/transferencias/deudas/recurrencias/
+calendario/PDF/offline se concretarán con sus migraciones en sus fases, sin
+omitir RF12–14/RF17–25 ni prometer API disponible. Cada nueva ruta hereda
+sesión/propiedad, validación, idempotencia cuando haya mutación y matrizA/B/anónimo.
 
 ## Contratos aún por convertir a ejecutables
 - Salud/auth/perfil básico ya tienen esquemas JSON reales de entrada/salida y OpenAPI generado (DEC-026). Esquemas de módulos futuros se añadirán al implementarlos en7/8/9/12; este Markdown por sí solo no valida peticiones.

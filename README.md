@@ -2,6 +2,24 @@
 
 Aplicación Android de control financiero personal, con API Node.js y PostgreSQL local.
 
+## Estado de esta entrega — 2026-12-08
+
+- Interfaz oscura violeta, marca F y asistente **MichiConsulta** integrados.
+- Adaptadores Gemini para asistente y OCR, consentimiento y cuotas persistentes
+  independientes; **desactivados por defecto**. Habilitarlos requiere autorización.
+- La lectura de facturas entrega candidatos editables y un borrador **NO GUARDADO**:
+  no registra movimientos automáticamente. La extracción móvil sin campos
+  reconocibles sigue pendiente; no se garantiza precisión ni lectura manuscrita.
+- API temporal cerrada; para usar la app se necesitan API, PostgreSQL local
+  y conexión HTTPS configurados. No hay alojamiento permanente ni modo offline.
+- Validación de esta entrega: **313 pruebas backend y 208 frontend**, lint,
+  typecheck, build y contrato OpenAPI reproducible. No equivale a auditoría
+  completa de seguridad, aceptación de fases pendientes ni publicación en Play Store.
+
+Consultar [estado vigente](docs/STATUS.md), [handoff](docs/HANDOFF.md) y
+[revisión de publicación](docs/test-results/github-update-dec137.md).
+Las entradas DEC anteriores de este README se conservan como historial.
+
 ## Descargar y configurar sin compartir credenciales
 
 Consultar **[la guía para una copia limpia](docs/CLONE-SETUP.md)**: requisitos,

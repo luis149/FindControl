@@ -1,0 +1,41 @@
+{
+  "id": "4b217e38-bb57-47b0-9f4e-b72231244ebe",
+  "decision": "DEC-094",
+  "status": "completed",
+  "stage": "finished",
+  "database": "fincontrol_test",
+  "realHttps": true,
+  "realAuthentication": true,
+  "realDatabase": true,
+  "realOcrEngine": true,
+  "syntheticOnly": true,
+  "android": false,
+  "financialWrites": false,
+  "developmentAccessed": false,
+  "ownerAccountModified": false,
+  "failurePreservesState": true,
+  "checks": [
+    "local_models_TLS_key_and_synthetic_images_verified",
+    "empty_test_scope_limited_roles_markers_and_exclusivity",
+    "real_TLS_validated_and_wrong_hostname_rejected",
+    "anonymous_denied_before_OCR",
+    "real_registration_Argon2_login_and_distinct_profiles",
+    "explicit_consent_and_external_owner_rejected",
+    "real_OCR_A_distinct_result_no_save",
+    "real_OCR_B_distinct_result_no_save",
+    "invalid_image_rejected",
+    "real_session_revocation_and_other_user_unaffected",
+    "zero_financial_rows_exact_auth_fixtures_and_tokens",
+    "verified_own_cleanup_and_final_empty_database"
+  ],
+  "migration_committed": true,
+  "own_objects_removed": true,
+  "inputHashes": [
+    "2b5d300cab37c917c590802ac6d4e302a397fd7caef03952e77ad192580e875d",
+    "124c9fc2fefe4eaf1b5f82660a61fbb7250c3e86c213bdfc3578d7ef5d0bd103"
+  ],
+  "initial_inventory_hash": "44de6a907c090099ee6a8e62eb64b25ca05d6f2b93836fb8b4a1bea0a3ab1627",
+  "initial_seed_hash": "eed4033f6c918693b1c2e3951ee7de2c1e699efb472607e439afe029a91cce18",
+  "lastOcrHttpStatus": 200,
+  "final_test_empty_verified": true
+}

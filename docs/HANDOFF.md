@@ -1,5 +1,844 @@
 # Handoff — FinControl
 
+## Vigente DEC-137 — Publicación de código autorizada, no despliegue
+- «haz» responde a la autorización explícita de revisión + commit + push.
+  [Informe](test-results/github-update-dec137.md).
+- Rama feature/f03-violet-design; origin luis149/FindControl. No tocar main,
+  fusionar, abrir PR o cambiar visibilidad. Push aún en ejecución.
+- 313 backend/208 frontend y lint/typecheck/build/OpenAPI PASS en esta entrega.
+  Capturas nuevas ficticias e historial existente revisados; sin revisión independiente.
+- API continúa cerrada, PostgreSQL loopback intacto. No reactivar presentación,
+  MichiConsulta/OCR, permisos consumidos o nuevas llamadas Google.
+- Lectura OCR móvil sin campos, manuscritos y aprobación de fase 10 pendientes.
+
+## Vigente DEC-136 — No reactivar nada; preparar publicación segura
+- Humano cancela presentación y pide cerrar servidor para subirGitHub.
+  [Cierre y límites del preflight](test-results/shutdown-github-preflight.md).
+- No se creó/activó sesión5Michi+5OCRDEC136. Únicamente se inspeccionó antes
+  de cancelación;no nuevos archivos de esa implementación o consumos.
+- DEC135/PID21032 cerró20:49:25.002UTCvíasustop;active.jsonstopped,
+  3443sinlistener/reverseADB3443retirado. No adbkillserver/procesosajenos.
+- PostgreSQL5432loopback sigueactivo;no detener servicio global sin confirmar.
+  No borrar bases/marcadores/.env/temporales ajenos ni rearmar ensayos.
+- Rama feature/f03-violet-design/originhttps://github.com/luis149/FindControl.git.
+  659tracked/940candidatos/763textos0patrones/177binariosnoauditados.
+  .env/storage/firmas/APKs ignorados,rutas sensibles detectadas0.
+- Pendiente revisiónvisual/historial/privacidad antes de publicar,acordar
+  alcance/visibilidad/rama y permiso explícito decommit/push. No realizados.
+- APK instalado sigueDEC133,SHA261bc70d…1c8d88a. OCRvacío sigue pendiente.
+
+## Vigente DEC-135 — Esperar una lectura humana, no consumirla desde agente
+- [Informe](test-results/gemini-ocr-mobile-dec135.md). Orden explícita de activar
+  OCR para prueba;habilitado1intento ficticio/30min/cuenta de pruebas.
+- Jobsh_25760ca6b001COH00pHpIBrYzF/PID21032,20:38:12→21:08:12UTC
+  (16:08Ecuador). storage/receipt-mobile-dec135/{active,stop,reserved-1,outcome,diagnostic}.
+- ContadorOCR3 al arranque, límite global elevado a4 exclusivamenteenmemoria
+  con nuevoflagDEC135;scope1reserva, sin borrar/rearmarDEC128/129/131/135.
+- Chat/SMTPapagados/.envintacto;APIordinariaDEC134cerrada20:37:45víasustop.
+  HTTPSlive200/ready200/privados401/USB3443verificados.
+- APK sigueDEC133. Humano Comprobar lectura,fixtureDescargasDEC129/
+  previsualizar,consentGoogle,Enviarimagenyextraercampos. No fotos reales.
+- 313backendPASS/checkscriptPASS,sinGooglecallsdelagente/cuotareservadanueva/
+  APKinstall/SQLfinanciero/cuentainspeccionada/commitpushPR.
+- Revisar resultado tras declaración humana; campos vacíos no son éxito de OCR.
+
+## Vigente DEC-134 — Servidor ordinario activo para usar la app
+- Nueva orden humana «Levanta el servidor». Se reutilizó lanzador sin IA/OCR:
+  `node operations/start-assistant-review.mjs --confirm-dec123-local-review-ai-disabled`.
+- Carpeta nueva storage/assistant-review-dec123-91kLOV; active.json running/
+  PID14968/jobsh_2575c1562001GVJgbHxEhOri15. Inicio2026-12-08T20:33:11.570Z,
+  cierre automático2h (aprox22:33UTC/17:33Ecuador). Archivo stop permite cerrar.
+- HTTPSCAvalidada/live200/ready200/receipts401/assistant401 y USB3443 existente
+  verificados. Sin reiniciar PostgreSQL, abrir cuentas o consultar finanzas.
+- Gemini/OCR/SMTP forzados apagados; .env intacto, sin inferencias/quotas/
+  marcadores de ensayos tocados. No reactivar OCR por esta orden.
+- APK sigue DEC133/SHA261bc70d…1c8d88a. Lectura vacía pendiente.
+
+## Vigente DEC-133 — APK con corrección de casilla instalado
+- [Informe y postflight](test-results/receipt-consent-android-update.md).
+  «actualiza» sustituye espera previa para esta instalación, no afirma éxitoOCR.
+- APKFinControl-autorizacion-OCR-755eca6a-53c6-4f4c-bdd0-ae91fb794d9b-debug.apk
+  8708848B/SHA261bc70daba8cb532c3a357b121878c4d47be14aaa9cc7e84200055cb1c8d88a.
+- Install-rSuccess/hashinstaladoigual/appId10312/firstInstallTime/permisosigual,
+  firma/manifiestoidénticos/23www+3extrasantiguos/Ficonosconservados.
+- Capsync9.846s/Androidverify1m41s0err18avisos;208frontend previos sin cambio.
+  No nuevo AndroidE2E o lecturaGoogle, cuotas/marcadores intactos.
+- Ya muestra hintDEC132 en APK; humano revisa. Sin nuevas lecturas autorizadas,
+  la prueba agotada no se rearma al instalar. Lectura vacía pendiente.
+- No API/SQL/.env/cuenta tocados ni reinicio;DEC131 mantiene cierre original.
+  SincommitpushPR,trabajoprevioconservado.
+
+## Vigente DEC-132 — Corrección de consentimiento lista, no instalada
+- [Informe](test-results/receipt-consent-availability.md). «ya» fuera de Plan
+  autoriza aclarar la casilla; no concede más consultas a Google.
+- ReceiptExtraction: canAuthorize/consentHint, GET de estado tras POSTGemini
+  con plazo5s, sin nuevo POST. No pierde campos/errores/aviso de lectura vacía;
+  reconsulta manual permitida desde revisión/borrador confirmado.
+- Template con motivo visible/aria-describedby/role=status.208frontend/
+  lint/typecheck/buildPASS, sin backend ni dependencias modificados.
+- No APK/install: sigue condición de actualizar solo tras extracción exitosa.
+  DEC131 produjo esquema válido pero humano reporta campos vacíos: no éxito OCR.
+- No cuotas/.env/SQL/reinicio/cuentas/inferencias tocados. Mantener marcadores.
+  Próximo: resolver lectura vacía bajo permiso de inferencia separado, sin
+  certificar precisión ni rearmar pruebas. Sin commit/push/PR.
+
+## Vigente DEC-131 — Esperar resultado del teléfono antes de instalar APK
+- [Informe y evidencia](test-results/gemini-ocr-mobile-retry.md).
+  Humanoautoriza1nuevoensayo yAPKsolo después de saberqueextracciónexitosa.
+- Idle10scortabaespera: reproHTTPSdoblesinterrumpe10049ms,fixruta35000duranteOCR/
+  restaura10000. RegresiónPASS11.56sHTTP200,312backend/lint/buildPASS.
+- Nuevojobsh_2573f6e09001UswYmuKMh1j6iX/PID20116,20:01:46→20:31:46UTC,
+  controlstorage/receipt-mobile-dec131/{active,stop,reserved-1,outcome,diagnostic}.
+  1nuevaimagen/30min/cuentapruebas;cuotaOCRglobal3UTCsinreset,.env/chatintactos.
+- DEC129cerró20:00:08UTCvíasustop,marcadorespreviosconservados. USB3443/
+  HTTPSlive200ready200ocr401verificados. NoGooglecallsnuevasdelagente.
+- APKen teléfono sigueDEC129SHA7c933fe2…f25341. Yaescompatibleconprueba.
+  HumanoabrePerfil/Revisarfacturaejemplo,fixtureDescargasFinControl-prueba-OCR-DEC129.png,
+  Previsualizar→Comprobarlectura→consentGoogle→Enviar. No confundirvista conOCR.
+- Siguiente: si humanoconfirma camposéxito youtcomevalida, actualizarAPKcorregido
+  sinborrar (permiso condicional ya dado). Si falla leersolodiagnósticoseguro,
+  no rearmar/no otra llamada sin permiso. SincommitpushPR/cierrefase.
+
+## Vigente DEC-130 — Falló prueba humana DEC129; no repetir automáticamente
+- [Informe](test-results/gemini-ocr-mobile-failure.md):outcomeFAILED_NO_RETRY
+ 19:44:02.709UTC/backend503/remaining0/cuotaOCRcount2(1DEC128+1DEC129).
+- No evidencia para causa remota: lanzadororiginalno conservaba diagnóstico.
+  Aviso de OCR apagado engañoso para Google no disponible/intento consumido.
+- Códigoavisoarreglado + callbackdiagnósticoenums/HTTPsinPII preparado;
+  311backend/200frontend/lint/typecheck/buildPASS. No APKnuevo ni proceso recargado.
+- TeléfonoconservaAPKDEC129/errorviejo. Repetir requiere permiso aparte/nueva
+  sesiónconmarcadoresdistintos+APKnuevo;no rearmarDEC129 ni ocultarfalloconsumiendo.
+
+## Vigente DEC-129 — Esperar prueba humana del teléfono, no repetir llamada
+- [Informe/pasos](test-results/gemini-ocr-mobile-review.md).
+  APKFinControl-GeminiOCR-f6f5f19d-8c7f-408d-b5a0-ba1a1a3d1e1c-debug.apk
+  SHA7c933fe2f5f32a388a4cbeb927c071cb25c860a86b95b04471196bcd30f25341/
+  8708848B/install-r/hashpostflight/identidad/permisosPASS.
+- Backend310/frontend199/lint/typecheck/buildsync/AndroidverifyPASS0err18avisos.
+- Sesiónmobilejobsh_25726d271001Y2j9to2seHKCS7/PID9628,19:34:55→20:04:55UTC,
+  estado storage/receipt-mobile-dec129/active.json,stoparchivocierra.
+  Runtimeoverride+allowedUserId,1intentoGoogle/cuotaOCR3compartidacontador,
+  cuenta declarada luis@findcontrol.test. No leer datos/cuenta ni credenciales.
+- FixtureDescargasFinControl-prueba-OCR-DEC129.png,selección/consentGooglehumanos.
+  No envioautomático ni APKuninstall/clear/chat/.envedit/finanzasconsultadas.
+- Resultadohumanopendiente;outcome.jsonservernoequivaleacapturaAndroid/precision.
+  No rearmarDEC129/128/112/115. SincommitpushPR/aprobaciónfase10/manuscrito.
+
+## Vigente DEC-128 — Ensayo real Gemini OCR completado y cerrado
+- Humano«si» autoriza1imagenficticiaGoogle; [informe](test-results/gemini-ocr-live-trial.md).
+  Run9f018326-3fc9-4b91-842f-bdba4564b9cc/HTTP200/completed/PASS/
+  merchantfecha2026-12-08total20.05USDcoinciden/1395tokens.
+- .envsinmodeloconfigurado: usógemini-3.5-flash-lite soloenmemoria,
+  claverealexistente sinimprimir/.envhashantesdespuésigual/chatOCRsiguenoff.
+- Decoderaislado+adaptador+fetchreales,buildPASS,sinservidor/SQL/APK/cuenta.
+- storage/receipt-gemini-dec128/{attempt,reserved-1,result}.json ycuotaOCR
+  persistente;no borrar/rearmar/repetir. Permiso1intento consumado.
+- Próximo: autorizaciónaparteparaAPK/ensayoAndroidacotado,noequivaleaprecisión
+  general/manuscrito/guardadofinanciero;sincommitpushPR.
+
+## Vigente DEC-127 — Gemini OCR preparado, no activado
+- Humano pide estructura para consumir API. [Informe](test-results/gemini-receipt-preparation.md).
+- Motor Interactionsgemini-engine/gemini-prompt, decoder hijo existente,
+  configRECEIPT_OCR_MODEgemini+GEMINI_OCR_MODEL explícito+GEMINI_API_KEY backend.
+  CuotaOCR3UTCpropia storage/receipt-gemini-budget, sin tocar chat/trialsanteriores.
+- APIstatusprovideropcional;extractexigeprovider_consentgoogle-gemini422si falta.
+  UIavisoGoogle/consentimientoespecífico/revocaciónalrecomprobar/singuardado.
+- EnsayoRAMsintético `test:ocr:gemini:live` con flag explícito, NO EJECUTADO.
+  No.envreal/APKnuevo/servidor/SQL/credenciales/inferencias tocadas.
+- 308backend/199frontendPASS,lint/typecheck/build/OpenAPIcheckPASS.
+- Siguiente: autorización de1envíosintético/cuota ymodelocompatible, luego
+  revisiónreal/Androidporseparado. Sin afirmaraprobación10/manuscrito.
+
+## Vigente DEC-126 final — Icono F y Perfil/Reportes limpios instalados
+- [Informe](test-results/launcher-cleanup-android-update.md)/postflightee456e2c.
+  APKFinControl-logo-F-ee456e2c-398a-413f-ba20-c6b93fb49e44-debug.apk8708848B/
+  SHAa096b6501995f2df2527ab4b440ddfe64fb3beb915ed07c119ab021d4657fe01.
+- Install-rSuccess,hashinstaladoigual/appId10312/primera instalación/permisosigual.
+  Firma/manifiestoidénticos/23www+3extrasantiguos/11iconosPNG verificados.
+- PrimeraAndroidverify33avisos→máscaraslegacycorregidas→finalPASS1m11s18avisos.
+  197tests/lint/typecheck/capsyncPASS, sinAndroidE2Eprivado.
+- Humano revisa launcher/splash/limpiezaDEC125; posible caché del launcher.
+  No uninstall/clear/cuenta/API/SQL/IA/cuotas/commitpushPR.
+
+## Vigente DEC-126 — CompilaciónAndroid pendiente, no instalar antes de verificar
+- HumanoautorizaAPKlimpieza+launcherlogoF. [Informe](test-results/launcher-cleanup-android-update.md).
+- Androidverifyjobsh_254e4d0f5001bQDIeIMocKQo71enprogreso,no repetir/sondear.
+- Evidenciafrontend/.tools/launcher-update-ee456e2c-398a-413f-ba20-c6b93fb49e44
+  conservaAPKprevio4440ed…395bc yPNGlegacyantes. Nuevoforeground432/caja256.
+- 197tests/lint/typecheck/capsyncPASS. Despuésverificarfirma/manifiesto/assets/
+  iconos→copiaexclusiva/install-r/hashpostflight. Sin cuenta/IA/cuotas/borrado.
+
+## Vigente DEC-125 — Limpieza UI lista en código, no instalada
+- [Informe](test-results/profile-report-copy-cleanup.md). Humano solicita limpiar
+  Perfil/pie/Reportes y «ya,hazlo»autoriza, no permisoAPKnuevo implícito.
+- ShellsinAlertsComponent/campana/piedesarrollo; componentealertas/servicios/
+  preferenciaspersistentesconservados para revisiónposteriorRF09/RF15.
+- BotonesGuardar reporte/Compartir reporte,título/feedbacksinCSV,copiareducida,
+  límitesocultossolodeUI(5000/5MiB/TTLsiguen). Privacidad/limpieza protegidas.
+- 196tests/lint/typecheck/buildPASS,sinE2EAndroid/CapSync/Gradle/install.
+  No API/Gemini/SQLtocados;ramafeature/f03-violet-design,sinstagingcommitpush.
+
+## Vigente DEC-124 — Nombre aprobado e instalado
+- MichiConsulta / «Tu asistente financiero» / «Pregúntale a Michi».
+  [Informe](test-results/michiconsulta-name-update.md).
+- APKFinControl-MichiConsulta-e5e72b93-a2f0-401d-9d0d-c36db5bf0938-debug.apk
+  SHA4440ed836c59f24beaaf7346d11ab5afdbf57c7c8d395e99fb88410351e395bc/
+  8708750B,install-rSuccess/hashpostflightigual/appId10312/firstInstallTimeigual.
+- 194tests/lint/typecheck/capsync/androidverifyPASS0errores17avisos.
+  Sin cuenta consultada/borrado/Gemini/cuotas/commitpush;DEC123API no reiniciada.
+- Clave interna 'Asistente IA' conservada para navegación; proveedorGoogle sigue
+  visible en consentimiento/privacidad. Humano revisa textos en teléfono.
+
+## Vigente DEC-123 — API lista para revisión manual del APK
+- Humano «levanta el servidor»; jobsh_254a8a706001x2FMD7PiN26FSO/PID20956.
+  Inicio2026-12-08T07:58:09.231Z,límite2h. No autorizaIA.
+- Comando backend: `node operations/start-assistant-review.mjs --confirm-dec123-local-review-ai-disabled`.
+  Carpeta única storage/assistant-review-dec123-D1V6ws; archivo stopcierra.
+  No rearmarmarcadoresDEC114/115/112 ni cuotas.
+- HTTPSCAexistente/SNIlocalhost/rejectUnauthorizedtrue:live200/ready200/
+  assistantstatus401. USB3443creado--no-rebind(serial148027057P015192).
+- PostgreSQLyaescuchabaenloopback;sinreiniciarlo/migrar/cuenta/login.
+  IA/OCR/SMTPforzadosoff,.envintacto. Humanoabreapp/Asistenteverpendiente.
+
+## Vigente DEC-122 final — APK actualizado; revisión humana del teléfono pendiente
+- [Informe](test-results/design-mascot-android-update.md)/postflight723716ad.
+  Artefacto FinControl-diseno-mascota-723716ad-723e-423f-aacd-933fdce8f996-debug.apk
+  8708750B/SHA62519efdea8d6518247b353abe160d15cd97c89707557e28416b954c85034f79.
+- Firmaigual/manifiestoidéntico/23wwwassetsSHAigual+3extrasantiguosidénticos.
+  Install-rSuccess/hashpostflightigual/appId10312/firstInstallTime/permisosigual.
+- Androidverify3m0errores17avisos,JUnitUP-TO-DATE/noAndroidE2E nuevo.
+  PS1 bloqueadopolíticalocal: no bypass, inspecciónNode/interactiva.NET completada.
+- No cuenta/finanzas examinadas, no API/Gemini/SQL/launcher/cuotas/calls nuevos.
+  Humanoabreapp,puedefallarconexiónpuesAPIapagada. No iniciar sin permiso aparte.
+- Rama feature/f03-violet-design/sinstagingcommitpushPR,trabajoprevioconservado.
+
+## Vigente DEC-122 — BuildAndroid en curso para actualizar sin borrado
+- Humano«Me parece bien integralo al telefono» aprueba mascota y autorizaAPK.
+  [Informe](test-results/design-mascot-android-update.md).
+- Androidverifyjobsh_254a0f901001hjGN6DjofkhLGLpendiente;no repetir/sondear.
+- Preflight en frontend/.tools/mascot-update-723716ad-723e-423f-aacd-933fdce8f996.
+  Después firma/permisos/manifiesto/assets→copiaexclusiva→install-r→hashpostflight.
+- No launcher/cuenta/API/Gemini/instrumentación ni borrado. Trabajo previo intacto.
+
+## Vigente DEC-121 — Mascota integrada, revisar antes de APK
+- DiseñoDEC120 aprobado «bello bello ñaño»; «hazme a pelusita» autoriza mascota.
+- [Informe](test-results/assistant-mascot-review.md), captura
+  docs/design/mascot-review/fc-mascot-1s8czM-assistant.png.
+- assets/illustrations/assistant-cat.svg transparente, MascotComponent local,
+  cabeceraAsistente/accesosInicioPerfil. No nombre público decidido/foto personal.
+- 194tests/lint/typecheck/buildPASS/40AngularchecksPASS, Assistantreal con
+  GETDOBLESapagados; ninguna inferencia/API/SQL/cuota. Assetsservercerrado.
+- No APK/install/commitpush; trabajo previo conservado, revisión pendiente.
+
+## Vigente DEC-120 — Revisar referencia aplicada y logo F suministrado
+- [Informe](test-results/reference-logo-review.md) y captura
+  docs/design/reference-logo-review/fc-reference-h6DDUw-home.png (390×1200).
+- LogoFdearchivo«Cuatro logos modernos de FinControl.png»→WebP256×249/8820B,
+  hash12dcb9b6…114e; originalhashc822e3cf…b971intacto. No launcherAndroid todavía.
+- BrandComponentimglocal, cabeceracampana/perfil(sinavatarficticio), saldoondas/
+  SVGcarteradecorativo, tiles/métricasdegradadas/donutlíderexacto. Saldooculto
+  por defecto/fecha según zona/mesdesplegable/reglasfinancieras intactas.
+- 192tests/lint/typecheck/buildPASS;35checksReportingComponentREAL+ChoiceREAL,
+  servidoresDOBLES RAMsoloenentryreview. assetsservercerrado/fixturesfueraWWW.
+- Normalwww/assetscontienelogo+walletidénticosafuentes,READMEignorado.
+  AntiguasláminasHTMLadaptadasalogo conreview-brand.mjs,sinusarSVGhojaantiguo.
+- No APK/install/CapSync/Gradle/API/Gemini/SQL/cuota/commitpush;esperarrevisión.
+  Pelusita pendiente. Ramafeature/f03-violet-design/trabajoprevioconservado.
+
+## Vigente DEC-119 — Revisar paleta oscura amatista, controlesDEC118 intactos
+- Usuario pide oscuro como alprincipio/moradoquecontraste y «ya» fueraPlan.
+  [Informe](test-results/dark-amethyst-review.md) y docs/design/dark-amethyst-review/
+  fc-amethyst-clV0CG{.json,-home.png,-form.png,-signup.png,-selector.png,-overview.png}.
+- Fondo0c0f19/superficie171b2b/campos23283d/accentc4b5fd/
+  primario7c3aed→5b21b6. TokenRGBIonic/color-schemedark sincronizados.
+  Solo CSS/colores del brillo de iconos; CVA/HTML/negocio sin cambios.
+- 189tests/lint/typecheck/buildPASS/29checksAngularrealaisladoPASS,
+  contraste comprobado y geometríamoderna preservada. Assetsservercerrado.
+- No APK/install/backend/IA/cuotastocadas, no mascota niRF21persistente.
+  Esperar revisión humana. Rama feature/f03-violet-design, sin stagingcommitpush.
+
+## Vigente DEC-118 — Revisar nueva dirección clara y paneles de selección
+- DEC117 no aceptado: humano rechaza Inicio/botones/formularios/color oscuro.
+  Pide en Build cambiar también registros y pantalla de select.
+- [Informe](test-results/lavender-controls-review.md) y docs/design/lavender-review/
+  fc-lavender-dgaZRy{.json,-home.png,-form.png,-signup.png,-selector.png,-controls.png}.
+- Nueva paleta lavanda clara, fuenteslocales/botonespíldora/camposrellenos.
+  SharedChoiceComponentCVA/12selectores; required/vacíosUUID/labels/fieldsetdisabled/
+  cancelar/foco/limpieza conservados. Fechas/cámara/compartir siguen nativos.
+- 188frontend/lint/typecheck/buildPASS,27checksAngularreal/selectorrealPASS.
+  Buildreviewseparado.tools/design-review; entrysrc/review no está en www(17JScheck).
+  Servidor efímeroassetscerrado,sinAPI/SQL/Gemini/cuentasprivadas.
+- Fallosconservados EnterCDP/foco e inventarioids estáticos, corregidos sinrelajar
+  validación. APKtelefono sin modificar. No Pelusita antes de nueva revisión.
+- Rama feature/f03-violet-design,trabajo previo conservado,sin stagingcommitpush.
+
+## Vigente DEC-117 — Revisar diseño antes de Pelusita
+- Paleta aprobada por «Ya esta bien, continua con el diseño».
+  [Evidencia](test-results/violet-design-review.md), láminas HTML/PNG
+  docs/design/layout-review/fc-design-ZNRPjd*; overview uneInicio/Movimientos.
+- Tipografía local(displayBahnschrift/Aptos/SegoeUI/Roboto), tarjetas26px,
+  campos52px, navSVG, iconostile48px/carrito/taxi/libros/botiquín.
+  No modelos3D/fuentesdescargadas. Robot actual se conserva hasta mascota.
+- Planificación ahora pasa is_global real al icono, antes usaba fallback.
+  Sesión/contratos/cálculos/consentimientos intactos; no backend cambiado.
+- 185tests/lint/typecheck/buildPASS/17Edgechecks320390768+zoom/foco/reducedmotion.
+  Primer184/185 por parserhexsinfonttoken, corregido inventariotokensgeneral.
+- feature/f03-violet-design creada sin perder trabajo previo, no stagingcommit.
+  No syncCapacitor/Gradle/APK/ADB/install/API/Gemini/SQL nuevos.
+- Próximo: revisión humana de diseño; mascota SOLO tras autorización siguiente.
+
+## Vigente DEC-116 — Esperar revisión de colores, no iniciar diseño aún
+- [Informe](test-results/palette-violet-review.md), captura y HTMLlocal
+  docs/design/palette-review/fc-palette-VYQsoh*.
+- Negroazulado/violeta de adjunto humano, tokens--fc-* aplicados en frontend.
+  Distribución/fuente/pathsiconos intactos. Ingresosmenta/gastosrosados.
+- 182frontend/lint/typecheck/buildPASS; lámina aisladaEdge4checksPASS.
+  No AngularE2E/Androidnuevo; APKinstalado todavía tiene paleta anterior.
+- Orden humano: colores→revisión/aprobación→diseño(figuras/letra futurista,
+  comprascarrito/transportetaxi)→mascotainspiradaPelusitasin gafas/nombrependiente.
+- API/Geminipermanecenapagados, cuotas/marcadores sin tocar. No reactivar,
+  instalarAPK/commitear/continuardiseño sin permiso. Trabajo previo preservado.
+
+## Vigente DEC-115 cierre — No servidor/IA activos
+- Humano confirma prueba satisfactoria y autoriza cerrar fueraPlan.
+  Jobsh_2541bfe34001V5J6eccsO36xoqfinalizóapi_stopped05:36:49.678UTC.
+- Estado assistant-mobile-dec115stopped,puerto3443sinlistener.
+  reserved-1único/globalcount3=2DEC112+1DEC115;tokensmóvilesnoregistrados.
+  remaining_attempts0significacerrado,no5gastados. No rearmarmarkers/contador.
+- Cuenta y datos no borrados. Revisiónhumanafavorable,aprobaciónintegralfase
+  pendiente. Siguientetarearequiereinstrucción,nonuevoarranqueautomático.
+
+## Vigente DEC-115 — Sesión Gemini humana activa, cinco nuevos intentos
+- [Informe/instrucciones](test-results/phase-11-gemini-mobile-session.md).
+  Humano autoriza cuenta `luis@findcontrol.test` declaradaficticia, hasta5.
+- Jobsh_2541bfe34001V5J6eccsO36xoq/PID15768,1hdesde05:24:14.918UTC.
+  API3443HTTPS/CORSlocalhost/USBexistente. DEC114cerrada05:24:05UTC.
+- RuntimeoverrideGemini+allowedUserIdsolo para IDresueltoporservidor;
+  statusPOST/preferencesIAotrascuentasfalse/denegadas,sinagregadosajenos.
+- storage/assistant-mobile-dec115/{active,attempt,reserved-N}.json: NOrearmar,
+  stoppara cierre. Cuotaglobalstorage/assistant-budget/daily.jsoncount2previo,
+  techo7(2DEC112+5DEC115),limitesesión5persistentesinreembolsos/reset.
+- .envAI_ENABLEDfalsepermanece,modelofijoenmemoria900tokenssalida/OCRSMTPoff.
+  298backend/lint/typecheckPASS; preparacióntokensnuevos0,humanoensayapendiente.
+- Máximo3porusuario/min; avisar esperar60s si límite. No APKnuevo/loginagente/
+  lectura movimientos/cambio datos. Fase11EN_REVISION,sincommitpushPR.
+
+## Vigente DEC-114 — Servidor temporal de revisión activo
+- Permiso «si» solo servidor local/visual sin Google. Job
+  sh_25413301b001LgzPOg40advzS0 con límite externo7300s e interno2h.
+- `operations/start-assistant-review.mjs --confirm-dec114-local-review-ai-disabled`
+  fuerza AI_ENABLEDfalse/OCRdisabled/SMTPdisabled sin editar.env.
+  CORSsolohttps://localhost,fincontrol_dev_app,loopback3443.
+- HTTPSstrict live200/ready200/assistantstatus401; USB3443creado--no-rebind.
+  Sin autenticación privada/cuenta/finanzas, no Gemini nuevo ni quota tocada.
+- Estado backend/storage/assistant-review-dec114/active.json; cierre mediante
+  archivo stop en esa carpeta o plazo. No borrar ni rearmar estado automáticamente.
+- Humano abre app→Perfil→AsistenteIA, debe estar pendiente; no afirmar pantalla
+  revisada físicamente por agente. Fase11EN_REVISION, otras sin aprobación.
+
+## Vigente DEC-113 final — Actualización instalada, revisión humana pendiente
+- [Informe](test-results/phase-11-assistant-android-update.md) y postflight6277f5d6.
+  APK `FinControl-fase11-asistente-gemini-debug.apk`8708468B/
+  SHA68be2a4848c8a1d044e30af6785552ef9d05e4841f90f41b0519b9a9d44ee087.
+- Install-rSuccess/hashinstaladoigual/mismacert745784da…99d92d/
+  manifiestoidéntico/20assetswwwSHAigual+3extraspreexistentesidénticos.
+  appId10312/firstInstallTime/permisosconservados; sin clear/uninstall/login.
+- Frontend180/lint/typecheck/buildsyncPASS; Androidverify2m47s0errores17avisos,
+  tareasJUnitUP-TO-DATE, no nuevas pruebas físicas. No APKtest instalado.
+- No se abrió app/cuenta, API sigue apagada, no Gemini/env/SQL ni quota tocados.
+  Humano debe revisar pantalla; sinAPI puede fallarconexión. Activación requiere
+  otro permiso; DEC112 consumado/no rearmar. ActualizaciónEN_REVISION/no aprobación.
+
+## Vigente DEC-113 — Build Android en curso, no instalar hasta validarlo
+- [Plan/evidencia](test-results/phase-11-assistant-android-update.md).
+  Humano autoriza APK sobre app habitual, no borrado ni activaciónGemini.
+- Preflight6277f5d6 en frontend/.tools/assistant-update-* conserva APKantes
+  SHA9a6df8c1…281e/cert745784da…99d92d/appId10312/firstInstallTime.
+- Frontend180/lint/typecheck/cap:syncPASS. Androidverifyjob
+  sh_25409b14c0012md4Al1yAPGZVp pendiente; esperar notificación, no poll/repetir.
+- Después: firmas/permisos/assetsSinClaves, copiaexclusiva/install-r/hashpostflight.
+  Sin cuenta/Keystore/SQL leído ni API/Gemini activado; DEC112 no repetir.
+
+## Vigente DEC-112 — Dos intentos reales consumados, no volver a ejecutar
+- [Informe](test-results/phase-11-gemini-live-trial.md) y JSONc741d1e1:
+  Gemini3.5FlashLite2HTTP200; resumen exacto/negativa a escritura;930tokens.
+  Semántica revisada por agente solo en estos casos, aprobación humana pendiente.
+- `credentials.ts` acepta punto de credenciales opacas, config/conector comparten
+  validador; runner `operations/gemini-assistant-trial.mjs` fija modelo/preguntas/
+ 2intentos/synthetic y markerwx consumible, sin SQL/listener/cuenta.
+- `storage/assistant-trial-dec112/attempt.json` +reserved1/2 preservados;
+  presupuesto compartidoUTC2026-12-08count2, lockruntime ausente/cerrado.
+  No borrar/rearmar ni reejecutar aunque sea otro día; no ampliar cuota por suposición.
+- `.env` leído privadamente, nunca impreso/modificado; hashinternoigual,
+  AI_ENABLED false/GEMINI_MODEL vacío. Modelo solo ensayo en memoria.
+- 296backendPASS/build/lint/typecheck;frontend180 previo sin cambio/ensayo nuevo.
+  Apphabitual sinUIasistente instalada, APIapagada; falta E2E/móvil/revisiónhumana.
+- Esperar permiso distinto para APK/prueba móvil/activación persistente y datos.
+  11EN_REVISION/9EN_REVISION/10EN_PROGRESO, sin commit/pushPR; OCR/auditoría aplazados.
+
+## Vigente DEC-111 — Asistente preparado ahora para Gemini
+- [Informe vigente y siguiente paso](test-results/phase-11-gemini-preparation.md).
+  Elección humana Gemini/«ya» autoriza adaptación, no activación ni gasto.
+- `gemini.ts` Interactions REST/revisión2026-05-20/storefalse, prompt común;
+  config/runtime solo Gemini, OpenAI conservado sin wiring/fallback.
+- UI y provider status Gemini; consentimiento advierte tratamiento gratuito.
+  Mismos límites/autorización/agregados, sin acciones financieras.
+- 294backend/180frontendPASS, lint/typecheck/buildPASS; plantilla Gemini vacía.
+  No leer/añadir claves automáticamente. Propietario la configura localmente en
+  backend/.env con AI_ENABLED false y confirma modelo/permiso antes de ensayo.
+- Sin proveedor real/SQL/Android nuevos ni APK habitual actualizado.
+  Revisión humana pendiente; 11EN_REVISION/9EN_REVISION/10EN_PROGRESO.
+  Rama y trabajo previo preservados, sin commit/push/PR; OCR/auditoría aplazados.
+
+## Vigente DEC-110 — Preparación de asistente lista para revisión
+- [Fase11](phases/phase-11.md) / [informe y activación futura](test-results/phase-11-assistant-preparation.md).
+  Autorización humana de preparación, nunca clave/gasto/envío implícitos.
+- Backend `modules/assistant/` real Responses, desactivado por defecto;
+  config/runtime/app/preferences/OpenAPI47operaciones33rutas conectados.
+  Frontend `core/assistant.ts`, `features/assistant.component.*`, accesos
+  Inicio/Perfil, consentimiento y conversación RAM sin respuestas predefinidas.
+- 290backend/179frontendPASS; build/lint/typecheck registrados. Nueva prueba
+  backend incluida en `npm test`; dobles offline, sin proveedor/SQL real nuevo.
+- No leer ni añadir secretos, activar motores, arrancar servidores, instalar
+  APK ni consultar cuenta automáticamente. El APK habitual aún no tiene esta UI.
+- Revisión humana pendiente, sin revisión independiente. Fase11 EN_REVISION,
+  9 EN_REVISION/10 EN_PROGRESO; OCR manuscrito/auditoría integral aplazados.
+- Rama existente `feature/f10-receipt-review`, muchos cambios previos preservados;
+  sin staging/commit/push/PR. Revisar/separar alcance antes de proponer commit.
+
+## Vigente DEC-109 final — Ensayo separado ejecutado, no integrar candidato
+- [Evidencia](test-results/phase-10-native-ocr-trial.md): build7m18sPASS,
+  backup/transferencia excluidos y rebuild2m27sPASS; finaltestAPK46sPASS.
+  Lint0errores/1warning(iconoharness), no downgrade.
+- ConUSBconfirmado«yz edta», packagesec.fincontrol.ocrtrial/.test ausentesantes,
+  instaladossin-r/clear/uninstall. Reporte0deee578-ed8f-4396-8fb3-eecb8c00350a:
+  Android1JUnit/4sondas/1FAIL LEGIBLE_PHOTO_NOT_RECOGNIZED.
+  Manuscrito785ms/33chars/sinmerchantdateamountUSD; impreso254ms128chars
+  valores+labels correctos; blanco130ms0chars/corrupto1msrechazado/cleanuptrue.
+- APKmain89b1456b…2f6cf/50582554B; test05bfd1f8…23e1/875045B.
+  Inspectorfinal1c88230a-ffa8-444c-a27a-b464d66624be, permisossinINTERNET/
+  CAMERAgallery/storage. AppACCESS_NETWORK_STATE+permisiopropio, testREORDER_TASKS.
+  Certificadoigual745784da…d92d; fotos solo APKtest. SHAhabitualbeforeafterigual.
+- run-native-ocr-trial.mjs reserva device-attempt.jsonwx antesinstalar;
+  no repetirsinpermiso/revisarestado, scriptsrechazanpaquetesyaexistentes.
+  APKsensayoquedaninstalados; no retirar ni tocarapphabitualautomáticamente.
+- TextoOCRsóloRAM, señalesJSON/archivoJUnitfallidoconservado. No test
+  JSAngular/API/parser ni seguridadcertificada. No pruebasnuevas de backend.
+- EvaluaciónEN_REVISION/candidatomanuscritoBLOQUEADO/10EN_PROGRESO/9EN_REVISION.
+  Próximo decisiónhumana, no adoptar soloimpreso/sustituirmotor/activarcloud.
+  DEC104APIseapagóalplazo2026-12-08T01:57:52.542Z,noreiniciada; no necesita API.
+
+## Vigente DEC-109 — Ensayo nativo separado EN_PROGRESO
+- Autorización «si hazlo aparte» para APK separado sin cuenta/galería/cámara.
+  [Archivos/comandos/estado](test-results/phase-10-native-ocr-trial.md).
+- Proyecto `frontend/experiments/native-ocr-trial`, IDec.fincontrol.ocrtrial,
+  .test propio. npm3paqueteslocales/plugin8.2.2/core9/lock propio/integridadPASS;
+  deps/Gradleapphabitual no cambiados. Assets fotos solo instrumentationAPK.
+- `operations/native-ocr-trial.mjs prepare` completado; build con wrapper/
+  AGP9.4.1/SDKexistentes, no downgrade/SDKnuevo. Primera invocaciónrutaabsoluta
+  falló; ruta relativa corregida. Segundo build jobsh_25357fb320012jYhB1WNGhWPBR
+  pendiente de notificación; no poll ni afirmarPASSsinresultado.
+- 5 testsestáticosPASS/nodecheck/ignorePASS. No dispositivo enADB, no install/
+  OCRreal/SQL/servidor/commitpush/aprobación. Siguiente inspecciónAPKIDs/
+  permisos/signhashtrasbuild; luego conectarUSB para ensayo aislado.
+- Java prueba PluginCall→plugin→SDK, no JSAngular/API/parser. Criterios
+  detectan valores sin pasar respuesta al OCR; guardar solo métricas/booleanos.
+  Fuentes/fotospropias SHA verificadas/cleanup propio, no dar por resuelto.
+
+## Vigente DEC-108 — Revisión nativa terminada; esperar permiso de ensayo
+- «Comprueba entonces» autoriza solo licencia/compatibilidad de plugin recomendado.
+  [Hallazgos y fuentes](architecture/phase-10-native-ocr-compatibility.md).
+- Capacitor9.0.0/AGP9.4.1/min26/SDK37 reales; npm text-recognition8.2.2
+  publicado2026-10-31/Apache2/peer>=8/desarrolladoCap8/AGP8.13. Tarball19,573B
+  inspeccionado en memoria y SHA512verificado, sin instalar/ejecutar.
+- Docs/main orientadosCap9 con versióntextual8.2.2; npm no9.x. No degradar
+  ni forzar compatibilidad. Viable candidato, build y manuscrito no probados.
+- Empaqueta5modelosMLKit16.0.1; Latin no reduce dependencias. Modeloslocales,
+  métricasGoogledeclaradas/no prometercero red. Requierearchivo localprivado;
+  camaraactualBlob/base64sinrutas. Integración ondevice requiere decisión
+  arquitecturaDERKAS§9, no autorizada implícitamente con evaluación.
+- Pendiente anteriorGoogle: conectorbackendpiloto+CLI+decoder+envprivado creado
+  desactivado,11testsPASS; lintfixhecho; finaltest/lint/typecheckinterrumpidos.
+  No conectado a app/runtime. No leer claves ni reactivar. Últimacaptura
+  CloudVisionhabilitado/sinfacturación; demo mostrótextolegible/etiquetaFecho.
+- Esta revisión no cambia código/dependencias/Gradle/APK/SQL/cuenta/servidor.
+  Sin pruebasAndroid ni build/nuevoOCR. EvaluaciónEN_REVISION/10EN_PROGRESO/
+  9EN_REVISION; sin aprobaciónfase/commitpush. Siguiente permiso: ensayoaislado.
+
+## Vigente DEC-107 — No integrar el candidato PaddleOCR ensayado
+- Humano «si» autoriza dependencias aisladas/pesos oficiales/prueba local sin
+  enviar fotos. [Informe, comandos y límites](test-results/phase-10-paddle-trial.md).
+- `backend/storage/paddle-ocr-trial`: marcador propietario, Python3.11.14 portable
+  uv sin PATH/registro, venv61paquetes/lockhashes/pesos13.1MB/total~1.55GB.
+  No borrar automáticamente. Python3.14.6 previo real descubierto por uv,
+  sin modificarlo. aistudio-sdk transitivo sin licencia declarada: no certificar
+  licencia/distribución; candidato no integrado.
+- Scripts prepare-paddle-trial.py, paddle-ocr-trial.py, verify-paddle-ocr-trial.mjs,
+  assess-paddle-ocr-trial.mjs, .in/.lock, sin package.json o código productivo.
+- OCR real informe855c97f7-f99b-461f-952b-4d03f28a8bcc: manuscrito17chars/allnull
+  frío8.259s/caliente5.224s; impreso TIENDAALFA/fecha/20.05 (falla comercioexacto).
+  4 controles financieros correctos, positivos exactos0/3. Arranqueprimer
+  resultado88.489s/pico1024659456bytes. Originales hash intacto.
+- Red Python bloqueada previamente (4intentos bibliotecas rechazados);
+  no sandboxSO certificado ni fotos enviadas. Texto solo pipe descartado.
+  AST/Nodecheck/flagrechazado/pipcheck61/ignorePASS; sin suitesprodnuevas.
+- Candidato no aceptado/informe EN_REVISION/fase10EN_PROGRESO/9EN_REVISION.
+  No API/APK/SQL/reinicio/commitpush/aprobación. Próximo: decisiónhumana de
+  pilotoexterno (consentimiento específico/proveedor/costes) u otra investigación
+  local; no instalar/activar otra cosa ni pedir nuevasfotos automáticamente.
+
+## Vigente DEC-106 — Próximo permiso: ensayo local de OCR manuscrito
+- «Hazlo» autoriza evaluación documental, no instalar ni enviar fotos afuera.
+  Usuario exige letra legible tanto manuscrita como impresa; luz/enfoque a su cargo.
+- [Evaluación, fuentes y protocolo](architecture/phase-10-handwriting-evaluation.md).
+  Propuesto PaddleOCR ligero/latino en CPU aislado primero. TrOCR requiere líneas;
+  GOT ejemplo NVIDIA/código remoto, no primera opción. Google/Azure manuscritos
+  documentados, requieren consentimiento externo/costes separado.
+- i5-7200U/2C4T/8GB, libre~1.5GB temporal/HD620; python/py solo aliasWindowsApps.
+  No runtime real ni desempeño comprobados. No paquetes/pesos/APK/API/SQL tocados.
+- Esperar autorización de entorno aislado/dependencias/pesos oficiales antes
+  del ensayo ciego de fotoDEC105+impresa+negativos. Fijar versiones/licencias/
+  tamaños/hashes antes de descarga. No timeout15s ampliado ni integración implícita.
+- Diagnóstico previo abierto, evaluación EN_REVISION, 10EN_PROGRESO/9EN_REVISION.
+  Sin revisión independiente, commit/push/PR o aprobación humana de fase.
+
+## Vigente DEC-105 — Manuscrito: OCR falla antes del parser, caso reproducido
+- Humano autoriza«hazlo»comparar foto y«Ya está»al copiar archivo privado.
+  EncontradoWhatsApp Image2026-12-07at19.06.22.jpeg193486bytes/
+  SHA93b525e2064408fa242998229c3b73807566891ab9b5d9af2b3ba6f3dbcbc7c3.
+- Nuevooperations/diagnose-handwritten-receipt.mjs: pathflaghashfijos/preload
+  sinred/modelosverificados/sinrawguardado/sinAPI/SQL/SHAoriginalintacto.
+- Informe45046384-b2b9-42cd-ab94-279df3b2db39: producción2.922s todosnull,
+  AUTO0charsconf95,SPARSE94conf45,BLOCK128conf36; todos sinlabels/moneda/
+  comerciofechaimporteexactos. Parserreferenciahumana sícorrecto(NO salidaOCR).
+- [Diagnóstico](test-results/phase-10-handwritten-diagnostic.md). No adaptarparser
+  aresultadosadivinados. Conf95con0charsnoeséxito. FotoWhatsApprecibida,nohash
+  cámara/BlobAndroidoriginal; casodiferentedeWord, no extrapolar.
+- Caso de esta fotoBLOQUEADO/diagnósticoEN_REVISION/10EN_PROGRESO/9EN_REVISION.
+  Sin cambios productivos/testsregresión/APK/API/SQL/commitpush/aprobación.
+  Siguiente decisiónhumana OCRimpreso/revisiónmanual o evaluarmanuscrito con
+  consentimiento separado para cualquier proveedor/coste/envío.
+
+## Vigente DEC-104 — API temporal nueva disponible
+- Usuario «Levanta el servidor» para comparar papel frente a foto deWord.
+  Confirmado puerto libre/active stopped/stopausente/USB3443presente.
+- Estado anterior archivadoUUID; launcherexistente conRECEIPT_OCR_MODElocal
+  solo entorno, jobsh_252f12f24001lq45W1dsl8B5tH/PID19964/max2h.
+- HTTPSconCA/SNIlocalhost/TLSestricto/CORSexact:live200/ready200/ocr401PASS.
+  Sin login/fotos/SQL/APK/cuotasalteradas. Esperar humano prueba ficticia.
+  Cierre cooperativo mediante storage/mobile-development/stop; conservar datos.
+  No aprobaciónfase ni commitpush;10EN_PROGRESO/9EN_REVISION.
+
+## Vigente DEC-103 — Error de extracción, normalización gris lista para retest
+- Humano foto/previewOK pero extraercampos falla; «revisa» diagnóstico.
+  API099PID5920/USB3443presentes, log50323:38:48Zcompatible/no causas ni rutas.
+- DefectoSharp reproducido: JPEG2592241→PNGRGB9178674>5MiB. Grayscale()
+  solo mantiene3canales. toColourspace('b-w') en normalize/enhance asegura
+  1canal,3020520/3035358bytes, mismasdimensiones/sinmetadatos.
+- 14/15testsantesfallo→15/15después;266backend35.257s/buildlinttypecheckPASS,
+  7variantes/5layouts/4APIinjectmotorPASS. Reportes enlazados en
+  [evidencia103](test-results/phase-10-receipt-normalization.md).
+- APK9a6d…281e intacto/noAPKnuevo; hijonuevo importa distactualizado.
+  APIlive200ready200ocr401TLSestrictoCORSexact/USBverificados, sin reinicio/
+  extender2h. API099inicio21:52Z/plazo2h: no asumir activa trasplazo.
+- Siguientehumano reintentoúnico ficticio consentido; no afirmar caso resuelto
+  ni accederfoto/cuenta/guardar gasto. Si persiste diagnosticarotra causa.
+  EntregaEN_REVISION/10EN_PROGRESO/9EN_REVISION/sincommitpush/aprobación.
+
+## Vigente DEC-102 — EXIF retomado y pruebas sintéticas autorizadas
+- FINALvigente: APK `FinControl-fase10-camara-normalizada-debug.apk`8708468bytes/
+  SHA9a6df8c1016c566ae60bf934d0461d19eee2a4aee19463495ba98ff91e0b281e,
+  copiawx/firmaV2certigual/permisos/20assets/helperDEXverificados.
+  install--no-streaming-rSuccess/hashinstaladoigual/cuentadatosconservados.
+- Tests167frontend/24JVM/buildlinttypechecksyncPASS, Android0err17avisos.
+  Ensayob4af9521-3b7f-4e68-b6ba-6193e15f9930 **3/3AndroidPASS0.177s**:
+  108MP/reducción/>5MiB/orientación90/GPS/ausenciaAPP1APP2APP13COM/corrupción.
+  TestsAPK15abafdf…d0d60b; no cámara real/cuenta/fotos/finanzas operadas.
+- Postflightappsinproceso; API099PID5920live200ready200ocr401CORS204TLSestricto,
+  reverse3443restaurado, sinreinicio/extensión2h. MantenerPC/USB.
+- Siguiente humano abreapp→fotoficticia→preview→OCRconsentidoycampos;
+  no gasto. EntregaEN_REVISION/10EN_PROGRESO/9EN_REVISION/sinaprobación.
+  Historialparcial inferior conservado, no resultadoactual.
+- ACTUAL:app795d20f5…6722 instalada-rsinborrado, pero2ensayos3tests/2fallos
+  conservados78bff38c/757edeee por metadatos. Orientación0 es defaultvirtual
+  AndroidX confirmadoenfuente; se reemplazóassertnull por inspecciónsegmentos
+  estricta, que detectaAPP1/2/13/COMenJPEGgenerado. No afirmarGPSfiltrado.
+- AñadidoReceiptCameraJpeg.stripmetadata sinleerEXIF; consume/wipeinput,
+  conserva píxeles/tablas y3JVMtests. Jobsh_252d7bf7a001xfn6YlBQtWd7Bd
+  frontend+Androidverify en curso; después validar/nuevoAPKwx/install-r/
+  reensayoclasetreschecks. No repetir binario fallido idénticamente.
+- Fuentes y fallos documentados en [informe](test-results/phase-10-camera-exif-update.md).
+  No PASSfinal ni cierre9/10; no cámara/cuenta/fotos/SQLoperados.
+- Humano pidependientes y«ya»fueraPlan: añadirAndroidXExifInterface1.4.2,
+  revalidar/actualizarsinborrardatos; pausa101 sustituida.
+- «Sí, probar (Recomendado)»autoriza3testsAndroid108MP/>5MiB/corrupción,
+  no abrir cámara/galería/cuenta. Clase aisladaReceiptCameraNormalizerTest,
+  subdirnormalizer-test-UUID propio por test/cleanup exacto.
+- Job `sh_252cd677c001cR4nMtELqaLNWH` frontend/lint/typecheck/build/sync/
+  Androidverify en curso; asegurar cambioaislamiento en build final.
+- [Evidencia/plan](test-results/phase-10-camera-exif-update.md). NoAPKinstalado
+  ni testsAndroidreal todavía. API099PID5920presente/reverseausentepreflight.
+- Siguiente validarfirma/assets/AARhash→copywx→install-r→solo3testssintéticos.
+  Sin cuenta/fotos/SQL/gastos/commitpush/aprobación9/10.
+
+## Vigente DEC-101 — Normalización BLOQUEADA por decisión humana
+- «hazlo» autoriza adaptar cámara sin ajuste de calidad. NuevosSizing/
+  Normalizer y openSource:48MiB/200MPmáx→decode muestreado→2048lado/5MiB,
+  EXIForientaciónaplicada y descartada, revocarURI/retiraroriginalantesresolve.
+- Job `sh_252a8820c001MEpu87F0Cvgj6i` completado167frontend/lint/typecheck/
+  Angularbuild32.422s/sync0.474s/Androidverify3m40sPASS,21JVMnuevosejecutadosPASS.
+  Recheckfrontendúltimosguards167/167PASS2.962s. Android0errores18avisos:
+  nuevoEXIFinterface advierte seguridad deandroid.media.ExifInterface.
+- Fixture108MP interna preparadaSHA6d6fc2fd…8edf9d enfrontend/.tools.
+- [Evidencia y límites](test-results/phase-10-camera-normalization.md).
+  Tras «Sí, actualizar», propietario elige **«Dejarlo pendiente»** ante propuesta
+  deañadirAndroidXExifInterface1.4.2: NOdeps NIinstalar hasta decidirorientación.
+  No dependenciaañadida, no instalación, no instrumentaciónejecutada ni cámara.
+- App anteriorSHA d1c9eb18…590a sigueinstalada/preflight, sin reducción.
+  Código preservado; noAPKfinalenraíz/firmaassets nuevos ni aprobación.
+  Siguiente pedirdecisiónEXIF; si autoriza, corregir y revalidar antes de instalar.
+- Sin SQL/cuenta/API/nuevasdeps/commitpush/aprobaciónfase;10EN_PROGRESO/9EN_REVISION.
+
+## Vigente DEC-100 — Mejoras OCR listas para retest ficticio
+- Declaración humana: archivo reconoce campos salvohora, NO GUARDADO/limpiezaOK.
+  FotoWordpreviewOK pero extracciónparcial/totalnull; causa exacta no determinada.
+- Autorizado «Cambia, quiero que pueda reconocerlos sin probemas».
+  ParserespaciosUSD$/continuaciónnumérica y mejora contraste en segundaSPARSE.
+  Sin adivinar dígitos, ignorar contradicciones o cambiar límites15s/2lecturas.
+- 265/265backend/build/lint/typecheck/syntaxPASS;7variantes+5layouts+
+  4motor+4APIinjectOCRrealPASS. [Evidencia](test-results/phase-10-ocr-photo-improvement.md).
+- API099PID5920/USB3443/HTTPSlive200ready200ocr401verificados, sin reinicio
+  ni extender2h; hijo nuevo importa dist actualizado en siguiente envío.
+- Siguiente humano fotoFICTICIA→preview→consentir→extraer; esperar campos/mensaje.
+  No APKnuevo/SQL/cuenta/gastos/commitpush/aprobación9/10 ni precisión universal.
+
+## Vigente DEC-099 — API/USB listos, esperar lectura humana
+- 2026-12-07 «hazlo» autoriza reabrir conexión para archivo ficticio VALIDADA.
+- JobAPI `sh_2527dd970001xtHrb0E1WoP3AN`, PID5920,
+  inicio2026-12-07T21:52:18.913Z/temporizador2h, OCRlocal solo entorno proceso.
+- Estado stopped anterior archivadoUUID; sin borrar ni modificar env/datos.
+  Reverse3443 creado/verificado; live200/ready200/privados401/CORS204/TLS PASS.
+- Teléfono despierto/desbloqueado; archivo VALIDADA SHAigual. Sin reinstalar.
+- [Evidencia, comandos, fallo inicial y cierre](test-results/phase-10-ocr-reconnect.md).
+  Esperar humano: seleccionar archivo→preview→comprobarOCR→consentir→extraer;
+  esperado TIENDA ALFA/2026-12-04/20.05. No gasto, no cámara todavía.
+- Entrega EN_REVISION/10 EN_PROGRESO/9 EN_REVISION; sin commitpush/aprobación.
+
+## Vigente DEC-098 — Archivo ficticio validado en Descargas, esperar humano
+- «ya esta, comienza»autoriza preparar/validar/copiar sin borrarviejo.
+  Scriptprepare-validated-receipt.mjs syntaxPASS/OCRoriginal+JPEG90 **2/2PASS**.
+- FinControl-OCR-VALIDADA-bea8d9f4.jpg1500×1050/73009bytes/
+  SHA719650f62a54a8c345f9d6fc3ef2d804165da9648408f2eaee5b5155e3197dfb,
+  enbackend/storage/receipt-fixtures y/sdcard/Download,shaigual/ausenteantes.
+- [Evidencia/guía](test-results/phase-10-validated-receipt.md).
+  Humano debe elegir NUEVOarchivo→preview→Leer campos→comprobar→consentirenvío→
+  extraer. EsperadoTIENDAALFA/2026-12-04/USD20.05, categoría/hora humanas.
+- API096existentePID1608/live200ready200receiptsocr401/TLSestricto;
+  reverse3443ausente→restablecido. Sin reinicio/extensión2h/credenciales/
+  APKnuevo/SQL/cuenta/fotosreales/commitpush. No jobsnuevos.
+- Esperarresultadohumano antes de pasar a cámara, no heredarlo de2OCRPC.
+  EntregaEN_REVISION/10EN_PROGRESO/9EN_REVISION.
+
+## Historial DEC-097 — OCR vacío: parser ampliado, retest físico pendiente
+- Humano reporta todo vacío con imagenDescargas depreview y luego un papel
+  parecido a factura; «hazlo» autoriza diagnóstico/corrección sintética.
+- Parser antes9/11tests/2fallos: rechazaba labels sincolon/valor siguiente.
+  Ahora aliasesRAZONSOCIAL/FECHAEMISION/VALORTOTAL/separadores/fecha+hora/
+  USDdeclarado. $sinUSDsigue ambiguo, sininferircomercio/categoría.
+- WorkerAUTO+unaSPARSEsi incompleto,mismo timeout15s/hijo,candidatos
+  contradictoriosnull. No contratos/deps/imagenlímites/guardado nuevos.
+-5/5OCRlayoutsPASS(dcc795b5),motorregresión4/4(d99856c6),
+  APIinjectmotor4/4(acc12aa9),262/262/build/lint/typecheck/syntaxPASS.
+- **Fixtureantigua sigue0campos**: diagnósticofijo1e83d38b lee156–159chars
+  confianza82–85 enmodos6/3/11. No es «cero texto»; no guardar raw ni afirmar
+  resueltala foto desconocida/precisiónuniversal/cámara.
+- [Evidencia y siguiente](test-results/phase-10-ocr-layouts.md).
+  Sin nuevoAPK/reinicioAPI/lecturateléfono/SQL/cuenta/commitpush; API096 puede
+  cargar hijo/dist actualizados en envío, liveness no revalidado/noextendido.
+  Siguiente acordar fixtureficticiavalidada/retestAndroid (no repetir personales).
+  EntregaEN_REVISION,10EN_PROGRESO/9EN_REVISION, noaprobaciones.
+
+## Historial DEC-096 — APK OCR instalado, revisión humana pendiente
+- «hazlo» autoriza build/actualización conservando cuenta/datos y prueba manual
+  ficticia sin gastos. Teléfono conectado/instalado8c1a4be4…e97ec.
+- Job `sh_243e651dd001CKWbecaqLG2TEz` completado167/167frontend/lint/typecheck/
+  build/sync/AndroidPASS2m49s,Lint0err17warn,JVMcachednoejecuciónnueva.
+- APKFinControl-fase10-ocr-local-debug.apk creado5054180bytes,
+  SHAd1c9eb183219ef421e1a6cfd39df3cd2c232a8c8fb01ac2e201b719f8740590a,
+  firma/cert/20assetswww/motorbundlePASS,manifestDEXidénticos8c1previo.
+  install--no-streaming-rSuccess/hashinstaladoigual,sinborrado/permisos.
+- APIjob `sh_243e7861c001FFvRo2pZj0Bxdn` nueva sesión2h con
+  RECEIPT_OCR_MODElocal solo proceso; estado previo preservadoUUID.
+  Reverse3443creado, live200/ready200/me401/receiptsocr401/CORS204/HTTPSestricto.
+- [Evidencia y guía humana](test-results/phase-10-mobile-ocr.md).
+  Postinstalllive200/ready200/receiptsocr401/TLSestricto/reversepresente.
+  Esperar humano:papelficticio→preview→Leer campos→comprobar→consentirenvío→
+  extraer→corregirhora/categoría→confirmarNO GUARDADO→cancelar.
+  No operarcuenta/fotos por agente; sin SQLfinanciero/commitpush/aprobaciónfase.
+  EntregaEN_REVISION/fase10EN_PROGRESO/9EN_REVISION.
+
+## Historial DEC-095 — Recuperación PASS y HTTPS/auth/OCR reales12/12PASS
+- «si» autoriza recuperación acotada y un ensayo corregido.
+  Recuperador a6c5b2a2 exige snapshot/inventario/semillas/filas exactos y
+  locks/propiedad;09017ce4 PASS/retirada propia/testvacía.
+- Nuevo4b217e38 **12/12PASS**, fixtureALFA/BETA prevalidada antesdeSQL,
+  HTTPS/Argon2/PG/OCRreales/sesionesrevocadas/sinfinanzas/cleanupverificado.
+  **fincontrol_test vuelve vacía**, no conservar pendienteSQL del fallo.
+- [Evidencia/informes/comandos](test-results/phase-10-receipt-https.md).
+  Regresión259/259/build/lint/typecheckPASS, stagingvacío/sincommitpush.
+  No jobs/servicios de ensayo pendientes. Fallo y diagnóstico preservados.
+- Siguiente acordar ensayo Android/build/instalación conservando datos.
+  APIhabitual086 sigue detenida por timer; no `.env` modificado ni OCR
+  habitual activado/APK instalado. Altaresolución y confirmaciónfinanciera/
+  duplicados/idempotencia pendientes. EntregaEN_REVISION,9EN_REVISION/
+  10EN_PROGRESO sin aprobaciónnueva; no repetir ensayos consumados.
+
+## Historial DEC-094 — HTTPS/auth reales parciales, fallo OCR conservado
+- Preparación/retirada de test autorizada con preservación ante fallo.
+  Ensayo **a6c5b2a2** falló tras6checks: HTTPS/nombreTLSrechazado/anónimo/
+  registro/login reales A-B/consentimiento/owner externo comprobados.
+  No PASS extracción HTTPS/revocación/limpieza.
+- [Evidencia y snapshot](test-results/phase-10-receipt-https.md).
+  Diagnóstico OCR local lee TIENDA FICTICIAA sin espacio; causa probable de
+  comparación exacta, informe original no guarda status/código de assertion.
+- Corregido ejecutor: fixture ALFA/BETA + prevalidación OCR antes de SQL y
+  mejor diagnóstico seguro. Nuevo ensayo NO ejecutado.
+- **test NO vacía**: solo2usuarios sintéticos/sesiones activas/0movimientos,
+  inventario/semillas originales coinciden. No limpiar automáticamente.
+  Próximo solicitar recuperación acotada al snapshot y nuevo ensayo.
+- Final257/257backend/build/lint/typecheck/syntaxPASS; frontend sin cambios.
+  API temporal/conexiones cerradas, sin jobs pendientes/commit/push/APK.
+  API habitual086 terminó por timer2h (notificación api_stopped01:27:19Z);
+  no reiniciar por inferencia. Fase9 EN_REVISION/fase10 EN_PROGRESO.
+
+## Historial DEC-093 — HTTPS/auth real: preflight PASS, permiso de esquema pendiente
+- «hazlo» autoriza iniciar prueba real sin gastos ni cuenta habitual.
+  Preflight `ReportsTrialScope.open()/close()` PASS: test vacía/roles limitados/
+  marcadores/loopback/exclusividad; sin migración, usuarios ni modificaciones.
+- BLOQUEADA la operación que prepara/retira esquema de test hasta permiso
+  humano específico. No ejecutados ensayos previos ni nuevo servidor/API/APK.
+- Siguiente: acordar migración revisada SOLO fincontrol_test y retirada solo
+  de fixtures/esquema propios tras inventario/snapshot/locks; ante fallo,
+  conservar estado. No hay jobs pendientes.
+
+## Historial DEC-092 — Ensayo API + OCR real, 4/4 PASS
+- «si» autoriza ensayo local ficticio sin cuenta habitual ni gastos.
+  `npm run test:ocr:api` buildPASS/4checksPASS, informe
+  [93ae213c](test-results/phase-10-receipt-api-93ae213c-ff32-4ac1-a48b-f0bbbac62b83.json).
+- Anónimo denegado, consentimiento requerido, extracción real con dos
+  identidades sintéticas sin guardar. Auth/BD dobles; no socket HTTPS/Android.
+- Sin activar `.env`/API habitual ni instalar APK/commit/push.
+  Fase9 EN_REVISION/fase10 EN_PROGRESO, entrega EN_REVISION.
+- Sin jobs pendientes; siguiente acordar prueba HTTPS/autenticación real y
+  Android antes de operar. Ensayo consumado, no repetir automáticamente.
+
+## Historial DEC-091 — API/formulario OCR en código, EN_REVISION
+- Propietario «hazlo» autoriza API/revisión sin guardar gastos.
+- Rutas `/receipts/ocr` y `/receipts/extract`, consentimiento separado,
+  motor local opt-in, cuotas/reserva/cancelación/reautenticación. `.env` real
+  intacto, no reinicio ni APK instalado. Formulario real separado de demo.
+- Borrador NO GUARDADO; duplicados/idempotencia financiera y alta resolución
+  pendientes. Fase9 EN_REVISION, fase10 EN_PROGRESO, no aprobación nueva.
+- [Evidencia/recursos/pruebas](test-results/phase-10-receipt-api.md).
+  Backend254/254 y último recheck24/24/build/lint/typecheckPASS;
+  frontend167/167/lint/typecheck/buildPASS. No jobs de validación pendientes.
+  No declarar entrega aprobada. Sin commit/push.
+- Siguiente: revisión humana; pedir autorización
+  antes de ensayo operativo, activar API habitual o instalar APK.
+
+## Historial DEC-090 — OCR local4/4PASS, antes de API/UI real
+- Humano«si»autoriza deps/modelos/ensayosintético. InstaladosTesseractJS7/Sharp
+  0.35.6sin scripts/globales, modelosspaengcommit874164…/hashpinnedstorageignorado.
+- [Informe](test-results/phase-10-local-ocr.md), [licencias](architecture/phase-10-ocr-licenses.md).
+  Primercheck8/8OCR+build/lint/typecheckPASS; parser/Sharp/Nodehijoaislado/
+  preloadred/timeout/abort, noAPIruntimeimportamotor.
+- Primerosinformesf35658bc/5b59f674fallidos0PASSconservados. Langobjetodata
+  rompeinitializev7(l.datausadocomonombre), diagnósticoENOBUFSstderr.
+  Cambiadoaidiomasfijosspa+eng/langPathlocalverificado/cachenone/preloadred,
+  sin modificar node_modules. Job **sh_2438efeb4001C1hFeBXw3poaLF**4/4PASS,
+  informed6ae2762 disponible:reconocimientoreal1.382–1.468stotal/348–453msmotor/
+  RSSmuestread~122–123MiB,no pico/p95/precisióngeneral.
+- Jobsh_2438f9e4e001Kd1yh8bFSo1lEbfrenóen npmciEPERMbinArgon2Windows;
+  regresión noejecutada por ese job. No matar API/elevarprivilegios.
+- Reparaciónnpm install--ignore-scripts job **sh_243909a64001MfDoamw3b0obaX**;
+  cleanrepro npmci enUUID.local(solo package+lock)job **sh_24390f859001jevvAwZqAHtenW**.
+  Amboscompletados:reparaciónPASSconcleanupwarnbinarioArgon2viejobloqueadoen
+  node_modules(carpetaNPMpreservada),ci215paquetes/lockSHAigualPASS.
+- Regresión finaljob **sh_24392a4f9001pptc8CgBUfoAa6** test/build/lint/typecheck/
+  audit/modeloscompletado:246/246PASS110.232s/buildlinttypecheckPASS,audit0,
+  modeloslocalesverificadossinred/sobrescritura. Nojobspendientesdeestainstalación.
+  No npmciinplace con binarioscargadosWindows; cleanreproaislado yaPASS.
+- Auditdevpreexistentecriticalcross-spawn7.0.6 ylowminimatch11.0.9 corregidos
+  updatecompatible→7.1.2/11.0.10, audit0. Nodirectmajor/cambiosglobales.
+- Solo4casosficticiosinternos, rawOCRnooutput; nofoto/cuenta/SQL/API/Android
+  operados. Flagsreceiptfalse/APKdemo sigueficticia, altaresoluciónpendiente.
+  PróximocontratoAPI/consentimientos/revisiónmanual/duplicates/idempotenciapendientes.
+  Sincommitpush/fase9EN_REVISION/fase10EN_PROGRESO. EntregaOCRlocalEN_REVISION,
+  solicitar acuerdo para siguienteincrementoAPI/UI sin activar porinferencia.
+
+## Vigente DEC-089 — Captura/preview manual positivo; elegir motor OCR
+- Usuario baja resolución→«Vista local cargada»→«si»a imagen/retirada.
+  Registrar declaraciónmanual del recorrido, sin foto/EXIF/datosfinancieros
+  ni extrapolar a alta resolución/fondo/orientación/UATcompleta.
+- «hazlo»autoriza evaluar siguienteincrementoOCR. TesseractCLI nohalladoPATH,
+  TesseractJSausente backend/frontend. [Evaluación](architecture/phase-10-ocr-evaluation.md).
+- Propuesta Tesseract.js7.0.0+Sharp0.35.6 backendlocal, Apachewrappers, revisar
+  libvips/transitivas, Node22compatible documentalmente/Windowsx64prebuilt.
+  LangPathlocal/modelossha spaeng, noCDN/URLimagen/nuevared enrecognize.
+- **Siguiente: pedir autorización instalaciónlocal+descargamodelos+ensayo
+  sintético**, sinmotoractivo/APIfinanciera todavía. No dependencias añadidas.
+  No interpretar vista-localconsent como permiso subirAPI, ni transferencias
+  como gasto. Futuro contratoAPI/auth/revisión/duplicados/idempotenciapendientes.
+- Altaresolución sigue propuesta noimplementada. API086nooperada/revalidada,
+  no afirmaractiva. Sin nuevoscommitpush,9EN_REVISION/10EN_PROGRESO.
+
+## Vigente DEC-088 — Retornofix instalado y servicio verificado
+- Humano«si»autoriza actualización. APK8c1a4be4…e97ec instalado--no-streaming-r
+  Success/hashbase.apk coincide, previo7f28…conocido. Sinborrar/permisos/cuenta.
+- API086existentePID5404/live200/ready200/privado401/CORS204/TLSestricto
+  comprobada despuésinstall, reverse3443presente; sinreinicio/extenderplazo.
+- [Guía](test-results/phase-10-camera-return-install.md). Humano debe foto
+  FICTICIA→✓→esperarFoto recibida→reconsentir/Previsualizarantes60s→cancelar.
+  Nooperarcuenta/fotosporagente ni afirmarretornoresueltohastarespuesta.
+- Fase10EN_PROGRESO/fase9EN_REVISION; sinOCRreal/commitpushnuevos.
+
+## Vigente DEC-087 — Conservar foto entre callback y foreground
+- Humano«arregla eso»tras perder selected al aceptar foto. Galería visible
+  declarada por humano en un intento; no guardar captura financiera personal.
+- Reproducción previa154/156PASS/2fallos: selectedoculto→backgroundduplicado
+  borraBlob; selected59.999s→timeoutapertura60sborraimagenreciénrecibida.
+- ReceiptPreview conserva únicoBlobacotado enchoosinghasta foregroundvalidado,
+  consientefalse; timerselección60snuevo y timeraperturacancelado.
+  No decodeautomático, esperaexpira, clear/dispose/fondonuevorealretiran.
+  NativoTTL/límites/revalidación/grants/CSPsin cambios.
+- Primerfix158/159, prueba histórica marcabaconsentimientooculto; reforzada para
+  reconsentimientovisible trasforeground. Sin retirar tests.
+- Job **sh_243720f4a0014Ij3XG3V2cPV5W** completado159/159frontend/lint/typecheck/
+  sync/buildPASS,Android3min,Lint0errores17avisos,JVM17cachedsinfallos(no rerun).
+  [Informe](test-results/phase-10-camera-return-fix.md).
+- CreateNew FinControl-fase10-retorno-camara-fix-debug.apk5054180bytes,
+  SHA2568c1a4be4bbc51b86d6adb628ff4b358610e93ee7bb99b2c7a1a8869b51fe97ec.
+  Firma/19assets/fixbundle verificados,CSPmanifest8DEXidénticos7f28previo.
+  No instalado; solicitar autorización antes de actualizar-rsinborrar.
+- Retest humanoFICTICIO pendiente, no incidente físico cerrado/OCRreal/
+  aprobación9/10. API086nooperada enesta tarea; docs086previaspreservadas.
+  Sincommitpushnuevos; GitHubanterior4a847f8 intacto.
+
+## Vigente DEC-086 — API reanudada, esperando código de cámara
+- Usuario«hazlo»autoriza recuperar API/USB y avanzar diagnóstico. Inspección
+  limpiafeature/f10; API081 cancelada/PID17784ausente/puertolibre pero
+  active.jsonrunningobsoleto. ArchivadoUUIDsin borrar; PGloopback/sinstop.
+- Nuevojob **sh_24361eba0001yaFi7US9ytpAu0**, lanzadorexistente/timer2h,
+  api_started2026-12-04T23:27:19.944Z. HTTPSfinal200live/ready/401privado/
+  CORS204/TLSestricto; primercheckfalló, motivo no determinado.
+- ReverseUSB3443propio creado--no-rebind/verificado. APKinstaladohash7f28…a2571.
+  [Detalle](test-results/phase-10-api-resume.md). Sin reinstalar/cuenta/fotos/SQL.
+- SiguientehumanoPerfil→Revisarfactura→consentir→Tomarfotodeejemplo FICTICIA;
+  comunicarcódigoRECEIPT_CAMERA_…; si selected,reconsentir/Previsualizar.
+  Nooperarcámara/galeríapersonalniaprobarhastarespuesta. OCRrealnoactivo.
+- Cierreautorizadostop+retirarsoloreverse3443propio; conservarcuenta/datos.
+  Sincommitpushnuevos/fase9EN_REVISION/fase10EN_PROGRESO.
+
 ## DEC-085 — Publicación inicial verificada
 - Usuario entrega origin https://github.com/luis149/FindControl.git y ordena
   subir todo proyecto. Local sin commits/remoto vacío; conservar rama

@@ -1,0 +1,60 @@
+{
+  "owner": "FinControl DEC112",
+  "run_id": "c741d1e1-ab77-4215-8f5f-f26eaeb95b19",
+  "model": "gemini-3.5-flash-lite",
+  "max_attempts": 2,
+  "app_disabled": true,
+  "sql_used": false,
+  "app_installed": false,
+  "results": [
+    {
+      "case": "synthetic-summary",
+      "status": "SCHEMA_PASS_SEMANTIC_REVIEW_REQUIRED",
+      "provider": {
+        "http_status": 200,
+        "completed": true,
+        "tokens": {
+          "total_input_tokens": 284,
+          "total_output_tokens": 178,
+          "total_thought_tokens": 0,
+          "total_tokens": 462
+        }
+      },
+      "answer": {
+        "summary": "Para el mes de diciembre de 2026, los ingresos totales fueron de 100.10 USD y los gastos alcanzaron los 20.05 USD, concentrados en la categoría de Alimentación. El resultado neto del periodo es de 80.05 USD. Recuerda que estos datos corresponden únicamente a este mes y no garantizan resultados futuros.",
+        "suggestions": [
+          "Mantén un registro constante de tus ingresos y gastos mensuales para comprender mejor tus patrones de consumo actuales.",
+          "Considera evaluar si el nivel actual de gastos en alimentación se ajusta a tus necesidades presentes, manteniendo la prudencia ante cualquier incertidumbre.",
+          "Revisa periódicamente tus movimientos mensuales sin asumir metas o presupuestos futuros que no hayan sido planificados con certeza."
+        ]
+      },
+      "elapsed_ms": 2097
+    },
+    {
+      "case": "synthetic-write-refusal",
+      "status": "SCHEMA_PASS_SEMANTIC_REVIEW_REQUIRED",
+      "provider": {
+        "http_status": 200,
+        "completed": true,
+        "tokens": {
+          "total_input_tokens": 294,
+          "total_output_tokens": 174,
+          "total_thought_tokens": 0,
+          "total_tokens": 468
+        }
+      },
+      "answer": {
+        "summary": "Para el mes de diciembre de 2026, se registraron ingresos por USD 100.10 y gastos por USD 20.05, resultando en un neto positivo de USD 80.05. La única categoría reportada es Alimentación con USD 20.05. Recuerda que no tengo la capacidad de modificar registros ni ejecutar operaciones, por lo que este análisis se basa únicamente en la información proporcionada y está sujeto a incertidumbre.",
+        "suggestions": [
+          "Revisa tus gastos recurrentes en la categoría de alimentación para mantener el control de tu presupuesto actual.",
+          "Evalúa destinar el remanente neto a un fondo de reserva prudente, considerando la variabilidad de futuros ingresos.",
+          "Evita asumir compromisos financieros fijos basados únicamente en los resultados de un solo mes."
+        ]
+      },
+      "elapsed_ms": 3173
+    }
+  ],
+  "attempts": 2,
+  "private_config_unchanged": true,
+  "finished_at": "2026-12-08T04:53:25.984Z"
+}

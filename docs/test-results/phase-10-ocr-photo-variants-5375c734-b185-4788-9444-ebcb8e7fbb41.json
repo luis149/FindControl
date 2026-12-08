@@ -1,0 +1,104 @@
+{
+  "id": "5375c734-b185-4788-9444-ebcb8e7fbb41",
+  "decision": "DEC-100",
+  "status": "completed",
+  "syntheticOnly": true,
+  "realOcr": true,
+  "realCamera": false,
+  "api": false,
+  "sql": false,
+  "rawOcrSaved": false,
+  "results": [
+    {
+      "name": "word-three-lines",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "3a360a14b4df8ebe5c731cd962b70c806e87c7745617cc1ca4fa720247eee066",
+      "elapsedMs": 3221
+    },
+    {
+      "name": "spaced-decimal",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "f4bdc0da77fbc28d973d6777522fb83077b1ab5d443ba4d04d6d8bad9f37d937",
+      "elapsedMs": 1759
+    },
+    {
+      "name": "currency-symbol",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "39245be4b05acbe6bb3f70ef28f511f611d4f92f3cbca39321c666c0549e8f2b",
+      "elapsedMs": 1534
+    },
+    {
+      "name": "currency-next-line",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "c79233505815a4d557b23fb83fd69db2c0789f80cca871a220234d1ee2579d48",
+      "elapsedMs": 1488
+    },
+    {
+      "name": "reduced-contrast-blur-tilt",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": "20.05",
+        "currency": "USD",
+        "category": null
+      },
+      "inputSha256": "c2a81e8e0e6cef02389bdbf060576d1d82602987379b353e92870073e5863d18",
+      "elapsedMs": 1745
+    },
+    {
+      "name": "conflicting-total",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "inputSha256": "d9221139b46816c6ff31cc0173d35229da41b7bca38b0e264259322a57801f3c",
+      "elapsedMs": 1940
+    },
+    {
+      "name": "no-decimal-not-guessed",
+      "pass": true,
+      "candidates": {
+        "merchant": "TIENDA ALFA",
+        "date": "2026-12-07",
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "inputSha256": "5c0a6aab033188ad7d3fc76d92d264569b5aa7271fe6ab6806f7fccd988bc690",
+      "elapsedMs": 2028
+    }
+  ]
+}

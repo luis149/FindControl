@@ -1,0 +1,19 @@
+{
+    "run_id":  "e5e72b93-a2f0-401d-9d0d-c36db5bf0938",
+    "package":  "ec.fincontrol.app",
+    "install_result":  "Success",
+    "installed_sha256":  "4440ed836c59f24beaaf7346d11ab5afdbf57c7c8d395e99fb88410351e395bc",
+    "metadata":  [
+                     "appId=10312",
+                     "versionCode=1 minSdk=26 targetSdk=37",
+                     "versionName=1.0",
+                     "lastUpdateTime=2026-12-08 03:08:41",
+                     "firstInstallTime=2026-11-30 20:28:37",
+                     "android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+                 ],
+    "identity_and_notification_permission_unchanged":  true,
+    "no_uninstall_or_clear":  true,
+    "no_login_or_private_data_inspection":  true,
+    "no_ai_calls":  true,
+    "completed_utc":  "2026-12-08T08:09:05.0656043Z"
+}

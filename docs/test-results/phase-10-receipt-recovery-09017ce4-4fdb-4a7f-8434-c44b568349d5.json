@@ -1,0 +1,12 @@
+{
+  "id": "09017ce4-4fdb-4a7f-8434-c44b568349d5",
+  "decision": "DEC-095",
+  "recoveredTrial": "a6c5b2a2-1201-486e-b6d4-a440b01340b0",
+  "status": "completed",
+  "database": "fincontrol_test",
+  "developmentAccessed": false,
+  "migration_committed": false,
+  "own_objects_removed": true,
+  "failurePreservesState": true,
+  "final_test_empty_verified": true
+}

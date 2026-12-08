@@ -1,0 +1,160 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>FinControl · Asistente IA · Vista de diseño</title><style>
+
+
+
+
+:root {
+  color-scheme: dark;
+  --fc-background: #0e0d19;
+  --fc-surface: #171525;
+  --fc-surface-raised: #211c35;
+  --fc-border: #3b3352;
+  --fc-input-border: #847798;
+  --fc-text: #f5f2ff;
+  --fc-muted: #bcb4ce;
+  --fc-accent: #c4a7ff;
+  --fc-primary: #7540c8;
+  --fc-primary-end: #5935b0;
+  --fc-primary-gradient: linear-gradient(125deg, #7540c8, #5935b0);
+  --fc-selected: #302148;
+  --fc-focus: #d8bdff;
+  --fc-income: #6ee7b7;
+  --fc-expense: #fda4af;
+  --fc-error-surface: #341d2d;
+  --fc-warning: #fcd38a;
+  --fc-warning-surface: #30251d;
+  --fc-shadow: #05030d66;
+  --fc-soft-edge: #ffffff08;
+  --fc-glass-edge: #ffffff18;
+  --fc-bright-edge: #ffffff30;
+  --fc-ring: #ffffff09;
+  --fc-icon-orange-bg: #38251e;
+  --fc-icon-orange: #fdba74;
+  --fc-icon-blue-bg: #1e2943;
+  --fc-icon-blue: #93c5fd;
+  --fc-icon-violet-bg: #302148;
+  --fc-icon-violet: #c4a7ff;
+  --fc-icon-amber-bg: #332b1c;
+  --fc-icon-amber: #fcd38a;
+  --fc-icon-rose-bg: #381e32;
+  --fc-icon-rose: #fda4af;
+  --fc-icon-green-bg: #17342e;
+  --fc-icon-green: #6ee7b7;
+  --fc-font-display: 'Bahnschrift', 'Aptos Display', 'Segoe UI', Roboto, sans-serif;
+  --ion-font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  --ion-background-color: var(--fc-background);
+  --ion-background-color-rgb: 14, 13, 25;
+  --ion-text-color: var(--fc-text);
+  --ion-text-color-rgb: 245, 242, 255;
+  --ion-color-primary: var(--fc-primary);
+  --ion-color-primary-rgb: 117, 64, 200;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6738b0;
+  --ion-color-primary-tint: #8353ce;
+  --ion-item-background: var(--fc-surface);
+  --ion-toolbar-background: var(--fc-surface);
+  --ion-border-color: var(--fc-border);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fc-background); color: var(--fc-text); font-family: var(--ion-font-family); -webkit-font-smoothing: antialiased; }
+ion-content { --background: radial-gradient(ellipse at top left, #7540c81c, transparent 48%), var(--fc-background); }
+ion-toolbar { --background: var(--fc-surface); --color: var(--fc-text); padding: 10px 16px; border-bottom: 1px solid var(--fc-border); }
+.compact-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; }
+.compact-header h1 { font-size: 22px; margin: 0; overflow-wrap: anywhere; }
+.compact-header span { font-size: 12px; color: var(--fc-accent); letter-spacing: .08em; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--fc-accent); }
+ion-toolbar .brand { color: var(--fc-text); }
+ion-toolbar .brand svg { background: var(--fc-surface-raised); border-radius: 16px; }
+.brand svg { width: 48px; height: 48px; flex: none; }
+.brand strong { font-family: var(--fc-font-display); font-size: 26px; display: block; letter-spacing: -.04em; font-weight: 750; }
+.brand small { display: block; font-size: 12px; color: var(--fc-muted); margin-top: 3px; }
+.access { max-width: 480px; margin: auto; padding: max(32px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); }
+.access > .brand, .access app-brand { display: block; margin-bottom: 32px; }
+.card { background: var(--fc-surface); border: 1px solid var(--fc-border); border-radius: 26px; padding: 24px; box-shadow: inset 0 1px 0 var(--fc-soft-edge), 0 10px 28px var(--fc-shadow); }
+h1, h2, h3 { font-family: var(--fc-font-display); text-wrap: balance; }
+h1 { font-size: clamp(28px, 6vw, 34px); line-height: 1.15; font-weight: 750; letter-spacing: -.035em; margin: 8px 0 20px; }
+h2 { font-size: 20px; letter-spacing: -.025em; line-height: 1.3; }
+h3 { letter-spacing: -.015em; }
+p { line-height: 1.6; }
+.eyebrow { color: var(--fc-accent); font-size: 11px; font-weight: 750; letter-spacing: .14em; }
+.hint { font-size: 13px; color: var(--fc-muted); }
+label { display: block; margin: 20px 0 8px; font-weight: 600; font-size: 14px; line-height: 1.5; }
+input { width: 100%; min-height: 52px; padding: 14px; border: 1px solid var(--fc-input-border); border-radius: 15px; background: var(--fc-surface-raised); color: var(--fc-text); font: inherit; }
+input, select, textarea, progress { accent-color: var(--fc-accent); }
+input::placeholder, textarea::placeholder { color: var(--fc-muted); opacity: 1; }
+button { min-height: 48px; padding: 12px 16px; border: 1px solid var(--fc-input-border); border-radius: 15px; background: var(--fc-surface-raised); color: var(--fc-accent); font: inherit; font-weight: 600; cursor: pointer; transition: border-color .16s, box-shadow .16s; }
+button:not(:disabled):hover { border-color: var(--fc-accent); box-shadow: 0 4px 18px var(--fc-shadow); }
+button.primary { width: 100%; min-height: 52px; background: var(--fc-primary-gradient); border-color: var(--fc-primary); color: white; font-weight: 650; box-shadow: inset 0 1px 0 #ffffff26, 0 6px 20px #7540c826; }
+button.danger { color: var(--fc-expense); display: block; width: 100%; margin-top: 16px; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--fc-focus); outline-offset: 3px; }
+.access-links { display: grid; gap: 8px; margin-top: 16px; }
+[role="status"] { color: var(--fc-muted); }
+.workspace { max-width: 840px; padding: 28px 18px; margin: auto; }
+app-shell { display: flex; flex-direction: column; height: 100%; }
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; background: var(--fc-surface); border-top: 1px solid var(--fc-border); padding: 6px 4px max(6px, env(safe-area-inset-bottom)); }
+.tabs button { border: 0; border-radius: 16px; font-size: 11px; padding: 8px 1px; min-height: 64px; min-width: 0; color: var(--fc-muted); background: var(--fc-surface); }
+.tabs span { display: flex; justify-content: center; align-items: center; height: 30px; margin-bottom: 4px; }
+.tabs button[aria-current] { color: var(--fc-accent); background: var(--fc-selected); font-weight: 700; box-shadow: inset 0 1px 0 #c4a7ff33; }
+.feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--fc-border); border-radius: 17px; color: var(--fc-accent); background: var(--fc-selected); box-shadow: inset 0 1px 0 var(--fc-glass-edge); flex: none; }
+.icon-heading { display: flex; align-items: center; gap: 10px; }
+.icon-heading app-ui-icon { color: var(--fc-accent); }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 48px; padding: 10px; border-radius: 17px; }
+.profile-card > .feature-icon { margin-bottom: 4px; }
+.profile-card p, .profile-card h3 { overflow-wrap: anywhere; }
+.profile-link { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; text-align: left; }
+.profile-link app-ui-icon:last-child { margin-left: auto; }
+.privacy-screen { position: fixed; inset: 0; z-index: 10000; background: var(--fc-background); display: grid; align-content: center; justify-items: center; padding: 24px; text-align: center; }
+ion-router-outlet[hidden] { display: none !important; }
+a { display: inline-flex; align-items: center; min-height: 48px; color: var(--fc-accent); }
+input:disabled { opacity: .75; }
+.tabs button { overflow-wrap: anywhere; }
+@media (max-width: 350px) { .workspace { padding: 24px 12px; } .card { padding: 18px; } .tabs { gap: 0; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+.assistant { display: grid; gap: 20px; max-width: 760px; margin: auto; }
+.assistant-heading { display: flex; gap: 12px; align-items: center; color: var(--fc-accent); }
+.assistant-heading h2, .assistant-heading p { margin: 0; }
+.robot { border: 1px solid var(--fc-accent); border-radius: 20px; padding: 14px; font-size: 28px; background: var(--fc-selected); box-shadow: inset 0 1px 0 var(--fc-glass-edge); }
+.configuration { border-left: 4px solid var(--fc-accent); }
+.suggestions, .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.suggestions button { text-align: left; border-radius: 18px; font-size: 14px; }
+form { display: grid; gap: 10px; }
+textarea { width: 100%; box-sizing: border-box; font: inherit; border: 1px solid var(--fc-input-border); border-radius: 18px; padding: 16px; resize: vertical; background: var(--fc-surface-raised); color: var(--fc-text); }
+.consent { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; }
+.consent input { min-width: 24px; min-height: 24px; margin: 0; }
+.exchange { display: grid; gap: 8px; margin: 16px 0; overflow-wrap: anywhere; }
+.question { background: var(--fc-selected); padding: 18px; border-radius: 22px 22px 6px 22px; margin-left: 24px; }
+.answer { padding: 18px; border: 1px solid var(--fc-border); border-radius: 22px 22px 22px 6px; background: var(--fc-surface); margin-right: 24px; }
+.answer p { white-space: pre-wrap; }
+.error { color: var(--fc-expense); }
+button { min-height: 48px; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--fc-focus); outline-offset: 3px; }
+
+
+    app-ui-icon { display:inline-flex; align-items:center; justify-content:center; flex:none; width:24px; height:24px; vertical-align:middle; pointer-events:none; }
+    app-ui-icon svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+
+    app-category-icon { display: inline-flex; flex: none; }
+    .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 17px; position:relative; isolation:isolate; border:1px solid currentColor; box-shadow:inset 0 2px 2px #ffffff18,0 5px 12px #05030d44; }
+    .icon::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(145deg,#ffffff20,transparent 55%,#00000024); z-index:-1; }
+    app-category-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; filter:drop-shadow(0 2px 1px #00000050); }
+    .orange { background: var(--fc-icon-orange-bg); color: var(--fc-icon-orange); } .blue { background: var(--fc-icon-blue-bg); color: var(--fc-icon-blue); }
+    .violet { background: var(--fc-icon-violet-bg); color: var(--fc-icon-violet); } .amber { background: var(--fc-icon-amber-bg); color: var(--fc-icon-amber); }
+    .rose { background: var(--fc-icon-rose-bg); color: var(--fc-icon-rose); } .green { background: var(--fc-icon-green-bg); color: var(--fc-icon-green); }
+
+/* Solo encuadre offline: no se ejecuta Ionic/Angular. */
+.preview-header{padding:16px;background:var(--fc-surface);border-bottom:1px solid var(--fc-border)}
+.preview-header .brand{color:var(--fc-text)}.preview-note{margin:0;padding:10px 16px;background:var(--fc-selected);color:var(--fc-accent);font-size:12px}
+.tabs{position:sticky;bottom:0}.workspace{min-height:calc(100vh - 230px)}
+</style></head><body><header class="preview-header"><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true">
+    <path fill="var(--fc-primary)" d="M57 3C44 14 17 6 8 28-3 55 20 68 40 57 59 46 56 25 57 3Z"/>
+    <path d="M13 48C18 28 33 23 47 17" stroke="white" fill="none" stroke-width="3"/>
+    <path fill="white" d="M24 43h6v11h-6zm10-8h6v19h-6zm10-9h6v28h-6z"/>
+    </svg><div><strong>FinControl</strong><small>Tu dinero, en buenas manos</small></div></div></header>
+<p class="preview-note">Vista de diseño · datos ficticios · sin conexión</p><main class="workspace"><h1>Asistente IA</h1><section class="assistant"><header class="assistant-heading"><span class="robot" aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3"/></svg></app-ui-icon></span><div><p class="eyebrow">ASISTENTE CON GEMINI</p><h2>Análisis de tus finanzas</h2></div></header><p>Orientación educativa. No registra gastos, modifica movimientos ni ejecuta pagos.</p><div class="card configuration" role="status"><h3>Asistente pendiente de configuración</h3><p>No hay respuestas simuladas. Esta vista local no envía consultas.</p></div><button>Actualizar disponibilidad</button><section class="suggestions"><button>¿Cómo puedo organizar mis gastos?</button><button>Resume mi balance del mes</button></section><form><label for="month">Mes para analizar</label><input id="month" type="month" value="2026-12"><label for="question">Tu pregunta</label><textarea id="question" rows="3" placeholder="Escribe tu pregunta financiera…"></textarea><p class="hint">Vista sin conexión. No se envían datos a Google.</p><button class="primary" disabled>Enviar consulta</button></form></section></main>
+<nav class="tabs" aria-label="Navegación de ejemplo"><button type="button"><span aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg></app-ui-icon></span>Inicio</button><button type="button"><span aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg></app-ui-icon></span>Movimientos</button><button type="button"><span aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4V5m3-3v6m10-6v6M4 10h16m-12 4h3m3 0h2m-8 3h3"/></svg></app-ui-icon></span>Presupuestos</button><button type="button"><span aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5m-5 0 8-8m-4 0h4v4"/></svg></app-ui-icon></span>Metas</button><button type="button" aria-current="page"><span aria-hidden="true"><app-ui-icon><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 8 0 0 1 16 0v2"/></svg></app-ui-icon></span>Perfil</button></nav></body></html>

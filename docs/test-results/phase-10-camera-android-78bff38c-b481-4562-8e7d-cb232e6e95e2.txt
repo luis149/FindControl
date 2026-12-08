@@ -1,0 +1,97 @@
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+ec.fincontrol.app.ReceiptCameraNormalizerTest:
+INSTRUMENTATION_STATUS: test=highResolutionJpegIsSampledAndCompressedWithNoMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.highResolutionJpegIsSampledAndCompressedWithNoMetadata(ReceiptCameraNormalizerTest.java:58)
+
+INSTRUMENTATION_STATUS: stream=
+Error in highResolutionJpegIsSampledAndCompressedWithNoMetadata(ec.fincontrol.app.ReceiptCameraNormalizerTest):
+java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.highResolutionJpegIsSampledAndCompressedWithNoMetadata(ReceiptCameraNormalizerTest.java:58)
+
+INSTRUMENTATION_STATUS: test=highResolutionJpegIsSampledAndCompressedWithNoMetadata
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=malformedJpegFailsAndOwnedTemporaryCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=malformedJpegFailsAndOwnedTemporaryCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=oversizedByteSourceIsReducedAndExifRotationIsApplied
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=ec.fincontrol.app.ReceiptCameraNormalizerTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.oversizedByteSourceIsReducedAndExifRotationIsApplied(ReceiptCameraNormalizerTest.java:87)
+
+INSTRUMENTATION_STATUS: stream=
+Error in oversizedByteSourceIsReducedAndExifRotationIsApplied(ec.fincontrol.app.ReceiptCameraNormalizerTest):
+java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.oversizedByteSourceIsReducedAndExifRotationIsApplied(ReceiptCameraNormalizerTest.java:87)
+
+INSTRUMENTATION_STATUS: test=oversizedByteSourceIsReducedAndExifRotationIsApplied
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.195
+There were 2 failures:
+1) highResolutionJpegIsSampledAndCompressedWithNoMetadata(ec.fincontrol.app.ReceiptCameraNormalizerTest)
+java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.highResolutionJpegIsSampledAndCompressedWithNoMetadata(ReceiptCameraNormalizerTest.java:58)
+2) oversizedByteSourceIsReducedAndExifRotationIsApplied(ec.fincontrol.app.ReceiptCameraNormalizerTest)
+java.lang.AssertionError: expected null, but was:<0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at ec.fincontrol.app.ReceiptCameraNormalizerTest.oversizedByteSourceIsReducedAndExifRotationIsApplied(ReceiptCameraNormalizerTest.java:87)
+
+FAILURES!!!
+Tests run: 3,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

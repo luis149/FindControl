@@ -1,0 +1,44 @@
+{
+  "decision": "DEC-107",
+  "sourceReport": "phase-10-paddle-trial-855c97f7-f99b-461f-952b-4d03f28a8bcc.json",
+  "evidenceChecks": "PASS",
+  "interpretation": "Recorded evidence assessment, not a new OCR run",
+  "positive": [
+    {
+      "name": "handwritten",
+      "passed": false
+    },
+    {
+      "name": "handwritten-warm",
+      "passed": false
+    },
+    {
+      "name": "printed",
+      "passed": false
+    }
+  ],
+  "negatives": [
+    {
+      "name": "blank",
+      "passed": true
+    },
+    {
+      "name": "ambiguous-total",
+      "passed": true
+    },
+    {
+      "name": "subtotal-only",
+      "passed": true
+    },
+    {
+      "name": "subtotal-and-total",
+      "passed": true
+    }
+  ],
+  "candidateAccepted": false,
+  "coldToFirstResultMs": 88489,
+  "coldFitsCurrent15000ms": false,
+  "warmHandwrittenMs": 5224,
+  "peakWorkingSetBytes": 1024659456,
+  "productionChanged": false
+}

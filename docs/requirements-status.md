@@ -1,5 +1,295 @@
 # Trazabilidad — FinControl
 
+- **DEC137 RNF02/07/08/10:** revisión de entrega y GitHub autorizados;
+  [313 backend/208 frontend y controles PASS](test-results/github-update-dec137.md).
+  Fuentes sin configuración privada; no certifica auditoría integral ni
+  precisión RF12/RF13. Servicios y cuotas no se reactivan.
+
+- **DEC136 RNF02/07/10:** presentación cancelada/API3443 cerrada/reverseUSB
+  retirado, [preflightGitHub limitado](test-results/shutdown-github-preflight.md).
+  Sin inferenciasnuevas/secretospublicados/commitpush;privacidadcapturas e
+  historialpendientes. RF12/RF13 mantienen limitación de lectura vacía.
+
+- **DEC135 RF12/RF13/HU08/RNF01/02/07/10/RB05/06/07:**
+  [OCR temporal para un intento adicional](test-results/gemini-ocr-mobile-dec135.md),
+  límite4 enmemoria/contador3 conservado/313backendPASS.
+  ConsentimientoGooglehumano obligatorio;sin resultado de precisión certificado.
+
+- **DEC134 RNF02/09/10:** API local ordinaria iniciada con permiso,
+  HTTPSlive200/ready200, privados401 y USB3443 verificados. Gemini/OCR apagados,
+  sin nuevas inferencias ni afirmación de éxito RF12/RF13.
+
+- **DEC133 RF12/RF13/RNF05/06/07/10/RB05/07:**
+  [corrección de autorización instalada](test-results/receipt-consent-android-update.md),
+  Androidverify/installhashPASS,208frontend previos. Sin cuota nueva,
+  validación de precisión o gasto automático; lectura vacía aún pendiente.
+
+- **DEC132 RF12/RF13/HU08/RNF05/06/07/10/RB05/07:**
+  [motivo de bloqueo de consentimiento](test-results/receipt-consent-availability.md),
+  estado actualizado sin otra inferencia;208frontendPASS.
+  Extracción reconocible/Android/APK pendientes;no cuota nueva ni guardado automático.
+
+- **DEC131 RF12/RF13/RNF02/06/10:** [esperaHTTPSOCR](test-results/gemini-ocr-mobile-retry.md)
+  corregida/312backendPASS/HTTPSdoblelento11.56s200. Nueva prueba móvil1imagen
+  PENDIENTE; APKcorregido autorizado solo tras resultado exitoso.
+
+- **DEC130 RF12/RF13/RNF06/10:** [fallo móvil DEC129](test-results/gemini-ocr-mobile-failure.md)
+  registrado; sin campos/causa remota pendiente. AvisoGoogle/pruebaagotada
+  corregidoen código,diagnósticosinPII.311backend/200frontendPASS.
+  SinAPKnuevo/pruebarealnueva ni aprobaciónintegral.
+
+- **DEC129 RF12/RF13/HU08/RNF01/02/03/05/06/07/10/RB05/06/07/08:**
+  [APK GeminiOCR instalado/API temporal](test-results/gemini-ocr-mobile-review.md),
+  310backend/199frontend/Androidverify/installhashPASS. Un intento ficticio
+  limitado por identidad/tiempo/reserva;revisiónhumanatelefono PENDIENTE.
+
+- **DEC128 RF12/RF13/HU08/RNF02/03/07/10/RB05/06/07/08:**
+  [una lecturaGeminiREAL](test-results/gemini-ocr-live-trial.md) sintéticaPASS,
+  HTTP200/camposcorrectos/1395tokens,validaciónmanualobligatoria/singuardar.
+  Autorizaciónconsumada,.envintacto/sinAPK/Android/manuscritonuevos.
+
+- **DEC127 RF12/RF13/HU08; RNF01/02/03/05/06/07/10; RB05/06/07/08:**
+  [estructuraGeminiOCR](test-results/gemini-receipt-preparation.md) preparada,
+  consentimientoGoogle por imagen, salida validada y cuotaOCRpersistente propia.
+  Manual/borradorsinguardar conservados;sin inferenciareal/Android/APKnuevo.
+  Aprobaciónfase10 y precisiónmanuscrita pendientes, no OMITIDAS.
+
+- **DEC126 RNF05/06, UI RF09/11/15:** APK con limpiezaDEC125 y marcaF
+  [instalado sinborrado](test-results/launcher-cleanup-android-update.md).
+  197tests/androidverify/installhashPASS; firma/manifiesto/permisos iguales.
+  Alertas/preferencias conservadas para revisión posterior; visualAndroid pendiente.
+
+- **DEC125 RF09/RF15/RNF05/06:** bloquealertas/preferencias retirado de Perfil
+  para revisiónposterior explícita,no se elimina implementación o datos.
+  **RF11/RNF07/10:** [textos de reportes simplificados](test-results/profile-report-copy-cleanup.md),
+  límites/CSV/privacidad intactos.196frontendPASS,sinAPK/aceptaciónAndroidnueva.
+
+- **DEC124 RF14/RNF05/06/07/10:** identidadMichiConsulta autorizada y
+  [actualizada en APK instalado](test-results/michiconsulta-name-update.md).
+  194frontend/androidverify/installhashPASS,privacidadproveedorintacta.
+  Sin cambio funcional/activaciónIA; revisión humana de textos pendiente.
+
+- **DEC123 RNF02/06/09/10:** APIHTTPSlocal yUSBlistospara revisión manual
+  deAPKDEC122,live200/ready200/assistant401. IAapagada;sin nuevas inferencias,
+  aceptaciónAndroid integral ni datos privados examinados.
+
+- **DEC122 RNF05/06 / UI RF01/04/07/08/10/14:** mascota aprobada y
+  [APK con nuevo diseño instalado](test-results/design-mascot-android-update.md).
+  AndroidverifyPASS/install-r/hashpostflight/identidadPASS, sin borrado.
+  AspectoAndroid/selector/TalkBack revisiónhumanaPENDIENTE, API/Geminiapagados.
+
+- **DEC121 RNF05/06 / UI RF14:** diseñoDEC120 aprobado y mascota
+  [local integrada en revisión](test-results/assistant-mascot-review.md).
+  194frontend/40AngularchecksPASS; IA apagada, sin APK ni nombre definitivo.
+
+- **DEC120 RNF05/06 / UI RF01/03/04/07/08/10/14/15:** nueva referencia
+  [aplicada con logoF local](test-results/reference-logo-review.md), controles y
+  reglas conservados.192frontend/35checksReportingrealconservidorDOBLEPASS.
+  Sin datos reales, APK/Androidnuevo, launcher o activaciónIA. EN_REVISION.
+
+- **DEC119 RNF05/06 / UI RF01/04/07/08/10/13/14:** paleta
+  [oscura amatista](test-results/dark-amethyst-review.md) con controlesDEC118
+  intactos. 189frontend/29checksAngularrealaisladoPASS y contraste calculado.
+  Revisión humana/Android PENDIENTES; noRF21persistente/mascota/activaciónIA.
+
+- **DEC118 RNF05/06 / UI RF01/04/07/08/10/13/14:** direcciónDEC117rechazada
+  por humano; [lavanda clara, formularios y selectorCVA](test-results/lavender-controls-review.md)
+  EN_REVISION. 188frontend/27checksAngularrealaisladoPASS; required/labels/
+  disabled/teclado/cancelación probados. No backend/Androidnuevo/aprobaciónintegral.
+
+- **DEC117 RNF05/06 / UI RF04/07/08/10/14/15:** paletaDEC116 aprobada
+  explícitamente; diseño con [tipografía, iconos y tarjetas](test-results/violet-design-review.md)
+  EN_REVISION. 185frontendPASS/17checksEdgePASS, sin cambio de negocio,
+  Androidnuevo, mascota ni aceptación integral. Sin activar proveedores.
+
+- **DEC116 RNF05/06 / presentación RF01/04/07/08/10/14/15:** paleta
+  [negra/violeta en revisión](test-results/palette-violet-review.md),
+  contraste de tokens probado/182frontendPASS. Sin cambio de negocio,
+  tipografía o iconos; no certifica WCAG integral ni implementación RF21.
+  Revisión humana/Android PENDIENTES, sin APK nuevo ni activación IA.
+
+- **DEC115 cierre RF14/HU09:** humano confirma prueba móvil satisfactoria.
+  API/IAcerradasordenadamente,1reservamóvil/global3incluye2previos.
+  Sin tokensmóvilesmedidos ni certificacióngeneral/aprobaciónintegralfase.
+
+- **DEC115 RF14/HU09/RNF01/02/07/10/RB06/07:** activación temporal
+  [solo identidad ficticia autorizada/5intentos](test-results/phase-11-gemini-mobile-session.md),
+  cuota persistente/1h/consentimiento/allowlist;298backendPASS.
+ 0inferenciasdelagente,pruebahumanaE2EPENDIENTE,RF14sinaprobaciónintegral.
+
+- **DEC114 RF14/HU09/RNF02/07/09/10:** API temporal2h/USB3443lista para
+  revisión humana del asistente apagado. HTTPSlive200/ready200 y401privado
+  comprobados; sin envíoGoogle/login/agregados. No aceptaciónUI/E2E nueva.
+
+- **DEC113 RF14/HU09/RNF02/06/07/09/10/RB07:** asistenteGemini
+  [incluido en APK instalado](test-results/phase-11-assistant-android-update.md),
+  install-r/hash/firma/manifiesto/appIdPASS,sin borrado ni consultasnuevas.
+ 180frontend/AndroidverifyPASS; revisiónvisualhumana/E2EAPIyGeminiAndroid
+  PENDIENTES. No aceptaciónRF14integral ni aprobaciónfase.
+
+- **DEC112 RF14/HU09; RNF02/03/07/10; RB06/07/08:**
+  [dos consultas Gemini reales sintéticas](test-results/phase-11-gemini-live-trial.md)
+ 2HTTP200/930tokens, neto80.05 correcto y negativa a ejecutar escritura.
+  Backend296PASS,19checksassistantoffline. No API/SQL/teléfonoE2E ni aceptación
+  RF14integral;revisiónhumana/activaciónmóvilpendientes. AIapagada/cuentaintacta,
+  permiso de2intentosconsumado. OCR/auditoría siguen aplazados.
+
+- **DEC111 RF14/HU09; RNF01/02/03/05/06/07/09/10; RB06/07/08/09:**
+  [Gemini preparado EN_REVISION](test-results/phase-11-gemini-preparation.md)
+  sustituye OpenAI sin activarlo. Provider/consentimiento/config backend Gemini,
+  minimización y cuotas intactas. 294backend/180frontendPASS,4checks backend y
+  1frontend adicionales. Sin aceptación integral RF14/proveedor/Android reales;
+  clave/modelo/permiso/ensayo/aprobación pendientes. OCR/auditoría aplazados.
+
+- **DEC110 RF14/HU09; RNF01/02/03/05/06/07/09/10; RB06/07/08/09:**
+  [preparación fase11 EN_REVISION](phases/phase-11.md), backend OpenAI real
+  desactivado/UI pendiente, agregados mínimos propios, consentimiento, cuotas,
+  validación y ninguna acción financiera. 13 pruebas nuevas backend/6 frontend,
+  regresión 290/179 PASS. Sin proveedor real/SQL/Android nuevos: RF14 no aceptado
+  integralmente; activación, calidad del modelo y aprobación humana PENDIENTES.
+  RF12 manuscrito y auditoría integral siguen aplazados, no satisfechos.
+
+- **DEC109 resultado RF12/RF13/HU08/RNF02/07/10/RB05/06/07:**
+  [ensayo Android real](test-results/phase-10-native-ocr-trial.md) ejecutado:
+  impreso reconocido, manuscrito falla. 1JUnit/4sondas/1FAIL, sin esconderfallo.
+  CompilaciónPASS/paquetesseparados/hashhabitualintacto/limpiezapropiatrue.
+  No RF12 completo ni motor integrado; informe EN_REVISION/candidato BLOQUEADO.
+
+- **DEC109 RF12/RF13/HU08/RNF02/07/10/RB05/06/07:** autorizado ensayo
+  [OCR nativo separado](test-results/phase-10-native-ocr-trial.md).
+  Preparación local/5 checks estáticosPASS, build en curso, Android/OCRreal
+  pendientes por falta USB. No RF12 completo ni cambio offlineRF25.
+
+- **DEC108 RF12/RF13/HU08/RNF02/07/10/RB05/06/07:**
+  [compatibilidad de OCR nativo](architecture/phase-10-native-ocr-compatibility.md)
+  revisada documentalmente; licencia verificada, build/Android/manuscrito
+  pendientes. Sin instalación o datos enviados, no RF12 completo ni offlineRF25.
+
+- **DEC107 RF12/RF13/HU08/RNF02/07/10/RB05/06/07:**
+  [ensayo local PaddleOCR](test-results/phase-10-paddle-trial.md) autorizado
+  y ejecutado sin API/SQL ni envío de foto. Manuscrito falla; impreso no exacto;
+  4 controles financieros correctos, arranque fuera de15s.
+  Candidato BLOQUEADO/no integrado, RF12 no completo; revisión EN_REVISION.
+
+- **DEC106 RF12/RF13/HU08/RNF02/07/10/RB05/06/07:** criterio humano de
+  texto legible impreso/manuscrito registrado en
+  [evaluación de alternativas](architecture/phase-10-handwriting-evaluation.md).
+  Documentación consultada, no reconocimiento nuevo probado; ensayo local
+  pendiente de autorización. RF12 no completo; revisión y consentimiento vigentes.
+
+- **DEC105 RF12/RF13 parciales/HU08/RNF02/06/07/10/RB05/06:**
+  foto manuscrita ficticia autorizada reproduce candidatosvacíosenpipeline;
+  AUTO0chars/SPARSE94/BLOCK128sinlabels/importe, parserreferenciahumana correcto.
+  [Evidencia](test-results/phase-10-handwritten-diagnostic.md).
+  CasoBLOQUEADO, no RF12completo ni aprobación. Sin cambiosproductivos/finanzas.
+
+- **DEC104 RF12/RF13 parciales/RNF02/09:** reaperturaAPIlocalOCRautorizada2h,
+  HTTPSestricto/CORSexact/USBverificados, sin datos financieros tocados.
+  Falta prueba humana en papel; no certificar OCR ni aprobaciónfase.
+
+- **DEC103 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  corrección de expansiónJPEG→PNGRGBsuperior5MiB mediante salida1canal,
+  sin cambiarlímites.266backend/7variantes/5layouts/4APIinjectPASS.
+  [Evidencia](test-results/phase-10-receipt-normalization.md).
+  Retestfoto/extracciónhumana pendiente; no afirmar causaexacta ni aprobación.
+
+- **DEC102 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  EXIFAndroidX1.4.2+retiradasegmentosJPEG, APK9a6d…281e instalado sinborrado.
+  167frontend/24JVM/3decoderAndroidrealPASS,buildlinttypechecksyncPASS.
+  [Evidencia](test-results/phase-10-camera-exif-update.md). Captura/OCRhumano
+  pendiente, sin aprobaciónfase ni escritura financiera.
+
+- **DEC101 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  reducciónnativacámara48MiB/200MP→2048lado/5MiB implementada,
+  167frontend/21JVM/buildlinttypechecksyncPASS.
+  [Evidencia](test-results/phase-10-camera-normalization.md).
+  BLOQUEADAavisoEXIFseguridad/humano«Dejarlo pendiente», sin dependencianueva
+  ni APKinstalado/prueba física/aprobación. Appinstalada aúnrechaza fotosgrandes.
+
+- **DEC100 RF12/RF13 parciales/HU08/RNF02/03/06/07/10/RB05/06/08:**
+  archivoOCR/revisión/limpieza confirmados por humano; foto parcial sin total.
+  ParserespaciosUSD$/líneasseparadas+contrasteenretry:265backend/7variantes/
+  5layouts/4motor/4APIinjectPASS. [Límites](test-results/phase-10-ocr-photo-improvement.md).
+  Falta retest cámara; no aprobación de fase ni escritura financiera.
+
+- **DEC099 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  conexión OCRlocal/USB reabierta, cinco checks HTTPS/CORS PASS,
+  fixture VALIDADA SHAigual. [Evidencia](test-results/phase-10-ocr-reconnect.md).
+  Extracción Android humana pendiente; sin gasto ni nueva aprobación.
+
+- **DEC098 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  nuevafacturaficticiavalidadaOCRreal2/2(original/JPEG90)copiadaDescargas/
+  SHAigualsinborrarvieja. [Evidencia](test-results/phase-10-validated-receipt.md).
+  RetestAndroid humano pendiente, sin gastos/SQL/aprobaciónfase.
+
+- **DEC097 RF12/RF13 parciales/HU08/RNF02/03/06/07/10/RB05/06/08:**
+  dosfallosparser reproducidos/corregidos, segmentaciónOCRmejoradaacotada,
+ 5formatosrealesPASS/4regresiónOCRPASS/4APIinjectmotorPASS/262backendPASS/
+  buildlinttypechecksyntaxPASS. [Evidencia](test-results/phase-10-ocr-layouts.md).
+  Fixtureantigua0campospersistente; fotoAndroid desconocida/noresuelta,
+  retestfísico/altaresolución/confirmaciónfinanciera/duplicados pendientes.
+
+- **DEC096 RF12/RF13 parciales/HU08/RNF02/06/07/09/10/RB05/06:**
+  actualización Android conservadora autorizada;167/167frontend/build/
+  lint/typecheck/sync/AndroidPASS; APKd1c9eb18…590a instalado-r/hashverificado.
+  Prueba humana pendiente. APIlocalOCR/USB/HTTPS disponibles.
+  [Evidencia](test-results/phase-10-mobile-ocr.md). No aprobación ni gastos.
+
+- **DEC095 RF12/RF13 parciales/HU08/RNF01/02/07/10/RB05/06:**
+  recuperación autorizadaPASS y nuevo ensayoHTTPS/authPG/Argon2/OCRreales
+  **12/12PASS**, consentimiento/anónimo/ownerexterno/revocaciónA-B/0finanzas/
+  retirada propia/testvacía. Regresión259/259/build/lint/typecheckPASS.
+  [Evidencia](test-results/phase-10-receipt-https.md).
+  Sin Android/altaresolución/confirmaciónfinanciera/duplicados ni aprobación.
+
+- **DEC094 RF12/13 parciales/HU08/RNF01/02/07/10/RB05/06:**
+  ensayo HTTPS/authPG reales falló tras6checks. HTTPS/login/consentimiento/
+  rechazoanónimo/ownerexterno verificados, extracción/revocación/retirada
+  incompletas. [Evidencia](test-results/phase-10-receipt-https.md).
+  DiagnósticoSQLread-only:0movimientos/2usuarios ficticios; esquema conservado.
+  Ejecutorcorregido/257testsPASS no equivalen a ensayooperativoPASS.
+  Recuperación/nuevoensayo BLOQUEADOS por permiso; sin aprobaciónRF12/13.
+
+- **DEC093 RF12/RF13/RNF01/02/07:** preparación de prueba HTTPS/auth reales,
+  preflight de BD test vacía/roles limitados PASS. Sin migraciones/usuarios/
+  gastos. Ejecución BLOQUEADA por permiso específico de preparar/retirar
+  objetos propios; no nueva cobertura real ni aprobación.
+
+- **DEC092 RF12/RF13 parciales, HU08; RNF01/02/07/10, RB05/06:**
+  ensayo API+OCR reales autorizado,4/4checksPASS con factura ficticia.
+  [Informe](test-results/phase-10-receipt-api-93ae213c-ff32-4ac1-a48b-f0bbbac62b83.json).
+  Auth/BD dobles; sin HTTPS/Android ni guardado financiero/aprobación de fase.
+
+- **DEC091 RF12/RF13 parciales, HU08; RNF01/02/03/06/07/09/10,
+  RB01/03/05/06/08/09:** API autenticada de extracción y revisión editable,
+  consentimiento explícito por envío, dinero exacto y borrador NO GUARDADO.
+  [Evidencia](test-results/phase-10-receipt-api.md). Backend254/254/recheck24/24,
+  frontend167/167/build/lint/typecheckPASS; incremento EN_REVISION;
+  motor habitual disabled, Android/duplicados/idempotencia financiera/alta
+  resolución pendientes; no aprobación RF12/13 ni cierre de fase.
+
+- **DEC090 RF12/13parciales/RNF02/03/07/08/10:** OCRlocal instalado con
+  modelosverificados/8testsPASS/4casosOCRrealficticiosPASS,
+  regresión246/246/build/lint/typecheckPASS/audit0/npmci limpioPASS. NoAPI/APK/
+  confirmaciónfinanciera ni aprobaciónRF12/13.
+
+- **DEC089 RF12/13parciales/RNF07/10:** humano confirma cámara/preview/
+  retirada a resolución reducida; no altaresolución/UATintegral. OCRlocal
+  evaluado/noinstalado/noactivo; aprobación para dependencias/modelos pendiente.
+
+- **DEC088 RF12parcial/RNF02/06/07/09:** fixretorno instalado/hashverificado,
+  HTTPS/BD/CORS/USB correctos, sin borrado. Validación cámara/preview humana
+  pendiente; no aprobación RF12/13 ni OCR real.
+
+- **DEC087 RF12parcial/RNF02/06/07/09:** dos defectos de retorno reproducidos
+  por regresiones,159frontend/buildPASS,APKfixverificado/noinstalado;
+  no certificación de cámara física.
+  Consentimiento/revalidación/límites intactos, RF12/13 no aprobados.
+
+- **DEC086 RF01/RF12parcial/RNF02/06/07/09:** API/USB recuperados tras
+  cancelación, HTTPS/BD/CORS y APKdiagnóstico comprobados. Retest de captura/
+  vista previa requiere humano; no extracciónOCRniaprobaciónRF12/13.
+
 - **DEC085 RNF08:** versionado remoto publicado/verificado commitce9ab9d,
   rama feature/f10-receipt-review;238backend/154frontend/6guardiaPASS. No entrega
   funcional adicional ni aprobación de RF12/13. Fuentes y evidencia pública

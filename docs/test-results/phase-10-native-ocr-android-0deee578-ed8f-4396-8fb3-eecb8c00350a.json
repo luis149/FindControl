@@ -1,0 +1,99 @@
+{
+  "id": "0deee578-ed8f-4396-8fb3-eecb8c00350a",
+  "decision": "DEC-109",
+  "status": "failed",
+  "realAndroidRun": true,
+  "metrics": {
+    "results": [
+      {
+        "name": "handwritten",
+        "elapsedMs": 785,
+        "completed": true,
+        "rejected": false,
+        "recognizedCharacters": 33,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false,
+        "usdPresent": false,
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": true
+      },
+      {
+        "name": "printed",
+        "elapsedMs": 254,
+        "completed": true,
+        "rejected": false,
+        "recognizedCharacters": 128,
+        "merchantExact": true,
+        "dateExact": true,
+        "amountExact": true,
+        "usdPresent": true,
+        "commerceLabel": true,
+        "dateLabel": true,
+        "totalLabel": true
+      },
+      {
+        "name": "blank",
+        "elapsedMs": 130,
+        "completed": true,
+        "rejected": false,
+        "recognizedCharacters": 0,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false,
+        "usdPresent": false,
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": false
+      },
+      {
+        "name": "corrupt",
+        "elapsedMs": 1,
+        "completed": false,
+        "rejected": true,
+        "recognizedCharacters": 0,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false,
+        "usdPresent": false,
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": false
+      }
+    ],
+    "cleanup": true,
+    "rawTextSaved": false,
+    "financialApiUsed": false
+  },
+  "artifacts": [
+    {
+      "name": "app",
+      "packageId": "ec.fincontrol.ocrtrial",
+      "relativePath": ".tools/native-ocr-trial/build/app/outputs/apk/debug/app-debug.apk",
+      "bytes": 50582554,
+      "sha256": "89b1456b6e4d83d081a1b7344e32c2b7818e2ef0601efe50c1ab3e0e8592f6cf",
+      "signerSha256": "745784dac29c37e1d818329d134763ddce4dc796f2f37de2a8240dab4199d92d",
+      "permissions": [
+        "ec.fincontrol.ocrtrial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ]
+    },
+    {
+      "name": "instrumentation",
+      "packageId": "ec.fincontrol.ocrtrial.test",
+      "relativePath": ".tools/native-ocr-trial/build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 875045,
+      "sha256": "05bfd1f8205ad33cf646dc8963d5651d63f2da57ddf024a6914deeea601023e1",
+      "signerSha256": "745784dac29c37e1d818329d134763ddce4dc796f2f37de2a8240dab4199d92d",
+      "permissions": [
+        "android.permission.REORDER_TASKS"
+      ]
+    }
+  ],
+  "mainApkUnchanged": true,
+  "rawTextSaved": false,
+  "financialApiUsed": false,
+  "galleryOpened": false,
+  "cameraOpened": false
+}

@@ -1,0 +1,99 @@
+{
+  "id": "45046384-b2b9-42cd-ab94-279df3b2db39",
+  "decision": "DEC-105",
+  "status": "completed",
+  "ownerAuthorizedFictitiousPhoto": true,
+  "rawTextSaved": false,
+  "api": false,
+  "sql": false,
+  "inputSha256": "93b525e2064408fa242998229c3b73807566891ab9b5d9af2b3ba6f3dbcbc7c3",
+  "rows": [
+    {
+      "name": "production-first",
+      "recognizedCharacters": 0,
+      "confidence": 95,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": false,
+        "usd": false,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "production-retry",
+      "recognizedCharacters": 94,
+      "confidence": 45,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": false,
+        "usd": false,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    },
+    {
+      "name": "diagnostic-block",
+      "recognizedCharacters": 128,
+      "confidence": 36,
+      "candidates": {
+        "merchant": null,
+        "date": null,
+        "total": null,
+        "currency": null,
+        "category": null
+      },
+      "signals": {
+        "commerceLabel": false,
+        "dateLabel": false,
+        "totalLabel": false,
+        "usd": false,
+        "merchantExact": false,
+        "dateExact": false,
+        "amountExact": false
+      }
+    }
+  ],
+  "inputBytes": 193486,
+  "productionPipeline": {
+    "candidates": {
+      "merchant": null,
+      "date": null,
+      "total": null,
+      "currency": null,
+      "category": null
+    },
+    "warnings": [
+      "MANUAL_REVIEW_REQUIRED",
+      "CATEGORY_REQUIRED"
+    ],
+    "elapsedMs": 2922,
+    "normalizedBytes": 1167733
+  },
+  "humanReferenceParserOnlyNotOcr": {
+    "merchant": "TIENDA ALFA",
+    "date": "2026-12-07",
+    "total": "20.05",
+    "currency": "USD",
+    "category": null
+  },
+  "originalUnchanged": true
+}
