@@ -1,0 +1,4 @@
+rootProject.name = 'FinControlNativeOcrTrial'
+include ':app', ':capacitor-android', ':capacitor-mlkit-text-recognition'
+project(':capacitor-android').projectDir = file('../../node_modules/@capacitor/android/capacitor')
+project(':capacitor-mlkit-text-recognition').projectDir = file('node_modules/@capacitor-mlkit/text-recognition/android')

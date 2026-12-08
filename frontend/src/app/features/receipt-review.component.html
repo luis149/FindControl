@@ -1,5 +1,6 @@
 <div class="receipt-review" [attr.aria-busy]="vm.stage === 'loading'">
-  <app-receipt-preview />
+  <app-receipt-preview (normalized)="normalizedImage.set($event)" />
+  <app-receipt-extraction [image]="normalizedImage()" />
   <section class="demo-notice" aria-labelledby="receipt-demo-title">
     <p class="eyebrow">DEMOSTRACIÓN LOCAL · DATOS FICTICIOS</p>
     <h2 id="receipt-demo-title">Revisa antes de preparar un gasto</h2>
@@ -20,12 +21,9 @@
     <section class="card demo-options" aria-labelledby="receipt-options-title">
       <h2 id="receipt-options-title">Probar el recorrido</h2>
       <label for="receipt-scenario">Escenario ficticio</label>
-      <select id="receipt-scenario" [ngModel]="vm.scenario" (ngModelChange)="vm.setScenario($event)"
-        [disabled]="vm.stage === 'loading' || vm.stage === 'review'">
-        <option value="complete">Campos de ejemplo disponibles</option>
-        <option value="incomplete">Campos por completar manualmente</option>
-        <option value="error">Fallo ficticio del extractor</option>
-      </select>
+      <app-choice controlId="receipt-scenario" label="Escenario ficticio" [ngModel]="vm.scenario" (ngModelChange)="vm.setScenario($event)"
+        [disabled]="vm.stage === 'loading' || vm.stage === 'review'"
+        [options]="[{value:'complete',label:'Campos de ejemplo disponibles'},{value:'incomplete',label:'Campos por completar manualmente'},{value:'error',label:'Fallo ficticio del extractor'}]" />
       <label class="check-row" for="receipt-demo-consent">
         <input id="receipt-demo-consent" type="checkbox" [ngModel]="vm.consent" (ngModelChange)="vm.setConsent($event)">
         <span>Acepto probar el ejemplo ficticio. Esto no activa el OCR ni envía datos.</span>
@@ -68,10 +66,7 @@
           [ngModel]="vm.form.total" (ngModelChange)="edit('total', $event)" aria-describedby="receipt-money-hint">
         <p id="receipt-money-hint" class="hint">Ejemplo: 20.05 o 20,05. Sin separadores de miles ni conversión de moneda.</p>
         <label for="receipt-category">Categoría de demostración</label>
-        <select id="receipt-category" name="category" required [ngModel]="vm.form.category_id" (ngModelChange)="edit('category_id', $event)">
-          <option value="">Selecciona una categoría ficticia</option>
-          @for (category of vm.categories; track category.id) { <option [value]="category.id">{{ category.name }}</option> }
-        </select>
+        <app-choice controlId="receipt-category" label="Categoría de demostración" name="category" required [ngModel]="vm.form.category_id" (ngModelChange)="edit('category_id', $event)" [options]="choices(vm.categories, 'Selecciona una categoría ficticia')" />
         <p class="hint">Estas categorías son del ejemplo, no de tu cuenta.</p>
         <label class="check-row" for="receipt-reviewed">
           <input id="receipt-reviewed" name="reviewed" type="checkbox" [ngModel]="vm.reviewed" (ngModelChange)="vm.setReviewed($event)">

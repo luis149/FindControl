@@ -1,14 +1,8 @@
 <div class="reporting" [attr.aria-busy]="loading()">
   @if (section === 'dashboard') {
     <div class="greeting">
-      <div><p class="eyebrow">TU RESUMEN FINANCIERO</p><h2>Hola{{ name() ? ', ' + name() : '' }}</h2></div>
-      <button type="button" aria-label="Consultar alertas en Perfil" (click)="navigate.emit('Perfil')">Avisos</button>
+      <div><h2>Hola{{ name() ? ', ' + name() : '' }} <span aria-hidden="true">👋</span></h2><p class="today">{{ today() }}</p></div>
     </div>
-    <form (ngSubmit)="load()" class="period-form">
-      <label for="dashboard-month">Mes del resumen</label>
-      <input id="dashboard-month" name="month" type="month" [(ngModel)]="month" required [disabled]="loading()">
-      <button type="submit" [disabled]="loading()">Actualizar</button>
-    </form>
   } @else {
     <h2>Reportes por periodo</h2>
     <p>Totales de todos tus movimientos que coinciden con los filtros, no solo de una página.</p>
@@ -18,14 +12,9 @@
       <label for="report-to">Hasta (excluido)</label>
       <input id="report-to" name="to" type="date" [(ngModel)]="to" required [disabled]="loading()">
       <label for="report-type">Tipo de movimiento</label>
-      <select id="report-type" name="type" [(ngModel)]="type" [disabled]="loading()">
-        <option value="">Todos</option><option value="income">Ingresos</option><option value="expense">Gastos</option>
-      </select>
+      <app-choice controlId="report-type" label="Tipo de movimiento" name="type" [(ngModel)]="type" [disabled]="loading()" [options]="[{value:'',label:'Todos'},{value:'income',label:'Ingresos'},{value:'expense',label:'Gastos'}]" />
       <label for="report-category">Categoría</label>
-      <select id="report-category" name="category" [(ngModel)]="category" [disabled]="loading()">
-        <option value="">Todas</option>
-        @for (item of categories(); track item.id) { <option [value]="item.id">{{ item.name }} · {{ item.type === 'income' ? 'Ingreso' : 'Gasto' }}</option> }
-      </select>
+      <app-choice controlId="report-category" label="Categoría" name="category" [(ngModel)]="category" [disabled]="loading()" [options]="choices(categories(), 'Todas', true)" />
       <button type="submit" class="primary" [disabled]="loading()">Consultar reporte</button>
     </form>
   }
@@ -33,32 +22,53 @@
   @if (error()) { <p id="report-error" tabindex="-1" role="alert">{{ error() }}</p><button type="button" (click)="load()" [disabled]="loading()">Reintentar</button> }
   @if (dashboard(); as data) {
     <section class="balance">
-      <div class="balance-title"><h2>Saldo general histórico</h2><button type="button" (click)="hidden.set(!hidden())" [attr.aria-pressed]="!hidden()">{{ hidden() ? 'Mostrar saldo' : 'Ocultar saldo' }}</button></div>
+      <svg class="balance-waves" viewBox="0 0 500 190" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 170C130 200 185 100 300 120S410 45 500 65V190H0Z" fill="var(--fc-wave-back)" opacity=".28"/><path d="M0 190C160 150 170 190 280 145S405 110 500 150V190Z" fill="var(--fc-wave-front)" opacity=".8"/></svg>
+      <div class="balance-content">
+      <div class="balance-title"><h2>Saldo general histórico</h2><button type="button" class="balance-visibility" (click)="hidden.set(!hidden())" [attr.aria-pressed]="!hidden()" [attr.aria-label]="hidden() ? 'Mostrar saldo' : 'Ocultar saldo'"><app-ui-icon name="eye" /></button></div>
       <p class="balance-amount">{{ hidden() ? '••••••' : '$ ' + data.balance.amount }}</p>
-      <p>USD · Todos tus ingresos menos gastos, no solo el mes elegido. Las metas virtuales no lo descuentan.</p>
+      </div><img class="balance-wallet" src="assets/illustrations/wallet.svg" alt="" aria-hidden="true" width="128" height="109">
     </section>
+    <p class="balance-note">USD · Todos tus ingresos menos gastos, no solo el mes elegido. Las metas virtuales no lo descuentan.</p>
+    <div class="dashboard-actions">
+      <button type="button" aria-label="Registrar o consultar movimientos" (click)="navigate.emit('Movimientos')"><span class="feature-icon"><app-ui-icon name="plus" /></span>Registrar</button>
+      <button type="button" (click)="navigate.emit('Metas')"><span class="feature-icon"><app-ui-icon name="goal" /></span>Mis metas</button>
+      <button type="button" (click)="navigate.emit('Reportes')"><span class="feature-icon"><app-ui-icon name="chart" /></span>Reportes</button>
+      <button type="button" aria-label="Pregúntale a Michi" (click)="navigate.emit('Asistente IA')"><span class="feature-icon"><app-mascot [compact]="true" /></span>Pregúntale a Michi</button>
+    </div>
+  }
+  @if (section === 'dashboard') {
+    <details class="period-disclosure"><summary>Periodo del resumen <strong>{{ month }}</strong></summary>
+    <form (ngSubmit)="load()" class="period-form">
+      <label for="dashboard-month">Mes del resumen</label>
+      <input id="dashboard-month" name="month" type="month" [(ngModel)]="month" required [disabled]="loading()">
+      <button type="submit" [disabled]="loading()">Actualizar</button>
+    </form>
+    @if (dashboard(); as data) { <p class="hint">Periodo: {{ data.period.from }} hasta antes de {{ data.period.to }} · {{ data.period.timezone }} · USD</p> }
+    </details>
   }
   @if (dashboard() || summary(); as data) {
-    <p class="hint">Periodo: {{ data.period.from }} hasta antes de {{ data.period.to }} · {{ data.period.timezone }} · USD</p>
+    @if (section === 'summary') { <p class="hint">Periodo: {{ data.period.from }} hasta antes de {{ data.period.to }} · {{ data.period.timezone }} · USD</p> }
     <div class="totals">
-      <section class="card income"><h2>Ingresos</h2><strong>$ {{ data.totals.income }}</strong></section>
-      <section class="card expense"><h2>Gastos</h2><strong>$ {{ data.totals.expense }}</strong></section>
+      <section class="card income"><span class="metric-icon" aria-hidden="true"><app-ui-icon name="income" /></span><h2>Ingresos</h2><strong>$ {{ data.totals.income }}</strong></section>
+      <section class="card expense"><span class="metric-icon" aria-hidden="true"><app-ui-icon name="expense" /></span><h2>Gastos</h2><strong>$ {{ data.totals.expense }}</strong></section>
     </div>
-    <p class="net">Neto del periodo: <strong>$ {{ data.totals.net }}</strong></p>
-    <section class="card">
-      <h2>Distribución de gastos</h2>
+    <section class="card category-summary">
+      <h2>Gastos por categoría</h2>
       @if (data.expense_distribution.length) {
         <div class="distribution">
-          <div class="donut" aria-hidden="true" [style.background]="donut(data.expense_distribution)"></div>
+          <div class="donut" aria-hidden="true" [style.background]="donut(data.expense_distribution)">
+            @if (leading(data.expense_distribution); as leader) { <div class="donut-label"><strong>{{ percentage(leader.percentage) }}%</strong><span>{{ leader.name }}</span></div> }
+          </div>
           <ul class="legend">
             @for (item of data.expense_distribution; track item.category_id; let index = $index) {
-              <li><span aria-hidden="true" class="swatch" [style.background]="colors[index % colors.length]"></span><span>{{ item.name }}<br><strong>$ {{ item.amount }}</strong> · {{ item.percentage }} %</span></li>
+              <li><span aria-hidden="true" class="swatch" [style.background]="colors[index % colors.length]"></span><span>{{ item.name }}<br><strong>$ {{ item.amount }}</strong> · {{ percentage(item.percentage) }} %</span></li>
             }
           </ul>
         </div>
         <p class="hint">Porcentajes redondeados solo para presentación; pueden sumar 99,99 % o 100,01 %.</p>
       } @else { <p>No hay gastos para este periodo y filtros.</p> }
     </section>
+    <p class="net">Neto del periodo: <strong>$ {{ data.totals.net }}</strong></p>
   }
   @if (dashboard(); as data) {
     <section class="card">
@@ -77,25 +87,23 @@
       @if (!data.recent_transactions.length) { <p>Aún no tienes movimientos en este mes. Puedes registrarlos desde Movimientos.</p> }
       <ul class="recent">
         @for (item of data.recent_transactions; track item.id) {
-          <li><div><strong>{{ item.description || item.category_name }}</strong><span>{{ item.category_name }} · {{ date(item.occurred_at) }}</span></div>
+          <li><span class="recent-icon" [class.income]="item.type === 'income'" [class.expense]="item.type === 'expense'" aria-hidden="true"><app-ui-icon [name]="item.type === 'income' ? 'income' : 'expense'" /></span><div><strong>{{ item.description || item.category_name }}</strong><span>{{ item.category_name }} · {{ date(item.occurred_at) }}</span></div>
             <strong [class.income]="item.type === 'income'" [class.expense]="item.type === 'expense'">{{ item.type === 'income' ? '+ ' : '− ' }}$ {{ item.amount }}</strong></li>
         }
       </ul>
     </section>
-    <div class="quick-actions"><button type="button" (click)="navigate.emit('Metas')">Ver mis metas</button><button type="button" (click)="navigate.emit('Reportes')">Consultar reportes</button></div>
   }
   @if (section === 'summary') {
     <section class="card export-panel" aria-labelledby="csv-title">
-      <h2 id="csv-title">Exportar CSV</h2>
-      <p>Se exportará el último reporte consultado, no los cambios de filtros sin consultar. Se descarga de nuevo al pulsar: los movimientos pueden haber cambiado desde la consulta.</p>
-      <p>El archivo contiene información financiera. Tú eliges dónde guardarlo o con qué app compartirlo; ese destino puede conservar su propia copia.</p>
-      @if (!csvAvailable()) { <p class="hint">Disponible desde el APK Android actualizado. No se guarda ni comparte automáticamente desde el navegador.</p> }
+      <h2 id="csv-title">Guardar o compartir reporte</h2>
+      <p>Guarda o comparte el último reporte consultado.</p>
+      <p class="hint">Contiene información financiera. Compártelo solo con personas y aplicaciones de confianza.</p>
+      @if (!csvAvailable()) { <p class="hint">Abre la app en Android para guardar o compartir tu reporte.</p> }
       <div class="quick-actions">
-        <button type="button" (click)="exportCsv('save')" [disabled]="!summary() || loading() || exporting() || !csvAvailable()">Guardar CSV…</button>
-        <button type="button" (click)="exportCsv('share')" [disabled]="!summary() || loading() || exporting() || !csvAvailable()">Compartir CSV…</button>
+        <button type="button" (click)="exportCsv('save')" [disabled]="!summary() || loading() || exporting() || !csvAvailable()">Guardar reporte</button>
+        <button type="button" (click)="exportCsv('share')" [disabled]="!summary() || loading() || exporting() || !csvAvailable()">Compartir reporte</button>
         <button type="button" (click)="clearExports()" [disabled]="exporting() || !csvAvailable()">Retirar copias temporales</button>
       </div>
-      <p class="hint">Máximo 5000 movimientos y 5 MiB. La copia privada temporal tiene limpieza prevista a los 10 minutos, o al volver a abrir la app si el proceso se cerró. Máximo tres copias. No se pueden retirar las copias que ya guardaste o enviaste fuera.</p>
       <p role="status">{{ exportMessage() }}</p>
     </section>
     <button type="button" (click)="navigate.emit('Perfil')">Volver a Perfil</button>

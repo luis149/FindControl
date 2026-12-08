@@ -62,12 +62,14 @@ test('metas móvil:125% se conserva sin truncar porcentaje, historial paginado y
   const invalid = await fixture(async () => json({ data: [goal], page: { next_cursor: '' } }));
   await assert.rejects(invalid.client.goals(), { status: 502 });
 });
-test('preferencias móvil:booleanos estrictos y flagsapagados; cambio notificaciones no otorga consentimientos', async () => {
+test('preferencias móvil:booleanos estrictos y disponibilidad independiente; cambio notificaciones no otorga consentimientos', async () => {
   const expected = { notification_enabled: false, ai_consent: false, receipt_consent: false, ai_available: false, receipt_available: false };
   const calls = [], { client } = await fixture(async (_url, init) => { calls.push(init); return json({ data: { ...expected, secret: 'no-ui' } }); });
   assert.deepEqual(await client.setNotifications(false), expected);
   assert.deepEqual(JSON.parse(calls[0].body), { notification_enabled: false });
-  const invalid = await fixture(async () => json({ data: { ...expected, ai_available: true } }));
+  const available = await fixture(async () => json({ data: { ...expected, ai_available: true } }));
+  assert.deepEqual(await available.client.preferences(), { ...expected, ai_available: true });
+  const invalid = await fixture(async () => json({ data: { ...expected, ai_available: 'true' } }));
   await assert.rejects(invalid.client.preferences(), { status: 502 });
 });
 test('alertas móviles:solo activas/no leídas con preferencia; notificación SO no muta historial', () => {
@@ -87,7 +89,7 @@ test('UI planificación:labels, limpiar RAM, confirmaciones, totales parciales y
   const source = readFileSync(new URL('../src/app/features/planning.component.ts', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../src/app/features/planning.component.html', import.meta.url), 'utf8');
   for (const id of ['budget-month', 'budget-category', 'budget-limit', 'goal-name', 'goal-target', 'goal-date', 'entry-type', 'entry-amount', 'entry-date']) {
-    assert.ok(html.includes(`for="${id}"`) && html.includes(`id="${id}"`));
+    assert.ok(html.includes(`for="${id}"`) && (html.includes(`id="${id}"`) || html.includes(`controlId="${id}"`)));
   }
   assert.match(source, /fincontrol:background/); assert.match(source, /this.ledger.writes.redact\(\)/);
   assert.match(source, /window.confirm/); assert.match(html, /total aún es parcial/);

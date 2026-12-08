@@ -1,0 +1,10 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:9.4.1' }
+}
+apply from: '../../android/variables.gradle'
+allprojects {
+    repositories { google(); mavenCentral() }
+    // Ni siquiera escribir salidas de build en el módulo Capacitor compartido.
+    layout.buildDirectory = new File(rootProject.projectDir, "../../.tools/native-ocr-trial/build/${project.name}")
+}

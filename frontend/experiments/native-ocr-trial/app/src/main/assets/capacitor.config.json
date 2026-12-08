@@ -1,0 +1,7 @@
+{
+  "appId": "ec.fincontrol.ocrtrial",
+  "appName": "FinControl — Ensayo OCR",
+  "webDir": "public",
+  "server": { "androidScheme": "https" },
+  "loggingBehavior": "none"
+}

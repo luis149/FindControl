@@ -1,16 +1,21 @@
 import { Component, ElementRef, HostListener, inject, output, signal, viewChild, type OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ChoiceComponent } from '../shared/choice.component';
+import { namedChoices } from '../core/choice';
 import { ReceiptReviewScreen, type ReceiptReviewFields } from '../core/receipt-review-screen';
 import { ReceiptPreviewComponent } from './receipt-preview.component';
+import { ReceiptExtractionComponent } from './receipt-extraction.component';
 
 @Component({
   selector: 'app-receipt-review',
-  imports: [FormsModule, ReceiptPreviewComponent],
+  imports: [FormsModule, ChoiceComponent, ReceiptPreviewComponent, ReceiptExtractionComponent],
   templateUrl: './receipt-review.component.html',
   styleUrl: './receipt-review.component.css',
 })
 export class ReceiptReviewComponent implements OnDestroy {
+  readonly choices = namedChoices;
   readonly navigate = output<string>();
+  readonly normalizedImage = signal<Blob | undefined>(undefined);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly revision = signal(0);
   private readonly photo = viewChild(ReceiptPreviewComponent);

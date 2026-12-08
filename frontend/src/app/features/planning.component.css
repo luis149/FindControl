@@ -1,24 +1,26 @@
 :host { display: block; }
-.planning { display: grid; gap: 16px; }
+.planning { display: grid; gap: 20px; }
 .actions, .item-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
 .actions h2, .item-heading h3 { margin: 0; }
 .item { padding: 20px; }
 .item h3 { overflow-wrap: anywhere; }
 .item-heading h3 { flex: 1; }
-.summary { border-color: #bbf7d0; }
-.summary strong { color: #064e3b; font-size: 28px; overflow-wrap: anywhere; }
+.summary { border-color: var(--fc-accent); }
+.summary strong { color: var(--fc-accent); font-family: var(--fc-font-display); font-variant-numeric: tabular-nums; font-size: 32px; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .summary h2 { font-size: 16px; }
-progress { width: 100%; height: 14px; accent-color: #166534; }
+progress { width: 100%; height: 10px; accent-color: var(--fc-accent); border-radius: 8px; border: 0; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--fc-surface-raised); border-radius: 8px; }
+progress::-webkit-progress-value { background: var(--fc-primary-gradient); border-radius: 8px; }
+progress::-moz-progress-bar { background: var(--fc-primary-gradient); border-radius: 8px; }
 .month-picker { display: grid; gap: 8px; }
 .month-picker label { margin: 0; }
-select { width: 100%; min-height: 48px; padding: 12px; border: 1px solid #64748b; border-radius: 10px; font: inherit; background: white; color: #0f172a; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .editor { display: grid; gap: 8px; }
 .editor h2 { margin: 0; }
 .editor button { margin-top: 16px; }
-.error, .warning { padding: 16px; border: 2px solid #b91c1c; background: #fef2f2; border-radius: 12px; color: #7f1d1d; }
-.warning { border-color: #92400e; background: #fffbeb; color: #78350f; }
+.error, .warning { padding: 16px; border: 2px solid var(--fc-expense); background: var(--fc-error-surface); border-radius: 12px; color: var(--fc-expense); }
+.warning { border-color: var(--fc-warning); background: var(--fc-warning-surface); color: var(--fc-warning); }
 .warning button { margin: 4px; }
-.exceeded { color: #b91c1c; font-weight: 650; }
-.history-row { border-bottom: 1px solid #e2e8f0; padding: 12px 0; overflow-wrap: anywhere; }
+.exceeded { color: var(--fc-expense); font-weight: 650; }
+.history-row { border-bottom: 1px solid var(--fc-border); padding: 12px 0; overflow-wrap: anywhere; }
 @media (min-width: 540px) { .month-picker { grid-template-columns: 1fr auto; align-items: end; } .month-picker label { grid-column: 1 / -1; } }

@@ -33,10 +33,8 @@
         <label for="filter-from">Desde (incluido)</label><input id="filter-from" name="from" type="date" [(ngModel)]="from">
         <label for="filter-to">Hasta (excluido)</label><input id="filter-to" name="to" type="date" [(ngModel)]="to">
         <label for="filter-category">Categoría</label>
-        <select id="filter-category" name="categoryFilter" [(ngModel)]="categoryFilter">
-          <option value="">Todas las categorías</option>
-          @for (category of categories(); track category.id) { <option [value]="category.id">{{ category.name }} · {{ category.type === 'income' ? 'Ingreso' : 'Gasto' }}</option> }
-        </select>
+        <app-choice controlId="filter-category" label="Categoría" name="categoryFilter" [(ngModel)]="categoryFilter"
+          [options]="choices(categories(), 'Todas las categorías', true)" />
         <p class="hint">Fechas según {{ zone }}. Para un mes completo, termina en el primer día del mes siguiente.</p>
         <button type="submit" [disabled]="loading() || saving()">Aplicar filtros</button>
       </form>
@@ -59,15 +57,13 @@
     <div class="actions"><button type="button" (click)="load()" [disabled]="loading() || saving()">Actualizar</button></div>
     <button class="add-movement" type="button" aria-label="Crear movimiento" (click)="openMovement()" [disabled]="loading() || saving() || uncertain()">+</button>
   } @else if (mode === 'movement') {
-    <form class="card" (ngSubmit)="saveMovement()">
-      <h2 tabindex="-1">{{ editing ? 'Editar movimiento' : 'Nuevo movimiento' }}</h2>
+    <form class="card movement-editor" (ngSubmit)="saveMovement()">
+      <div class="editor-kicker"><span class="feature-icon" aria-hidden="true">＋</span><div><p class="eyebrow">TU DINERO, ORGANIZADO</p><h2 tabindex="-1">{{ editing ? 'Editar movimiento' : 'Nuevo movimiento' }}</h2></div></div>
       <p id="movement-required" class="hint">Tipo, monto, categoría y fecha son obligatorios. Descripción opcional.</p>
       <fieldset [disabled]="saving() || loading() || uncertain()">
-        <label for="movement-type">Tipo</label><select id="movement-type" name="type" [(ngModel)]="form.type" (ngModelChange)="changeType()"><option value="expense">Gasto</option><option value="income">Ingreso</option></select>
-        <label for="movement-amount">Monto en USD</label><input id="movement-amount" name="amount" inputmode="decimal" [(ngModel)]="form.amount" maxlength="15" required placeholder="0.00" autocomplete="off" [attr.aria-describedby]="error() ? 'movement-required ledger-error' : 'movement-required'">
-        <label for="movement-category">Categoría</label><select id="movement-category" name="category" [(ngModel)]="form.category_id" required><option value="">Selecciona una categoría</option>
-          @for (category of movementCategories(); track category.id) { <option [value]="category.id">{{ category.name }}{{ category.active ? '' : ' (inactiva)' }}</option> }
-        </select>
+        <label for="movement-type">Tipo</label><app-choice controlId="movement-type" label="Tipo de movimiento" name="type" [(ngModel)]="form.type" (ngModelChange)="changeType()" [options]="[{value:'expense',label:'Gasto'},{value:'income',label:'Ingreso'}]" />
+        <label for="movement-amount">Monto en USD</label><input class="amount-input" id="movement-amount" name="amount" inputmode="decimal" [(ngModel)]="form.amount" maxlength="15" required placeholder="0.00" autocomplete="off" [attr.aria-describedby]="error() ? 'movement-required ledger-error' : 'movement-required'">
+        <label for="movement-category">Categoría</label><app-choice controlId="movement-category" label="Categoría" name="category" [(ngModel)]="form.category_id" required [options]="choices(movementCategories(), 'Selecciona una categoría')" />
         <label for="movement-date">Fecha y hora · {{ zone }}</label><input id="movement-date" name="occurred" type="datetime-local" [(ngModel)]="form.local" required>
         <p class="hint">Puedes registrar operaciones anteriores. Si no cambias la fecha al editar, se conserva el instante original completo.</p>
         <label for="movement-description">Descripción (opcional)</label><textarea id="movement-description" name="description" [(ngModel)]="form.description" maxlength="1000" rows="3"></textarea>
@@ -93,7 +89,7 @@
       <fieldset [disabled]="saving() || loading() || uncertain()">
         <label for="category-name">Nombre</label><input id="category-name" name="categoryName" [(ngModel)]="categoryForm.name" maxlength="80" required>
         @if (!editingCategory) {
-          <label for="category-type">Tipo</label><select id="category-type" name="categoryType" [(ngModel)]="categoryForm.type"><option value="expense">Gasto</option><option value="income">Ingreso</option></select>
+          <label for="category-type">Tipo</label><app-choice controlId="category-type" label="Tipo de categoría" name="categoryType" [(ngModel)]="categoryForm.type" [options]="[{value:'expense',label:'Gasto'},{value:'income',label:'Ingreso'}]" />
         } @else {
           <label for="category-active" class="checkbox-label"><input id="category-active" name="active" type="checkbox" [(ngModel)]="categoryForm.active"> Categoría activa</label>
         }
@@ -101,9 +97,7 @@
         @if (editingCategory) {
           <button class="danger" type="button" (click)="deleteCategory()">Eliminar si no tiene uso</button>
           <h3>Reasignar y eliminar</h3><p class="hint">Reasigna movimientos y presupuestos a otra categoría propia del mismo tipo. Los presupuestos del mismo mes no se fusionan.</p>
-          <label for="category-replacement">Categoría de destino</label><select id="category-replacement" name="replacement" [(ngModel)]="categoryForm.replacement"><option value="">Selecciona el destino</option>
-            @for (category of replacements(); track category.id) { <option [value]="category.id">{{ category.name }}</option> }
-          </select>
+          <label for="category-replacement">Categoría de destino</label><app-choice controlId="category-replacement" label="Categoría de destino" name="replacement" [(ngModel)]="categoryForm.replacement" [options]="choices(replacements(), 'Selecciona el destino')" />
           <button type="button" (click)="reassignCategory()" [disabled]="!categoryForm.replacement">Confirmar reasignación</button>
         }
       </fieldset>

@@ -10,14 +10,18 @@ import { PlanningService } from '../core/planning.service';
 import { money, wallTime, zonedInstant, type Category, type LedgerWrite } from '../core/ledger';
 import { budgetMoney, civilDate, goalName, monthValue, progress, total, type Budget, type Goal, type GoalEntry } from '../core/planning';
 import { CategoryIconComponent } from '../shared/category-icon.component';
+import { UiIconComponent } from '../shared/ui-icon.component';
+import { ChoiceComponent } from '../shared/choice.component';
+import { namedChoices } from '../core/choice';
 
 @Component({
   selector: 'app-planning',
-  imports: [FormsModule, CategoryIconComponent],
+  imports: [FormsModule, CategoryIconComponent, UiIconComponent, ChoiceComponent],
   templateUrl: './planning.component.html',
   styleUrl: './planning.component.css',
 })
 export class PlanningComponent implements OnInit, OnDestroy {
+  readonly choices = namedChoices;
   @Input({ required: true }) section: 'budgets' | 'goals' = 'budgets';
   private readonly auth = inject(AuthService);
   private readonly ledger = inject(LedgerService);
@@ -102,6 +106,7 @@ export class PlanningComponent implements OnInit, OnDestroy {
     this.notice.set('Pulsa Consultar mes para cargar el periodo seleccionado.');
   }
   categoryLabel(id: string | null): string { return id === null ? 'Presupuesto general' : this.categories().find(row => row.id === id)?.name ?? 'Categoría'; }
+  globalCategory(id: string): boolean { return this.categories().find(row => row.id === id)?.is_global === true; }
   budgetCategories(): Category[] { return this.categories().filter(row => row.type === 'expense' && row.active); }
   virtualTotal(): string { return total(this.goals().filter(row => row.status === 'active').map(row => row.accumulated)); }
   private canEdit(): boolean { return !this.loading() && !this.saving() && !this.ledger.writes.busy && !this.uncertain(); }

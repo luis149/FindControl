@@ -3,8 +3,8 @@ import { receiptImageSize } from './receipt-preview.js';
 
 const cameraMessages = {
   RECEIPT_CAMERA_EMPTY: 'La cámara no entregó una foto en el archivo temporal. Vuelve a tomarla o elige una imagen local.',
-  RECEIPT_CAMERA_TOO_LARGE: 'La foto supera 5 MiB. Reduce la calidad en la cámara o elige una imagen más pequeña.',
-  RECEIPT_CAMERA_DIMENSIONS: 'La foto supera 12 megapíxeles o 6000 px por lado. Reduce la resolución de la cámara.',
+  RECEIPT_CAMERA_TOO_LARGE: 'La foto supera el límite seguro de captura (48 MiB) o no pudo reducirse a 5 MiB. Elige otra imagen local.',
+  RECEIPT_CAMERA_DIMENSIONS: 'La foto supera el límite seguro de captura: 200 megapíxeles o 24000 px por lado. Elige otra imagen local.',
   RECEIPT_CAMERA_FORMAT: 'La cámara no devolvió un JPEG. Selecciona formato JPEG en la cámara o elige una imagen local.',
   RECEIPT_CAMERA_INVALID_IMAGE: 'La foto entregada está incompleta o no es un JPEG compatible. Vuelve a tomarla.',
   RECEIPT_CAMERA_READ_FAILED: 'No se pudo leer el archivo temporal devuelto por la cámara. Vuelve a intentarlo o elige una imagen local.',

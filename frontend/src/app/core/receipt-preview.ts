@@ -3,6 +3,7 @@ import { MAX_RECEIPT_BYTES } from './receipt-review.js';
 export const MAX_RECEIPT_PIXELS = 12_000_000;
 export const MAX_RECEIPT_SIDE = 6000;
 export const RECEIPT_PICKER_MS = 60_000;
+export const RECEIPT_SELECTION_MS = 60_000;
 export const RECEIPT_PREVIEW_MS = 15_000;
 export interface ImageSize { readonly width: number; readonly height: number }
 export function receiptImageSize(bytes: Uint8Array, mime: string): ImageSize {
@@ -38,7 +39,7 @@ export function receiptPixelSize(width: number, height: number): ImageSize {
     || width > MAX_RECEIPT_SIDE || height > MAX_RECEIPT_SIDE || width * height > MAX_RECEIPT_PIXELS) throw Error('INVALID_IMAGE');
   return Object.freeze({ width, height });
 }
-export interface ReceiptPreviewImage extends ImageSize { readonly url: string; readonly bytes: number }
+export interface ReceiptPreviewImage extends ImageSize { readonly url: string; readonly bytes: number; readonly blob?: Blob }
 export interface ReceiptPreviewPort {
   decode(file: Blob, signal: AbortSignal): Promise<ReceiptPreviewImage>;
   release(image: ReceiptPreviewImage): void;
@@ -51,6 +52,7 @@ export class ReceiptPreview {
   notice = '';
   image?: Readonly<ReceiptPreviewImage>;
   private file?: Blob;
+  private selectionSource?: 'file' | 'camera';
   private generation = 0;
   private timer?: ReturnType<typeof setTimeout>;
   private controller?: AbortController;
@@ -70,15 +72,28 @@ export class ReceiptPreview {
     this.notify(); return true;
   }
   selected(file?: Blob, source: 'file' | 'camera' = 'file'): void {
-    if (this.disposed || this.stage !== 'choosing') return;
+    if (this.disposed || this.stage !== 'choosing' || this.file) return;
     if (!file) { this.clear('Selección cancelada. No se cargó ninguna imagen.'); return; }
     if (!['image/jpeg', 'image/png'].includes(file.type) || file.size <= 0 || file.size > MAX_RECEIPT_BYTES) {
       this.reset(); this.stage = 'error'; this.error = 'Elige un JPEG o PNG de hasta 5 MiB. No se cargó la imagen.'; this.notify(); return;
     }
     // El selector es una actividad externa. Al regresar se exige otra acción y
     // consentimiento antes de leer bytes; nunca decodificar automáticamente.
-    this.file = file; this.stage = 'selected'; this.consent = false;
-    this.notice = source === 'camera'
+    if (this.timer !== undefined) clearTimeout(this.timer);
+    this.file = file; this.selectionSource = source; this.consent = false;
+    this.timer = setTimeout(() => this.clear('La imagen seleccionada expiró. Vuelve a elegirla o tomarla.'), RECEIPT_SELECTION_MS);
+    // El callback nativo puede adelantarse a la revalidación de sesión y a
+    // otros eventos pause/visibilitychange del MISMO retorno. No presentarlo
+    // como selección revisable hasta el foreground validado, ni leer bytes.
+    if (!this.visible) {
+      this.notice = 'Imagen recibida. Esperando volver a la aplicación y comprobar la sesión…';
+      this.notify(); return;
+    }
+    this.acceptSelection();
+  }
+  private acceptSelection(): void {
+    this.stage = 'selected'; this.consent = false;
+    this.notice = this.selectionSource === 'camera'
       ? 'Foto recibida, copia temporal nativa retirada. Confirma y pulsa Previsualizar; todavía no hay OCR.'
       : 'Imagen elegida, todavía sin leer. Confirma y pulsa Previsualizar.';
     this.notify();
@@ -137,7 +152,14 @@ export class ReceiptPreview {
     if (this.stage === 'choosing') { this.consent = false; this.notify(); return; }
     this.clear('Al salir se retiró la imagen. No se recarga automáticamente.');
   }
-  foreground(): void { if (!this.disposed) { this.visible = true; this.notify(); } }
+  foreground(): void {
+    if (this.disposed) return;
+    this.visible = true;
+    if (this.stage === 'choosing' && this.file) this.acceptSelection();
+    else this.notify();
+  }
+  /** Solo píxeles normalizados tras render visible, nunca archivo original/EXIF. */
+  normalizedImage(): Blob | undefined { return this.visible && this.stage === 'ready' ? this.image?.blob : undefined; }
   clear(notice = 'Imagen descartada. No se envió ni guardó ningún gasto.'): void {
     if (this.disposed) return;
     this.reset(); this.notice = notice; this.notify();
@@ -148,7 +170,7 @@ export class ReceiptPreview {
     if (this.timer !== undefined) clearTimeout(this.timer);
     this.timer = undefined;
     if (this.image) this.port.release(this.image);
-    this.image = undefined; this.file = undefined; this.consent = false;
+    this.image = undefined; this.file = undefined; this.selectionSource = undefined; this.consent = false;
     this.error = ''; this.notice = ''; this.stage = 'idle';
   }
 }

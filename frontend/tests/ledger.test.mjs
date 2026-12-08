@@ -153,7 +153,7 @@ test('estructura móvil: CRUD categorías/movimientos, reassign, filtros, limpie
   const text = readFileSync(new URL('../src/app/features/movements.component.ts', import.meta.url), 'utf8');
   const template = readFileSync(new URL('../src/app/features/movements.component.html', import.meta.url), 'utf8');
   for (const field of ['movement-type', 'movement-amount', 'movement-category', 'movement-date', 'movement-description', 'category-name']) {
-    assert.ok(template.includes(`for="${field}"`) && template.includes(`id="${field}"`));
+    assert.ok(template.includes(`for="${field}"`) && (template.includes(`id="${field}"`) || template.includes(`controlId="${field}"`)));
   }
   assert.match(text, /fincontrol:background/); assert.match(text, /this\.ledger\.writes\.redact\(\)/);
   assert.match(template, /Hasta \(excluido\)/);

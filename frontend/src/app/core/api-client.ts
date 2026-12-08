@@ -6,9 +6,10 @@ export type ApiPath = '/auth/login' | '/auth/register' | '/auth/refresh' | '/aut
   | '/auth/password-reset/request' | '/auth/password-reset/confirm' | '/me'
   | '/categories' | `/categories/${string}` | '/transactions' | `/transactions/${string}`
   | '/budgets' | `/budgets/${string}` | '/goals' | `/goals/${string}`
-  | '/notifications' | `/notifications/${string}` | '/me/preferences' | '/dashboard' | '/reports/summary' | '/reports/transactions.csv';
+  | '/notifications' | `/notifications/${string}` | '/me/preferences' | '/dashboard' | '/reports/summary' | '/reports/transactions.csv'
+  | '/receipts/ocr' | '/receipts/extract' | '/assistant/status' | '/assistant/analyze';
 export type ApiMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
-export interface ApiOptions { query?: Record<string, string>; key?: string }
+export interface ApiOptions { query?: Record<string, string>; key?: string; signal?: AbortSignal }
 export class ApiClient {
   readonly origin: string;
   constructor(origin: string, private readonly transport: typeof fetch = fetch) {
@@ -28,7 +29,13 @@ export class ApiClient {
       || new RegExp(`^/goals/${uuid}/entries$`).test(path) || path === '/me/preferences';
     const csv = path === '/reports/transactions.csv';
     const reporting = path === '/dashboard' || path === '/reports/summary' || csv;
-    if (!allowed.includes(path) && !financial && !planning && !reporting) throw new Error('INVALID_API_PATH');
+    const receipt = path === '/receipts/ocr' || path === '/receipts/extract';
+    const assistant = path === '/assistant/status' || path === '/assistant/analyze';
+    if (!allowed.includes(path) && !financial && !planning && !reporting && !receipt && !assistant) throw new Error('INVALID_API_PATH');
+    if (assistant && (options.key !== undefined || path === '/assistant/status' && (method !== 'GET' || body !== undefined)
+      || path === '/assistant/analyze' && (method !== 'POST' || body === undefined))) throw new Error('INVALID_API_METHOD');
+    if (receipt && (options.key !== undefined || path === '/receipts/ocr' && (method !== 'GET' || body !== undefined)
+      || path === '/receipts/extract' && (method !== 'POST' || body === undefined))) throw new Error('INVALID_API_METHOD');
     if (reporting && (method !== 'GET' || body !== undefined || options.key !== undefined)) throw new Error('INVALID_API_METHOD');
     if (planning) {
       const methods = path === '/me/preferences' || new RegExp(`^/notifications/${uuid}$`).test(path) ? ['GET', 'PATCH']
@@ -53,6 +60,15 @@ export class ApiClient {
     if (body) headers['Content-Type'] = 'application/json';
     if (access) headers['Authorization'] = `Bearer ${access}`;
     if (options.key) headers['Idempotency-Key'] = options.key;
+    const timeout = AbortSignal.timeout(receipt ? 30000 : 15000);
+    const cancellation = options.signal ? new AbortController() : undefined;
+    const abort = () => cancellation?.abort();
+    if (cancellation) {
+      timeout.addEventListener('abort', abort, { once: true });
+      options.signal?.addEventListener('abort', abort, { once: true });
+      if (options.signal?.aborted) abort();
+    }
+    try {
     let response: Response;
     try {
       // No invocar fetch como método de ApiClient: WebView puede rechazar el
@@ -61,7 +77,7 @@ export class ApiClient {
       response = await transport(`${this.origin}/v1${path}${query.size ? `?${query}` : ''}`, {
         method, headers, ...(body ? { body: JSON.stringify(body) } : {}),
         credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer',
-        signal: AbortSignal.timeout(15000),
+        signal: cancellation?.signal ?? timeout,
       });
     } catch { throw new ApiFailure(0); }
     if (!response.ok) throw new ApiFailure(response.status);
@@ -69,6 +85,9 @@ export class ApiClient {
     if (response.status === 204) return undefined;
     try { return await response.json() as unknown; }
     catch { throw new ApiFailure(502); }
+    } finally {
+      timeout.removeEventListener('abort', abort); options.signal?.removeEventListener('abort', abort);
+    }
   }
 }
 export function record(value: unknown): value is Record<string, unknown> {

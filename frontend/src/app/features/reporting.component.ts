@@ -1,5 +1,9 @@
 import { Component, ElementRef, HostListener, Input, inject, output, signal, type OnInit, type OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { UiIconComponent } from '../shared/ui-icon.component';
+import { MascotComponent } from '../shared/mascot.component';
+import { ChoiceComponent } from '../shared/choice.component';
+import { namedChoices } from '../core/choice';
 import { Router } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { ApiFailure } from '../core/api-client';
@@ -8,15 +12,16 @@ import { ReportsService } from '../core/reports.service';
 import { csvDestination } from '../core/native-csv-export';
 import { CsvExportCancelled, CsvExportFlow, CsvOutputFailure } from '../core/csv-export';
 import { wallTime, type Category, type MovementType } from '../core/ledger';
-import { chartWidth, donutBackground, monthRange, reportCents, sliceColors, type Dashboard, type ReportSummary, type ReportFilter } from '../core/reports';
+import { chartWidth, donutBackground, greetingDate, leadingSlice, monthRange, percentageLabel, reportCents, sliceColors, type Dashboard, type ReportSummary, type ReportFilter } from '../core/reports';
 
 @Component({
   selector: 'app-reporting',
-  imports: [FormsModule],
+  imports: [FormsModule, UiIconComponent, ChoiceComponent, MascotComponent],
   templateUrl: './reporting.component.html',
   styleUrl: './reporting.component.css',
 })
 export class ReportingComponent implements OnInit, OnDestroy {
+  readonly choices = namedChoices;
   @Input() section: 'dashboard' | 'summary' = 'dashboard';
   readonly navigate = output<string>();
   private readonly auth = inject(AuthService);
@@ -35,6 +40,9 @@ export class ReportingComponent implements OnInit, OnDestroy {
   readonly error = signal('');
   readonly hidden = signal(true);
   readonly name = signal('');
+  readonly today = signal('');
+  readonly leading = leadingSlice;
+  readonly percentage = percentageLabel;
   readonly exporting = signal(false);
   readonly exportMessage = signal('');
   readonly csvAvailable = () => csvDestination.available();
@@ -54,7 +62,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
     this.generation++;
     this.csvFlow.redact(); this.appliedFilter = undefined;
     this.dashboard.set(undefined); this.summary.set(undefined); this.categories.set([]);
-    this.name.set(''); this.hidden.set(true); this.error.set(''); this.loading.set(false);
+    this.name.set(''); this.today.set(''); this.hidden.set(true); this.error.set(''); this.loading.set(false);
     this.month = ''; this.from = ''; this.to = ''; this.type = ''; this.category = '';
     this.zone = 'America/Guayaquil';
     // Aviso genérico de la última exportación: no contiene cifras, rutas ni CSV.
@@ -71,6 +79,7 @@ export class ReportingComponent implements OnInit, OnDestroy {
       const profile = await this.auth.session.profile();
       if (!current()) return;
       this.zone = profile.timezone; this.name.set(profile.name);
+      this.today.set(greetingDate(new Date().toISOString(), profile.timezone));
       if (!this.month) this.month = wallTime(new Date().toISOString(), profile.timezone).slice(0, 7);
       const range = monthRange(this.month);
       if (!this.from) this.from = range.from;
@@ -107,15 +116,15 @@ export class ReportingComponent implements OnInit, OnDestroy {
   async exportCsv(mode: 'save' | 'share'): Promise<void> {
     if (this.loading() || this.exporting() || !this.appliedFilter || this.destroyed) return;
     const version = this.auth.session.version;
-    this.exporting.set(true); this.exportMessage.set('Preparando CSV del último reporte consultado…');
+    this.exporting.set(true); this.exportMessage.set('Preparando tu reporte…');
     try {
       const result = await this.csvFlow.export(mode, this.appliedFilter);
       if (this.destroyed || version !== this.auth.session.version) return;
       this.exportMessage.set(result.status === 'chooser_opened'
         ? 'Se abrió el selector de Android. Esto no confirma que el archivo se haya enviado.'
         : result.status === 'saved' ? result.temporary_cleanup
-          ? 'CSV escrito en el destino elegido. Esa copia queda bajo tu control.'
-          : 'CSV escrito, pero no se confirmó la retirada de su copia temporal. Usa Retirar copias temporales.'
+          ? 'Reporte guardado en el destino elegido. Esa copia queda bajo tu control.'
+          : 'Reporte guardado, pero no se confirmó la retirada de su copia temporal. Usa Retirar copias temporales.'
         : result.temporary_cleanup ? 'Exportación cancelada; no se confirmó ningún guardado.'
           : 'Exportación cancelada. No se confirmó la retirada de su copia temporal.');
     } catch (error) {
@@ -128,8 +137,8 @@ export class ReportingComponent implements OnInit, OnDestroy {
         : error instanceof CsvOutputFailure && error.reason === 'write_failed'
           ? 'No se pudo completar el guardado. Revisa si quedó un archivo incompleto en el destino antes de reintentar.'
           : error instanceof ApiFailure && [413, 422].includes(error.status)
-            ? 'No se pudo exportar. Revisa o reduce el periodo y los filtros; máximo 5000 movimientos y 5 MiB.'
-            : 'No se pudo exportar el CSV. Comprueba la conexión y las copias temporales antes de reintentar.');
+            ? 'El reporte es demasiado grande. Elige un periodo más corto o aplica más filtros.'
+            : 'No se pudo preparar el reporte. Comprueba la conexión y las copias temporales antes de reintentar.');
     } finally { if (!this.destroyed) this.exporting.set(false); }
   }
   async clearExports(): Promise<void> {

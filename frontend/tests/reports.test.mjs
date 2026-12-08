@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ApiClient } from '../dist/tests/api-client.js';
 import { MemorySession } from '../dist/tests/session.js';
-import { ReportsClient, reportCents, monthRange, chartWidth, donutBackground } from '../dist/tests/reports.js';
+import { ReportsClient, reportCents, monthRange, chartWidth, donutBackground, leadingSlice, greetingDate, percentageLabel } from '../dist/tests/reports.js';
 
 // Transporte y respuestas DOBLES explícitos. No navegador/Android/BD reales.
 const id = '11111111-1111-4111-8111-111111111111', now = Date.parse('2026-12-01T09:00:00Z');
@@ -83,7 +83,7 @@ test('dashboard0001 y resumen vacío conservan ceros, sin división por cero', a
     totals: zero, expense_distribution: [], trend: [{ month: '0001-01', ...zero }], recent_transactions: [] };
   const { client } = await fixture(async () => json({ data }));
   assert.deepEqual((await client.dashboard('0001-01')).expense_distribution, []);
-  assert.equal(chartWidth('0.00', '0.00'), 0); assert.equal(donutBackground([]), '#e2e8f0');
+  assert.equal(chartWidth('0.00', '0.00'), 0); assert.equal(donutBackground([]), 'var(--fc-border)');
 });
 test('resumen cliente conserva filtros y periodo completos; rechaza respuesta de otra consulta', async () => {
   const input = { from: period.from, to: period.to, type: 'expense', category_id: id };
@@ -102,7 +102,20 @@ test('gráficos solo convierten proporciones acotadas; nombres no se insertan en
   assert.equal(chartWidth('999999999999999999.99', '999999999999999999.99'), 100);
   assert.equal(chartWidth('1.00', '4.00'), 25); assert.equal(chartWidth('5.00', '4.00'), 100);
   const css = donutBackground([{ ...slice, name: 'url(https://untrusted.test)' }]);
-  assert.equal(css, 'conic-gradient(#166534 0% 100%)'); assert.equal(css.includes('untrusted'), false);
+  assert.equal(css, 'conic-gradient(#9b59ff 0% 100%)'); assert.equal(css.includes('untrusted'), false);
+});
+test('presentación: categoría líder exacta y fecha de saludo según zona sin mutar los datos', () => {
+  assert.equal(leadingSlice([]), undefined);
+  const rows = [{ ...slice, amount: '9007199254740993.01' }, { ...slice, amount: '9007199254740993.00' }];
+  const before = JSON.stringify(rows);
+  assert.equal(leadingSlice(rows), rows[0]);
+  assert.equal(leadingSlice([rows[0], { ...rows[0] }]), rows[0]);
+  assert.equal(JSON.stringify(rows), before);
+  assert.equal(greetingDate('2026-12-08T01:00:00Z', 'America/Guayaquil'), 'Hoy, 7 de diciembre');
+  assert.equal(greetingDate('2026-12-08T01:00:00Z', 'UTC'), 'Hoy, 8 de diciembre');
+  assert.equal(percentageLabel('43.00'), '43');
+  assert.equal(percentageLabel('43.10'), '43.1');
+  assert.equal(percentageLabel('43.01'), '43.01');
 });
 test('respuesta tardía de reportes no reaparece después de cerrar sesión', async () => {
   let release;
@@ -123,7 +136,7 @@ test('UI reportes: estados, limpieza RAM, saldo ocultable y navegación sin pers
   assert.match(html, /role="alert"/); assert.match(html, /role="status"/);
   assert.match(html, /Saldo general histórico/); assert.match(html, /Últimos movimientos del mes/);
   assert.match(html, /Hasta \(excluido\)/); assert.match(html, /aria-hidden="true"/);
-  assert.match(html, /Guardar CSV…/); assert.match(html, /Compartir CSV…/);
+  assert.match(html, /Guardar reporte/); assert.match(html, /Compartir reporte/);
   assert.match(html, /último reporte consultado/);
   assert.match(shell, /app-reporting section="dashboard"/); assert.match(shell, /app-reporting section="summary"/);
   assert.doesNotMatch(component + html, /localStorage|sessionStorage|innerHTML|https:\/\/synthetic|485\.50/);

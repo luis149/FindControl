@@ -73,4 +73,20 @@ public class ReceiptCameraFilesTest {
         File foreign = new File(file.getParentFile(), "do-not-delete.txt"); Files.writeString(foreign.toPath(), "synthetic");
         try { files.files(); fail("FOREIGN_ACCEPTED"); } catch (java.io.IOException expected) { assertTrue(foreign.exists()); }
     }
+    @Test public void sourceAllowsLargeJpegForSamplingButNeverLoadsItAsBridgePayload() throws Exception {
+        ReceiptCameraFiles files = new ReceiptCameraFiles(temporary.newFolder("large-source"));
+        File file = files.create();
+        try (RandomAccessFile output = new RandomAccessFile(file, "rw")) {
+            output.write(jpeg(12000,9000)); output.setLength(ReceiptCameraFiles.MAX_BYTES + 1L);
+        }
+        try (java.io.FileInputStream source = files.openSource(file)) {
+            assertEquals(255, source.read()); assertEquals(216, source.read());
+        }
+        try { files.read(file); fail("LARGE_SOURCE_SENT_RAW"); }
+        catch (ReceiptCameraFiles.Failure expected) { assertEquals(ReceiptCameraFiles.Reason.TOO_LARGE, expected.reason); }
+        try (RandomAccessFile output = new RandomAccessFile(file, "rw")) { output.setLength(ReceiptCameraFiles.MAX_SOURCE_BYTES + 1); }
+        try { files.openSource(file); fail("SOURCE_LIMIT_IGNORED"); }
+        catch (ReceiptCameraFiles.Failure expected) { assertEquals(ReceiptCameraFiles.Reason.TOO_LARGE, expected.reason); }
+        files.remove(file); assertFalse(file.exists());
+    }
 }

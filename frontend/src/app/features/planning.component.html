@@ -25,7 +25,7 @@
       <div class="actions"><h2>Mis presupuestos</h2><button class="create-planning" type="button" (click)="openBudget()" [disabled]="loading() || saving() || uncertain()">＋ Crear presupuesto</button></div>
       @for (row of budgets(); track row.id) {
         <article class="card item">
-          <div class="item-heading">@if (row.category_id) { <app-category-icon [name]="categoryLabel(row.category_id)" /> }
+          <div class="item-heading">@if (row.category_id) { <app-category-icon [name]="categoryLabel(row.category_id)" [global]="globalCategory(row.category_id)" /> }
             <h3>{{ categoryLabel(row.category_id) }}</h3></div>
           <p>USD {{ row.spent }} de USD {{ row.amount }}</p>
           @if (row.amount === '0.00') { <p>Sin gasto permitido · {{ row.status === 'exceeded' ? 'Límite excedido' : 'Sin gastos' }}</p> }
@@ -41,7 +41,7 @@
       </section>
       <div class="actions"><h2>Mis metas</h2><button class="create-planning" type="button" (click)="openGoal()" [disabled]="loading() || saving() || uncertain()">＋ Crear meta</button></div>
       @for (row of goals(); track row.id) {
-        <article class="card item"><h3>⚑ {{ row.name }}</h3><p>{{ row.status === 'archived' ? 'Archivada' : 'Activa' }} · Fecha objetivo: {{ row.target_date }}</p>
+        <article class="card item"><div class="item-heading"><span class="feature-icon" aria-hidden="true"><app-ui-icon name="goal" /></span><h3>{{ row.name }}</h3></div><p>{{ row.status === 'archived' ? 'Archivada' : 'Activa' }} · Fecha objetivo: {{ row.target_date }}</p>
           <p>USD {{ row.accumulated }} de USD {{ row.target_amount }}</p><progress max="100" [value]="progress(row.accumulated, row.target_amount)" [attr.aria-label]="'Progreso de ' + row.name"></progress>
           <p>{{ row.percentage }}% @if (progress(row.accumulated, row.target_amount) === 100) { · Objetivo alcanzado }</p>
           <div class="actions">
@@ -63,9 +63,7 @@
         <p>Mes: {{ month }}. El presupuesto no modifica tu saldo.</p>
         <fieldset [disabled]="saving() || loading() || uncertain()">
           @if (!editingBudget) {
-            <label for="budget-category">Ámbito</label><select id="budget-category" name="category" [(ngModel)]="budgetForm.category_id">
-              <option value="">General: todos los gastos</option>@for (row of budgetCategories(); track row.id) { <option [value]="row.id">{{ row.name }}</option> }
-            </select>
+            <label for="budget-category">Ámbito</label><app-choice controlId="budget-category" label="Ámbito del presupuesto" name="category" [(ngModel)]="budgetForm.category_id" [options]="choices(budgetCategories(), 'General: todos los gastos')" />
           } @else { <p>{{ categoryLabel(editingBudget.category_id) }} · Mes y categoría no se modifican.</p> }
           <label for="budget-limit">Límite en USD (puede ser 0)</label><input id="budget-limit" name="amount" inputmode="decimal" [(ngModel)]="budgetForm.amount" required />
           <p class="hint">USD 0.00 significa «Sin gasto permitido», no ausencia de presupuesto.</p>
@@ -87,7 +85,7 @@
     } @else if (mode === 'entry') {
       <form class="card editor" (ngSubmit)="saveEntry()"><h2 tabindex="-1">Aportar o retirar virtualmente</h2><p>{{ editingGoal?.name }} · Disponible virtual: USD {{ editingGoal?.accumulated }}</p>
         <fieldset [disabled]="saving() || loading() || uncertain()">
-          <label for="entry-type">Operación</label><select id="entry-type" name="type" [(ngModel)]="entryForm.type"><option value="contribution">Aporte virtual</option><option value="withdrawal">Retiro virtual</option></select>
+          <label for="entry-type">Operación</label><app-choice controlId="entry-type" label="Operación" name="type" [(ngModel)]="entryForm.type" [options]="[{value:'contribution',label:'Aporte virtual'},{value:'withdrawal',label:'Retiro virtual'}]" />
           <label for="entry-amount">Monto en USD</label><input id="entry-amount" name="amount" inputmode="decimal" [(ngModel)]="entryForm.amount" required />
           <label for="entry-date">Fecha y hora ({{ zone }})</label><input id="entry-date" name="date" type="datetime-local" [(ngModel)]="entryForm.local" required />
           <p class="hint">No es un gasto ni una transferencia real. No se permite retirar más que el acumulado.</p>

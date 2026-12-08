@@ -28,7 +28,7 @@ import { localAlerts } from '../core/local-alerts';
           <button type="button" (click)="showLocal()" [disabled]="saving() || loading() || !preferences()?.notification_enabled || !permission()">Consultar y avisar de las 30 alertas más recientes</button>
           <p class="hint">Solo al pulsar el botón, con conexión y sesión activa. Sin revisión automática en segundo plano. Cada evento se avisa una vez por instalación; las alertas resueltas o leídas no se entregan.</p>
         } @else { <p class="hint">Los avisos del sistema solo están disponibles en Android.</p> }
-        <p>IA y lectura de facturas permanecen desactivadas; no se envían datos a proveedores.</p>
+        <p>La IA se configura por separado y exige consentimiento por consulta. Cambiar preferencias no activa proveedores ni envía datos automáticamente.</p>
       </form>
     }
     <div class="actions"><h3>Historial de alertas</h3><button type="button" (click)="load()" [disabled]="loading() || saving()">Actualizar / reintentar</button></div>

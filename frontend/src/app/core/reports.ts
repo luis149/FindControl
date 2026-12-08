@@ -6,6 +6,16 @@ import { csvDocument, type CsvDocument } from './csv-export.js';
 
 export interface ReportTotals { income: string; expense: string; net: string; currency: 'USD' }
 export interface ExpenseSlice { category_id: string; name: string; amount: string; percentage: string }
+export function leadingSlice(rows: readonly ExpenseSlice[]): ExpenseSlice | undefined {
+  return rows.reduce<ExpenseSlice | undefined>((largest, row) =>
+    !largest || reportCents(row.amount) > reportCents(largest.amount) ? row : largest, undefined);
+}
+export function greetingDate(instant: string, zone: string): string {
+  return `Hoy, ${new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'long', timeZone: zone }).format(new Date(instant))}`;
+}
+export function percentageLabel(value: string): string {
+  return value.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+}
 export interface RecentMovement { id: string; occurred_at: string; type: MovementType; amount: string; category_name: string; description: string }
 export interface ReportSummary {
   period: { from: string; to: string; timezone: string };
@@ -131,10 +141,10 @@ export function chartWidth(amount: string, maximum: string): number {
   const value = reportCents(amount), limit = reportCents(maximum);
   return limit === 0n ? 0 : Number(value * 10000n / limit > 10000n ? 10000n : value * 10000n / limit) / 100;
 }
-export const sliceColors = ['#166534', '#1d4ed8', '#b45309', '#7e22ce', '#b91c1c', '#0e7490'] as const;
+export const sliceColors = ['#9b59ff', '#35d7ce', '#fb8baa', '#8cb5ff', '#fcd38a', '#e4a5ef'] as const;
 export function donutBackground(rows: ExpenseSlice[]): string {
   const total = rows.reduce((sum, item) => sum + reportCents(item.amount), 0n);
-  if (total === 0n) return '#e2e8f0';
+  if (total === 0n) return 'var(--fc-border)';
   let cumulative = 0n;
   const stops = rows.map((item, index) => {
     const start = Number(cumulative * 10000n / total) / 100;

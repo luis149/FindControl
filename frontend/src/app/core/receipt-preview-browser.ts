@@ -42,7 +42,7 @@ export const receiptPreviewBrowser: ReceiptPreviewPort = {
         blob => { if (blob) resolve(blob); else reject(Error('INVALID_IMAGE')); }, 'image/jpeg', 0.9));
       active(signal);
       if (clean.type !== 'image/jpeg' || clean.size <= 0 || clean.size > MAX_RECEIPT_BYTES) throw Error('INVALID_IMAGE');
-      return Object.freeze({ url: URL.createObjectURL(clean), width, height, bytes: clean.size });
+      return Object.freeze({ url: URL.createObjectURL(clean), width, height, bytes: clean.size, blob: clean });
     } finally {
       bytes.fill(0); bitmap?.close();
       if (canvas) { canvas.width = 0; canvas.height = 0; }

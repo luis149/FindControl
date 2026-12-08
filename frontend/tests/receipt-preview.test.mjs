@@ -1,7 +1,7 @@
 import test, { mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ReceiptPreview, receiptImageSize, receiptPixelSize, RECEIPT_PICKER_MS, RECEIPT_PREVIEW_MS } from '../dist/tests/receipt-preview.js';
+import { ReceiptPreview, receiptImageSize, receiptPixelSize, RECEIPT_PICKER_MS, RECEIPT_SELECTION_MS, RECEIPT_PREVIEW_MS } from '../dist/tests/receipt-preview.js';
 import { receiptPreviewBrowser } from '../dist/tests/receipt-preview-browser.js';
 
 function png(width = 100, height = 120) {
@@ -45,12 +45,72 @@ test('selector explícito no lee datos ni decodifica; nueva confirmación/botón
   f.model.background(); f.model.selected(file()); await f.model.preview();
   assert.equal(f.calls.length, 0); assert.equal(f.model.consent, false);
   f.model.setConsent(true); await f.model.preview(); assert.equal(f.calls.length, 0); // Aún oculta/revalidando.
-  f.model.foreground(); await f.model.preview(); assert.equal(f.calls.length, 1);
+  f.model.foreground(); await f.model.preview(); assert.equal(f.calls.length, 0);
+  assert.equal(f.model.consent, false); // No trasladar un consentimiento marcado mientras estaba oculta.
+  f.model.setConsent(true); await f.model.preview(); assert.equal(f.calls.length, 1);
   assert.equal(f.model.stage, 'rendering'); assert.equal(f.model.consent, false);
   f.model.rendered('blob:old'); assert.equal(f.model.stage, 'rendering');
   f.model.rendered(f.model.image.url); assert.equal(f.model.stage, 'ready');
   assert.equal(Object.isFrozen(f.model.image), true);
   f.model.dispose(); assert.equal(f.releases.length, 1);
+});
+test('foto recibida durante revalidación sobrevive eventos de fondo repetidos hasta foreground, sin leerla', async () => {
+  const f = fixture();
+  f.model.setConsent(true); f.model.choose();
+  f.model.background(); f.model.selected(file(), 'camera');
+  f.model.background(); f.model.background();
+  f.model.foreground();
+  assert.equal(f.model.stage, 'selected');
+  assert.equal(f.model.consent, false); assert.equal(f.calls.length, 0);
+  assert.match(f.model.notice, /Foto recibida/);
+  await f.model.preview(); assert.equal(f.calls.length, 0);
+  f.model.setConsent(true); await f.model.preview();
+  assert.equal(f.model.stage, 'rendering'); assert.equal(f.calls.length, 1);
+  f.model.dispose();
+});
+test('recibir foto al final del plazo cancela timeout de apertura y concede revisión acotada nueva', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    const f = fixture(); f.model.setConsent(true); f.model.choose();
+    mock.timers.tick(RECEIPT_PICKER_MS - 1);
+    f.model.selected(file(), 'camera'); mock.timers.tick(2);
+    assert.equal(f.model.stage, 'selected'); assert.equal(f.calls.length, 0);
+    mock.timers.tick(RECEIPT_SELECTION_MS);
+    assert.equal(f.model.stage, 'idle'); assert.match(f.model.notice, /expiró/);
+    f.model.setConsent(true); await f.model.preview(); assert.equal(f.calls.length, 0);
+    f.model.dispose();
+  } finally { mock.timers.reset(); }
+});
+test('selección pendiente expira/cancela/destruye sin restaurarse al validar sesión; nuevo fondo real sí la retira', async () => {
+  mock.timers.enable({ apis: ['setTimeout'] });
+  try {
+    for (const action of ['clear', 'dispose', 'expire']) {
+      const f = fixture(); f.model.setConsent(true); f.model.choose(); f.model.background();
+      f.model.selected(file(), 'camera');
+      assert.equal(f.model.stage, 'choosing'); assert.equal(f.calls.length, 0);
+      if (action === 'expire') mock.timers.tick(RECEIPT_SELECTION_MS);
+      else f.model[action]();
+      f.model.foreground(); f.model.setConsent(true); await f.model.preview();
+      assert.equal(f.model.stage, 'idle'); assert.equal(f.calls.length, 0); f.model.dispose();
+    }
+    const f = fixture(); f.model.setConsent(true); f.model.choose(); f.model.background();
+    f.model.selected(file(), 'camera'); f.model.foreground();
+    assert.equal(f.model.stage, 'selected');
+    f.model.background(); f.model.foreground(); f.model.setConsent(true); await f.model.preview();
+    assert.equal(f.model.stage, 'idle'); assert.equal(f.calls.length, 0); f.model.dispose();
+  } finally { mock.timers.reset(); }
+});
+test('retorno después de foreground y callback duplicado no sustituyen primera imagen ni autoaceptan consentimiento', async () => {
+  let decoded;
+  const f = fixture(async blob => { decoded = blob; return image(); });
+  const first = file(), second = file();
+  f.model.setConsent(true); f.model.choose(); f.model.background();
+  f.model.selected(first, 'camera'); f.model.selected(second);
+  f.model.foreground(); f.model.foreground(); assert.equal(f.model.consent, false);
+  f.model.setConsent(true); await f.model.preview(); assert.equal(decoded, first); f.model.dispose();
+  const later = fixture(); later.model.setConsent(true); later.model.choose();
+  later.model.background(); later.model.foreground(); later.model.selected(file(), 'camera');
+  assert.equal(later.model.stage, 'selected'); assert.equal(later.model.consent, false); later.model.dispose();
 });
 test('imagen decodificada no es éxito visual: load confirma, error/timeout revocan y callbacks tardíos no restauran', async () => {
   mock.timers.enable({ apis: ['setTimeout'] });

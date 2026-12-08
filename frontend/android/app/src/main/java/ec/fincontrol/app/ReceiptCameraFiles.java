@@ -1,6 +1,7 @@
 package ec.fincontrol.app;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -21,6 +22,7 @@ public final class ReceiptCameraFiles {
         public Failure(Reason reason) { super("CAMERA_" + reason.name()); this.reason = reason; }
     }
     public static final int MAX_BYTES = 5 * 1024 * 1024;
+    public static final long MAX_SOURCE_BYTES = 48L * 1024 * 1024;
     public static final long TTL_MS = 60_000L;
     private static final String MARKER = ".fincontrol-camera-owner";
     private static final byte[] OWNER = "FinControl receipt camera v1\n".getBytes(StandardCharsets.UTF_8);
@@ -67,6 +69,20 @@ public final class ReceiptCameraFiles {
         return file;
     }
     public synchronized void remove(File file) throws IOException { own(file); Files.deleteIfExists(file.toPath()); }
+    /** Original privado abierto sin cargar todos sus bytes en memoria. */
+    public synchronized FileInputStream openSource(File file) throws IOException {
+        own(file);
+        if (!Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) || file.length() <= 0) throw new Failure(Reason.EMPTY);
+        if (file.length() > MAX_SOURCE_BYTES) throw new Failure(Reason.TOO_LARGE);
+        FileInputStream stream = new FileInputStream(file);
+        try {
+            if (stream.getChannel().size() <= 0) throw new Failure(Reason.EMPTY);
+            if (stream.getChannel().size() > MAX_SOURCE_BYTES) throw new Failure(Reason.TOO_LARGE);
+            if (stream.read() != 255 || stream.read() != 216) throw new Failure(Reason.FORMAT);
+            stream.getChannel().position(0);
+            return stream;
+        } catch (IOException error) { stream.close(); throw error; }
+    }
     public synchronized byte[] read(File file) throws IOException {
         own(file);
         if (!file.isFile() || file.length() <= 0) throw new Failure(Reason.EMPTY);

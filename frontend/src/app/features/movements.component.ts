@@ -7,15 +7,18 @@ import { AuthService } from '../core/auth.service';
 import { ApiFailure } from '../core/api-client';
 import { LedgerService } from '../core/ledger.service';
 import { CategoryIconComponent } from '../shared/category-icon.component';
+import { ChoiceComponent } from '../shared/choice.component';
+import { namedChoices } from '../core/choice';
 import { categoryName, money, wallTime, zonedInstant, type Category, type Movement, type MovementFilters, type MovementType, type LedgerWrite } from '../core/ledger';
 
 @Component({
   selector: 'app-movements',
-  imports: [FormsModule, CategoryIconComponent],
+  imports: [FormsModule, CategoryIconComponent, ChoiceComponent],
   templateUrl: './movements.component.html',
   styleUrl: './movements.component.css',
 })
 export class MovementsComponent implements OnInit, OnDestroy {
+  readonly choices = namedChoices;
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);

@@ -17,6 +17,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
+import java.io.FileInputStream;
 import java.util.Arrays;
 
 /** Captura delegada: sin permiso CAMERA, red, MediaStore público o rutas del JS. */
@@ -46,6 +47,9 @@ public class ReceiptCameraPlugin extends Plugin {
         // Revocar antes de borrar; nunca conservar un URI entregable a JavaScript.
         getContext().revokeUriPermission(uri(file), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         files.remove(file);
+    }
+    private void revoke(File file) {
+        getContext().revokeUriPermission(uri(file), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
     }
     private void cleanAll() throws Exception {
         ensureFiles();
@@ -82,7 +86,7 @@ public class ReceiptCameraPlugin extends Plugin {
             Uri output = uri(pendingFile);
             Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 .putExtra(MediaStore.EXTRA_OUTPUT, output)
-                .putExtra(MediaStore.EXTRA_SIZE_LIMIT, (long) ReceiptCameraFiles.MAX_BYTES)
+                .putExtra(MediaStore.EXTRA_SIZE_LIMIT, ReceiptCameraFiles.MAX_SOURCE_BYTES)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             intent.setClipData(ClipData.newRawUri("Foto temporal FinControl", output));
             expiry.postDelayed(() -> getBridge().execute(() -> {
@@ -124,7 +128,11 @@ public class ReceiptCameraPlugin extends Plugin {
             String failureCode = "RECEIPT_CAMERA_READ_FAILED";
             try {
                 // Ignorar thumbnail, URI y extras del Intent retornado. Solo archivo propio.
-                bytes = files.read(pendingFile);
+                revoke(pendingFile);
+                failureCode = "RECEIPT_CAMERA_PROCESSING_FAILED";
+                try (FileInputStream source = files.openSource(pendingFile)) {
+                    bytes = ReceiptCameraNormalizer.normalize(source);
+                }
                 failureCode = "RECEIPT_CAMERA_CLEANUP_FAILED";
                 remove(pendingFile); pendingFile = null; // Fallar cerrado si no se pudo retirar.
                 expiry.removeCallbacksAndMessages(null);

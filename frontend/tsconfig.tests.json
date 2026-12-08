@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "outDir": "dist/tests", "rootDir": "src/app/core" },
-  "include": ["src/app/core/api-client.ts", "src/app/core/session.ts", "src/app/core/password-recovery.ts", "src/app/core/ledger.ts", "src/app/core/category-visual.ts", "src/app/core/planning.ts", "src/app/core/reports.ts", "src/app/core/receipt-review.ts", "src/app/core/receipt-review-screen.ts", "src/app/core/receipt-preview.ts", "src/app/core/receipt-preview-browser.ts", "src/app/core/receipt-camera.ts"]
+  "include": ["src/app/core/api-client.ts", "src/app/core/session.ts", "src/app/core/password-recovery.ts", "src/app/core/ledger.ts", "src/app/core/category-visual.ts", "src/app/core/ui-icons.ts", "src/app/core/choice.ts", "src/app/core/planning.ts", "src/app/core/reports.ts", "src/app/core/receipt-review.ts", "src/app/core/receipt-review-screen.ts", "src/app/core/receipt-preview.ts", "src/app/core/receipt-preview-browser.ts", "src/app/core/receipt-camera.ts", "src/app/core/receipt-extraction.ts", "src/app/core/assistant.ts"]
 }

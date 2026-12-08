@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ReceiptCamera, receiptCameraBlob } from '../dist/tests/receipt-camera.js';
+import { ReceiptPreview } from '../dist/tests/receipt-preview.js';
 
 const jpeg = () => new Uint8Array([255, 216, 255, 192, 0, 8, 8, 0, 120, 0, 100, 1]);
 const result = () => ({ status: 'captured', mime: 'image/jpeg', data: Buffer.from(jpeg()).toString('base64'), temporary_cleanup: true });
@@ -75,11 +76,34 @@ test('cancelación espera confirmación de limpieza y bloquea nueva captura dura
   assert.equal(await f.flow.take(true), undefined); cleaned(); await pending;
   assert.equal(f.flow.busy, false); f.flow.dispose();
 });
+test('puente y preview reales con cámara DOBLE: retorno antes/después de foreground conserva foto hasta revisión explícita', async () => {
+  for (const early of [true, false]) {
+    let complete, decoded = 0;
+    const f = fixture({ capture: () => new Promise(resolve => { complete = resolve; }) });
+    const preview = new ReceiptPreview({
+      decode: async () => { decoded++; return { url: 'blob:synthetic-camera', width: 100, height: 120, bytes: 12 }; },
+      release() {},
+    }, () => { if (f.flow.busy && preview.stage !== 'choosing') void f.flow.cancel(); });
+    preview.setConsent(true); assert.equal(preview.choose(), true);
+    const taking = f.flow.take(true).then(blob => preview.selected(blob, 'camera'));
+    preview.background(); preview.background();
+    if (!early) preview.foreground();
+    complete(result()); await taking;
+    if (early) { preview.background(); preview.foreground(); }
+    assert.equal(preview.stage, 'selected'); assert.equal(preview.consent, false);
+    assert.equal(f.calls.includes('cancel'), false); assert.equal(decoded, 0);
+    await preview.preview(); assert.equal(decoded, 0);
+    preview.setConsent(true); await preview.preview(); assert.equal(decoded, 1);
+    preview.rendered(preview.image.url); assert.equal(preview.stage, 'ready');
+    preview.clear(); assert.equal(preview.image, undefined);
+    preview.dispose(); f.flow.dispose();
+  }
+});
 test('errores nativos se distinguen sin asumir tamaño ni exponer rutas, nombres o mensajes internos', async () => {
   const cases = [
     ['RECEIPT_CAMERA_EMPTY', /no entregó una foto/],
-    ['RECEIPT_CAMERA_TOO_LARGE', /supera 5 MiB/],
-    ['RECEIPT_CAMERA_DIMENSIONS', /supera 12 megapíxeles/],
+    ['RECEIPT_CAMERA_TOO_LARGE', /48 MiB/],
+    ['RECEIPT_CAMERA_DIMENSIONS', /200 megapíxeles/],
     ['RECEIPT_CAMERA_FORMAT', /no devolvió un JPEG/],
     ['RECEIPT_CAMERA_INVALID_IMAGE', /incompleta/],
     ['RECEIPT_CAMERA_READ_FAILED', /leer el archivo temporal/],
@@ -120,6 +144,7 @@ test('cámara nativa: URI propio/grants exactos, TTL/cancelación/limpieza, sin 
   const paths = read('../android/app/src/main/res/xml/receipt_camera_paths.xml');
   const native = read('../src/app/core/native-receipt-camera.ts');
   const component = read('../src/app/features/receipt-preview.component.ts');
+  const normalizer = read('../android/app/src/main/java/ec/fincontrol/app/ReceiptCameraNormalizer.java');
   assert.match(plugin, /MediaStore.ACTION_IMAGE_CAPTURE/); assert.match(plugin, /MediaStore.EXTRA_OUTPUT/);
   assert.match(plugin, /getCacheDir\(\)/); assert.match(plugin, /getData\(\).length\(\) == 1/);
   assert.match(plugin, /revokeUriPermission/); assert.match(plugin, /ReceiptCameraFiles.TTL_MS/);
@@ -129,6 +154,21 @@ test('cámara nativa: URI propio/grants exactos, TTL/cancelación/limpieza, sin 
   assert.match(plugin, /remove\(pendingFile\); pendingFile = null/);
   assert.match(plugin, /Arrays.fill\(bytes/); assert.doesNotMatch(plugin, /getData\(\).getData|result.getData|Logger|Log\.|FLAG_GRANT_PERSISTABLE|FLAG_GRANT_PREFIX|setKeepAlive|getExternalFilesDir/);
   assert.match(files, /MAX_BYTES \+ 1/); assert.match(files, /12_000_000L/);
+  assert.match(plugin, /files.openSource\(pendingFile\)/);
+  assert.match(plugin, /ReceiptCameraNormalizer.normalize\(source\)/);
+  assert.doesNotMatch(plugin, /files.read\(pendingFile\)/);
+  assert.ok(plugin.indexOf('revoke(pendingFile)') < plugin.indexOf('ReceiptCameraNormalizer.normalize(source)'));
+  assert.match(normalizer, /inJustDecodeBounds = true/);
+  assert.match(normalizer, /import androidx.exifinterface.media.ExifInterface;/);
+  assert.doesNotMatch(normalizer, /android.media.ExifInterface|SuppressLint/);
+  assert.match(read('../android/app/build.gradle'), /androidx\.exifinterface:exifinterface:1\.4\.2/);
+  assert.match(normalizer, /options.inSampleSize = ReceiptCameraSizing.sample/);
+  assert.match(normalizer, /Bitmap.createScaledBitmap/);
+  assert.match(normalizer, /ReceiptCameraJpeg.withoutMetadata\(output.toByteArray\(\)\)/);
+  assert.match(normalizer, /output.wipe\(\)/);
+  assert.match(normalizer, /bitmap.recycle\(\)/);
+  assert.doesNotMatch(normalizer, /Log\.|Logger|setAttribute|saveAttributes|FileOutputStream/);
+  assert.match(component, /reduce las fotos de cámara automáticamente/);
   for (const code of ['EMPTY', 'TOO_LARGE', 'FORMAT', 'DIMENSIONS', 'READ_FAILED', 'CLEANUP_FAILED', 'PROCESSING_FAILED'])
     assert.ok(plugin.includes(`RECEIPT_CAMERA_${code}`));
   assert.match(plugin, /instanceof ReceiptCameraFiles.Failure/);

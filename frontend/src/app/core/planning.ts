@@ -9,7 +9,7 @@ export interface Goal { id: string; name: string; target_amount: string; target_
 export interface GoalEntry { id: string; goal_id: string; type: 'contribution' | 'withdrawal'; amount: string; occurred_at: string; created_at: string }
 export interface BudgetAlert { id: string; budget_id: string; period: string; event_type: 'threshold_80' | 'threshold_100' | 'zero_exceeded';
   read_at: string | null; resolved_at: string | null; created_at: string }
-export interface Preferences { notification_enabled: boolean; ai_consent: boolean; receipt_consent: boolean; ai_available: false; receipt_available: false }
+export interface Preferences { notification_enabled: boolean; ai_consent: boolean; receipt_consent: boolean; ai_available: boolean; receipt_available: boolean }
 function invalid(): never { throw new ApiFailure(502); }
 function text(value: unknown): string { return typeof value === 'string' ? value : invalid(); }
 export function budgetMoney(value: string): string {
@@ -75,9 +75,9 @@ export function preferences(value: unknown): Preferences {
   if (!record(value) || !record(value['data'])) invalid();
   const data = value['data'];
   if (typeof data['notification_enabled'] !== 'boolean' || typeof data['ai_consent'] !== 'boolean'
-    || typeof data['receipt_consent'] !== 'boolean' || data['ai_available'] !== false || data['receipt_available'] !== false) invalid();
+    || typeof data['receipt_consent'] !== 'boolean' || typeof data['ai_available'] !== 'boolean' || typeof data['receipt_available'] !== 'boolean') invalid();
   return { notification_enabled: data['notification_enabled'], ai_consent: data['ai_consent'], receipt_consent: data['receipt_consent'],
-    ai_available: false, receipt_available: false };
+    ai_available: data['ai_available'], receipt_available: data['receipt_available'] };
 }
 function page<T>(value: unknown, parse: (row: unknown) => T): Page<T> {
   if (!record(value) || !Array.isArray(value['data']) || value['data'].length > 100 || !record(value['page'])) invalid();

@@ -1,0 +1,53 @@
+<section class="assistant" [attr.aria-busy]="flow.busy">
+  <header class="assistant-heading">
+    <span class="assistant-mascot" aria-hidden="true"><app-mascot /></span>
+    <div><h2>MichiConsulta</h2><p>Tu asistente financiero</p></div>
+  </header>
+  <p>Orientación educativa. No registra gastos, modifica movimientos ni ejecuta pagos.</p>
+  @if (flow.checking) { <p role="status">Consultando disponibilidad…</p> }
+  @if (!flow.available && !flow.checking && !flow.error) {
+    <div class="card configuration" role="status">
+      <h3>Asistente pendiente de configuración</h3>
+      <p>No hay respuestas simuladas. Hasta configurar y activar Gemini en el backend no se enviarán consultas ni se consumirán tokens de su API.</p>
+    </div>
+  }
+  @if (flow.error) { <p class="error" role="alert">{{ flow.error }}</p> }
+  <button type="button" (click)="flow.check()" [disabled]="flow.busy">Actualizar disponibilidad</button>
+  <section class="suggestions" aria-label="Preguntas sugeridas">
+    @for (item of questions; track item) {
+      <button type="button" (click)="question = item" [disabled]="flow.busy">{{ item }}</button>
+    }
+  </section>
+  <section class="conversation" aria-label="Consultas de esta pantalla" aria-live="polite">
+    @for (item of flow.messages; track $index) {
+      <article class="exchange">
+        <p class="question"><strong>Tú · {{ item.month }}</strong><br>{{ item.question }}</p>
+        <div class="answer"><strong>MichiConsulta</strong><p>{{ item.summary }}</p>
+          <ul>@for (suggestion of item.suggestions; track $index) { <li>{{ suggestion }}</li> }</ul>
+          <p class="hint">{{ item.notice }}</p>
+        </div>
+      </article>
+    } @empty { <p class="hint">Sin consultas todavía. No se generan respuestas automáticamente.</p> }
+  </section>
+  <form (ngSubmit)="send()">
+    <label for="assistant-month">Mes para analizar</label>
+    <input id="assistant-month" name="month" type="month" [(ngModel)]="month" required [disabled]="flow.busy">
+    <label for="assistant-question">Tu pregunta</label>
+    <textarea id="assistant-question" name="question" [(ngModel)]="question" maxlength="400"
+      rows="3" required [disabled]="flow.busy" placeholder="Escribe tu pregunta financiera…" aria-describedby="assistant-privacy"></textarea>
+    <p id="assistant-privacy" class="hint">Se enviarán a Google Gemini tu pregunta, mes, totales USD y distribución por categorías generales. No se adjuntarán tu perfil, movimientos ni facturas. Las categorías personalizadas se agrupan. No escribas claves ni información personal. En el nivel gratuito Google puede usar el contenido para mejorar sus productos; revisa las condiciones del proyecto antes de enviar datos.</p>
+    <label class="consent"><input name="consent" type="checkbox" [ngModel]="flow.consent"
+      (ngModelChange)="flow.setConsent($event)" [disabled]="!flow.available || flow.busy">
+      Autorizo enviar estos datos a Google Gemini para esta consulta y habilitar mi preferencia revocable de IA.
+    </label>
+    <p class="hint">Cada consulta es independiente. Máximo global: {{ flow.limit }} intentos al día UTC para esta API; puede generar coste cuando se active. El historial solo permanece en esta pantalla y se limpia al salir o pasar a segundo plano.</p>
+    <button type="submit" class="primary" [disabled]="!flow.available || flow.busy || !flow.consent || !question.trim()">
+      {{ flow.sending ? 'Analizando…' : 'Enviar consulta' }}
+    </button>
+  </form>
+  <div class="actions">
+    <button type="button" (click)="clear()" [disabled]="flow.checking">Limpiar y cancelar</button>
+    <button type="button" (click)="flow.revoke()" [disabled]="flow.checking">Revocar consentimiento y limpiar</button>
+  </div>
+  <p class="hint">Revocar o cancelar no puede retirar datos que ya llegaron al proveedor. No se guarda un chat remoto; las políticas de retención del proveedor pueden aplicar.</p>
+</section>

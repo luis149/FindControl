@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, signal, type OnDestroy } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, output, signal, type OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ReceiptPreview } from '../core/receipt-preview';
 import { receiptPreviewBrowser } from '../core/receipt-preview-browser';
@@ -12,12 +12,14 @@ import { receiptCamera } from '../core/native-receipt-camera';
     <section class="card" aria-labelledby="receipt-photo-title" [attr.aria-busy]="vm.stage === 'decoding' || vm.stage === 'rendering'">
       <p class="eyebrow">VISTA LOCAL · SIN OCR</p>
       <h2 id="receipt-photo-title">Previsualizar una imagen de ejemplo</h2>
-      <p>Usa solo un comprobante ficticio JPEG o PNG de hasta 5 MiB y 12 megapíxeles.
-        No se enviará a la API ni se usará para rellenar los campos de la demostración.</p>
+      <p>Usa solo un comprobante ficticio. Las imágenes locales JPEG o PNG admiten hasta 5 MiB y 12 megapíxeles.
+        No se enviará a la API desde estos botones ni se usará para rellenar los campos de la demostración.
+        La lectura OCR tiene consentimiento y botón de envío separados más abajo.</p>
       <p class="hint">La cámara se abre solo al pulsar Tomar foto de ejemplo en Android.
         No hay reconocimiento. El selector puede mostrar proveedores externos: elige una imagen local.</p>
       <p class="hint">La cámara del sistema puede conservar copias fuera de FinControl. Usa solo comprobantes ficticios.
-        Si toma fotos demasiado grandes, reduce su resolución (hasta 12 megapíxeles).</p>
+        FinControl reduce las fotos de cámara automáticamente a un máximo de 2048 px por lado y 5 MiB,
+        sin guardar metadatos. La captura original admite hasta 48 MiB y 200 megapíxeles.</p>
       <label class="photo-consent" for="receipt-photo-consent">
         <input id="receipt-photo-consent" type="checkbox" [ngModel]="vm.consent" (ngModelChange)="vm.setConsent($event)">
         <span>Permito abrir cámara, elegir o previsualizar una imagen ficticia en este dispositivo, sin activar OCR ni subirla.</span>
@@ -64,17 +66,21 @@ import { receiptCamera } from '../core/native-receipt-camera';
     .photo-actions { display:flex; flex-wrap:wrap; gap:12px; }
     button { min-height:48px; }
     figure { margin:16px 0; } img { display:block; max-width:100%; max-height:420px; object-fit:contain; margin:auto; }
-    figcaption { margin-top:12px; color:#475569; font-size:14px; }
+    figcaption { margin-top:12px; color:var(--fc-muted); font-size:14px; }
   `,
 })
 export class ReceiptPreviewComponent implements OnDestroy {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly revision = signal(0);
   private destroyed = false;
+  readonly normalized = output<Blob | undefined>();
+  private normalizedBlob?: Blob;
   readonly camera = new ReceiptCamera(receiptCamera, () => this.revision.update(v => v + 1));
   private readonly model = new ReceiptPreview(receiptPreviewBrowser, () => {
     this.revision.update(v => v + 1);
     if (this.camera.busy && this.model.stage !== 'choosing') void this.camera.cancel();
+    const image = this.model.normalizedImage();
+    if (image !== this.normalizedBlob) { this.normalizedBlob = image; this.normalized.emit(image); }
   });
   get vm(): ReceiptPreview { this.revision(); return this.model; }
   choose(input: HTMLInputElement): void {
@@ -106,5 +112,5 @@ export class ReceiptPreviewComponent implements OnDestroy {
   }
   @HostListener('window:fincontrol:background') background(): void { this.model.background(); }
   @HostListener('window:fincontrol:foreground') foreground(): void { this.model.foreground(); }
-  ngOnDestroy(): void { this.destroyed = true; this.model.dispose(); this.camera.dispose(); }
+  ngOnDestroy(): void { this.destroyed = true; this.normalized.emit(undefined); this.normalizedBlob = undefined; this.model.dispose(); this.camera.dispose(); }
 }

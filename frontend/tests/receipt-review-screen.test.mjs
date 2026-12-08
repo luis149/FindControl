@@ -115,12 +115,12 @@ test('UI Angular mantiene avisos ficticios, inputs con labels, estados/foco, lim
   const html = read('../src/app/features/receipt-review.component.html');
   const model = read('../src/app/core/receipt-review-screen.ts');
   const css = read('../src/app/features/receipt-review.component.css');
-  assert.match(component, /imports: \[FormsModule, ReceiptPreviewComponent\]/);
-  assert.match(html, /<app-receipt-preview \/>/);
+  assert.match(component, /imports: \[FormsModule, ChoiceComponent, ReceiptPreviewComponent, ReceiptExtractionComponent\]/);
+  assert.match(html, /<app-receipt-preview \(normalized\)="normalizedImage.set\(\$event\)" \/>/);
   assert.match(component, /window:fincontrol:background/); assert.match(component, /screen.dispose\(\)/);
   assert.match(component, /requestAnimationFrame/); assert.match(component, /this.screen.background\(\); this.navigate.emit\(destination\)/);
   for (const id of ['receipt-merchant', 'receipt-date', 'receipt-time', 'receipt-total', 'receipt-category', 'receipt-reviewed'])
-    assert.ok(html.includes(`for="${id}"`) && html.includes(`id="${id}"`));
+    assert.ok(html.includes(`for="${id}"`) && (html.includes(`id="${id}"`) || html.includes(`controlId="${id}"`)));
   for (const text of ['DEMOSTRACIÓN LOCAL', 'No introduzcas datos reales', 'NO GUARDADO', 'no se transferirá al formulario real'])
     assert.ok(html.includes(text));
   assert.match(html, /role="alert"/); assert.match(html, /role="status"/); assert.match(html, /aria-busy/);
@@ -132,7 +132,7 @@ test('entrada desde Perfil conserva cinco pestañas y atrás devuelve a Perfil s
   const shell = read('../src/app/features/shell.page.ts');
   const routes = read('../src/app/app.routes.ts');
   assert.match(shell, /Revisar factura de ejemplo/); assert.match(shell, /<app-receipt-review \(navigate\)="select\(\$event\)" \/>/);
-  assert.match(shell, /this.selected\(\) === 'Facturas'\) this.select\('Perfil'\)/);
+  assert.match(shell, /if \(this.selected\(\) === 'Reportes' \|\| this.selected\(\) === 'Facturas' \|\| this.selected\(\) === 'Asistente IA'\) this.select\('Perfil'\)/);
   const tabs = shell.slice(shell.indexOf('readonly tabs = ['), shell.indexOf('readonly selected'));
   assert.equal((tabs.match(/label:/g) ?? []).length, 5); assert.doesNotMatch(tabs, /Facturas/);
   assert.match(routes, /path: 'app', canActivate: \[sessionGuard\]/);

@@ -17,7 +17,7 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "styles": ["src/styles.css"],
-            "assets": [{ "glob": "**/*", "input": "src/assets", "output": "assets" }]
+            "assets": [{ "glob": "**/*", "input": "src/assets", "output": "assets", "ignore": ["**/*.md"] }]
           },
           "configurations": {
             "production": {
@@ -25,7 +25,16 @@
               "outputHashing": "all",
               "budgets": [{ "type": "initial", "maximumWarning": "1mb", "maximumError": "2mb" }]
             },
-            "development": { "optimization": false, "sourceMap": true }
+            "development": { "optimization": false, "sourceMap": true },
+            "design-review": {
+              "browser": "src/review/main.ts",
+              "index": "src/review/index.html",
+              "tsConfig": "tsconfig.review.json",
+              "outputPath": { "base": ".tools/design-review", "browser": "" },
+              "optimization": { "scripts": true, "styles": { "minify": true, "inlineCritical": false }, "fonts": false },
+              "outputHashing": "all",
+              "assets": [{ "glob": "**/*", "input": "src/assets", "output": "assets", "ignore": ["**/*.md"] }]
+            }
           },
           "defaultConfiguration": "production"
         },

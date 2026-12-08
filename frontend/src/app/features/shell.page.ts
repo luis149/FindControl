@@ -6,33 +6,40 @@ import { AuthService } from '../core/auth.service';
 import { ApiFailure } from '../core/api-client';
 import type { Profile } from '../core/session';
 import { BrandComponent } from '../shared/brand.component';
+import { UiIconComponent } from '../shared/ui-icon.component';
+import { MascotComponent } from '../shared/mascot.component';
 import { MovementsComponent } from './movements.component';
 import { PlanningComponent } from './planning.component';
-import { AlertsComponent } from './alerts.component';
 import { ReportingComponent } from './reporting.component';
 import { ReceiptReviewComponent } from './receipt-review.component';
+import { AssistantComponent } from './assistant.component';
 
 @Component({
   selector: 'app-shell',
-  imports: [IonContent, IonHeader, IonToolbar, BrandComponent, MovementsComponent, PlanningComponent, AlertsComponent, ReportingComponent, ReceiptReviewComponent],
+  imports: [IonContent, IonHeader, IonToolbar, BrandComponent, UiIconComponent, MascotComponent, MovementsComponent, PlanningComponent, ReportingComponent, ReceiptReviewComponent, AssistantComponent],
   template: `<ion-header><ion-toolbar>
-      @if (selected() === 'Inicio') { <app-brand /> }
-      @else { <div class="compact-header"><h1 id="section-title" tabindex="-1">{{ selected() }}</h1><span>FinControl</span></div> }
+      @if (selected() === 'Inicio') {
+        <div class="dashboard-header"><app-brand /><div class="header-actions">
+          <button type="button" class="icon-button" aria-label="Mi perfil" (click)="select('Perfil')"><app-ui-icon name="profile" /></button>
+        </div></div>
+      }
+      @else { <div class="compact-header"><h1 id="section-title" tabindex="-1">{{ selected() === 'Asistente IA' ? 'MichiConsulta' : selected() }}</h1><span>FinControl</span></div> }
     </ion-toolbar></ion-header>
     <ion-content><main class="workspace">
-      @if (selected() === 'Inicio') { <p class="eyebrow">TU ESPACIO PERSONAL</p><h1 id="section-title" tabindex="-1">{{ selected() }}</h1> }
+      @if (selected() === 'Inicio') { <h1 class="visually-hidden" id="section-title" tabindex="-1">{{ selected() }}</h1> }
       @if (selected() === 'Perfil') {
-        <section class="card" [attr.aria-busy]="loading()">
+        <section class="card profile-card" [attr.aria-busy]="loading()">
+          <span class="feature-icon" aria-hidden="true"><app-ui-icon name="profile" /></span>
           <h2>Mi perfil</h2>
           @if (loading()) { <p role="status">Cargando tus datos…</p> }
           @if (profile(); as user) { <h3>{{ user.name }}</h3><p>{{ user.email }}</p><p>Zona horaria: {{ user.timezone }}</p><p>Moneda: USD</p> }
           <p role="status">{{ message() }}</p>
           <button type="button" (click)="loadProfile()" [disabled]="loading()">Actualizar perfil</button>
-          <button type="button" (click)="select('Reportes')">Consultar reportes</button>
-          <button type="button" (click)="select('Facturas')">Revisar factura de ejemplo</button>
+          <button type="button" class="profile-link" (click)="select('Reportes')"><app-ui-icon name="chart" />Consultar reportes<app-ui-icon name="arrow" /></button>
+          <button type="button" class="profile-link" (click)="select('Facturas')"><app-ui-icon name="budget" />Revisar factura de ejemplo<app-ui-icon name="arrow" /></button>
+          <button type="button" class="profile-link" (click)="select('Asistente IA')"><app-mascot [compact]="true" />Pregúntale a Michi<app-ui-icon name="arrow" /></button>
           <button type="button" class="danger" (click)="logout()" [disabled]="leaving()">Cerrar sesión</button>
         </section>
-        <app-alerts />
       } @else if (selected() === 'Movimientos') {
         <app-movements />
       } @else if (selected() === 'Presupuestos') {
@@ -43,15 +50,16 @@ import { ReceiptReviewComponent } from './receipt-review.component';
         <app-reporting section="summary" (navigate)="select($event)" />
       } @else if (selected() === 'Facturas') {
         <app-receipt-review (navigate)="select($event)" />
+      } @else if (selected() === 'Asistente IA') {
+        <app-assistant />
       } @else {
         <app-reporting section="dashboard" (navigate)="select($event)" />
       }
-      <p class="hint">Versión en desarrollo · sin modo offline. Sesión cifrada en Android; temporal en navegador.</p>
     </main></ion-content>
     <nav class="tabs" aria-label="Navegación principal">
       @for (tab of tabs; track tab.label) {
-        <button type="button" (click)="select(tab.label)" [attr.aria-current]="selected() === tab.label || (selected() === 'Reportes' || selected() === 'Facturas') && tab.label === 'Perfil' ? 'page' : null">
-          <span aria-hidden="true">{{ tab.symbol }}</span>{{ tab.label }}
+        <button type="button" (click)="select(tab.label)" [attr.aria-current]="selected() === tab.label || (selected() === 'Reportes' || selected() === 'Facturas' || selected() === 'Asistente IA') && tab.label === 'Perfil' ? 'page' : null">
+          <span aria-hidden="true"><app-ui-icon [name]="tab.icon" /></span>{{ tab.label }}
         </button>
       }
     </nav>`,
@@ -62,8 +70,8 @@ export class ShellPage {
   private readonly platform = inject(Platform);
   private back?: Subscription;
   readonly tabs = [
-    { label: 'Inicio', symbol: '⌂' }, { label: 'Movimientos', symbol: '≡' },
-    { label: 'Presupuestos', symbol: '▤' }, { label: 'Metas', symbol: '⚑' }, { label: 'Perfil', symbol: '♙' },
+    { label: 'Inicio', icon: 'home' }, { label: 'Movimientos', icon: 'movements' },
+    { label: 'Presupuestos', icon: 'budget' }, { label: 'Metas', icon: 'goal' }, { label: 'Perfil', icon: 'profile' },
   ];
   readonly selected = signal('Inicio');
   readonly profile = signal<Profile | undefined>(undefined);
@@ -76,7 +84,7 @@ export class ShellPage {
     this.back?.unsubscribe();
     this.back = this.platform.backButton.subscribeWithPriority(10, next => {
       if (this.leaving()) return;
-      if (this.selected() === 'Reportes' || this.selected() === 'Facturas') this.select('Perfil');
+      if (this.selected() === 'Reportes' || this.selected() === 'Facturas' || this.selected() === 'Asistente IA') this.select('Perfil');
       else if (this.selected() !== 'Inicio') this.select('Inicio'); else next();
     });
   }

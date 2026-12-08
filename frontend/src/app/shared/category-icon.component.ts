@@ -6,11 +6,12 @@ import { categoryVisual } from '../core/category-visual';
   template: `<span [class]="'icon ' + visual().tone" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path [attr.d]="visual().path" /></svg></span>`,
   styles: [`
     :host { display: inline-flex; flex: none; }
-    .icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
-    svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .orange { background: #ffedd5; color: #9a3412; } .blue { background: #dbeafe; color: #1e40af; }
-    .violet { background: #ede9fe; color: #5b21b6; } .amber { background: #fef3c7; color: #92400e; }
-    .rose { background: #ffe4e6; color: #9f1239; } .green { background: #dcfce7; color: #166534; }
+    .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 17px; position:relative; isolation:isolate; border:1px solid transparent; box-shadow:inset 0 2px 2px var(--fc-icon-highlight),0 5px 12px var(--fc-shadow); }
+    .icon::before { content:''; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(145deg,var(--fc-icon-sheen),transparent 70%); z-index:-1; }
+    svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .orange { background: var(--fc-icon-orange-bg); color: var(--fc-icon-orange); } .blue { background: var(--fc-icon-blue-bg); color: var(--fc-icon-blue); }
+    .violet { background: var(--fc-icon-violet-bg); color: var(--fc-icon-violet); } .amber { background: var(--fc-icon-amber-bg); color: var(--fc-icon-amber); }
+    .rose { background: var(--fc-icon-rose-bg); color: var(--fc-icon-rose); } .green { background: var(--fc-icon-green-bg); color: var(--fc-icon-green); }
   `],
 })
 export class CategoryIconComponent {
