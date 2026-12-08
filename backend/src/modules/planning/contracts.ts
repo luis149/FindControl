@@ -9,7 +9,7 @@ export interface Goal extends NewGoal { id: string; status: 'active' | 'archived
 export interface GoalEntry extends NewGoalEntry { id: string; goal_id: string; created_at: string; accumulated?: string; percentage?: string }
 export interface Notification { id: string; budget_id: string; event_type: BudgetEvent; period: string; read_at: string | null; resolved_at: string | null; created_at: string }
 export interface Preferences { notification_enabled: boolean; ai_consent: boolean; receipt_consent: boolean }
-export interface PreferenceStatus extends Preferences { ai_available: false; receipt_available: false }
+export interface PreferenceStatus extends Preferences { ai_available: boolean; receipt_available: false }
 export type GoalPatch = Partial<NewGoal> & { status?: Goal['status'] };
 export type PlanningOperation =
   | { kind: 'budget'; method: 'POST'; input: NewBudget }

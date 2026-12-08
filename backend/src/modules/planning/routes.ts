@@ -10,7 +10,8 @@ import type { PlanningOperation, PlanningRepository, ListFilter, GoalPatch, Pref
 
 type Query = { limit?: string; cursor?: string; month?: string; unread?: 'true' | 'false' };
 type Id = { id: string };
-export function registerPlanningRoutes(app: FastifyInstance, auth: AuthService, repository: PlanningRepository): void {
+export function registerPlanningRoutes(app: FastifyInstance, auth: AuthService, repository: PlanningRepository,
+  receiptAvailable: () => boolean = () => false, aiAvailable: (identity: AuthIdentity) => boolean = () => false): void {
   const identities = new WeakMap<FastifyRequest, AuthIdentity>();
   const authenticate = async (request: FastifyRequest) => { identities.set(request, await auth.authenticate(request.headers.authorization)); };
   const identity = (request: FastifyRequest) => identities.get(request) ?? (() => { throw unauthenticated(); })();
@@ -26,10 +27,10 @@ export function registerPlanningRoutes(app: FastifyInstance, auth: AuthService, 
     repository.write(identity(request), resourceId(request.headers['idempotency-key']),
       operationFingerprint(operation.method, path, (request.body ?? null) as JsonValue), operation);
   app.get('/v1/me/preferences', options('preferences'), async request => {
-    noBody(request); return { data: await repository.preferences(identity(request)) };
+    noBody(request); return { data: { ...await repository.preferences(identity(request)), receipt_available: receiptAvailable(), ai_available: aiAvailable(identity(request)) } };
   });
   app.patch<{ Body: Partial<Preferences> }>('/v1/me/preferences', options('updatePreferences'), async request =>
-    ({ data: await repository.preferences(identity(request), request.body) }));
+    ({ data: { ...await repository.preferences(identity(request), request.body), receipt_available: receiptAvailable(), ai_available: aiAvailable(identity(request)) } }));
   app.get<{ Querystring: Query }>('/v1/budgets', options('budgets'), async request => {
     noBody(request); return repository.budgets(identity(request), { ...filter(request.query), month: budgetMonth(request.query.month) });
   });

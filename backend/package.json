@@ -15,7 +15,14 @@
     "lint": "eslint src",
     "start": "node --env-file=.env dist/server.js",
     "config:check": "npm run build && node --env-file=.env operations/check-config.mjs",
-    "test": "npm run build && node --test tests/config-portability.test.mjs tests/design.test.mjs tests/runner.test.mjs tests/api.test.mjs tests/operations.test.mjs tests/security.test.mjs tests/auth-foundation.test.mjs tests/auth-api.test.mjs tests/auth-recovery.test.mjs tests/manual-review.test.mjs tests/openapi.test.mjs tests/ledger-values.test.mjs tests/ledger-api.test.mjs tests/ledger-trial.test.mjs tests/mobile-ledger-network.test.mjs tests/planning-values.test.mjs tests/planning-api.test.mjs tests/planning-trial.test.mjs tests/mobile-planning-network.test.mjs tests/report-values.test.mjs tests/reports-api.test.mjs tests/reports-trial.test.mjs tests/mobile-reports-network.test.mjs tests/reports-recovery-99c578.test.mjs",
+    "test": "npm run build && node --test tests/config-portability.test.mjs tests/design.test.mjs tests/runner.test.mjs tests/api.test.mjs tests/operations.test.mjs tests/security.test.mjs tests/auth-foundation.test.mjs tests/auth-api.test.mjs tests/auth-recovery.test.mjs tests/manual-review.test.mjs tests/openapi.test.mjs tests/ledger-values.test.mjs tests/ledger-api.test.mjs tests/ledger-trial.test.mjs tests/mobile-ledger-network.test.mjs tests/planning-values.test.mjs tests/planning-api.test.mjs tests/planning-trial.test.mjs tests/mobile-planning-network.test.mjs tests/report-values.test.mjs tests/reports-api.test.mjs tests/reports-trial.test.mjs tests/mobile-reports-network.test.mjs tests/reports-recovery-99c578.test.mjs tests/receipt-ocr.test.mjs tests/receipt-api.test.mjs tests/google-vision-trial.test.mjs tests/assistant.test.mjs tests/receipt-gemini.test.mjs",
+    "test:ocr:google:offline": "npm run build && node --test tests/google-vision-trial.test.mjs",
+    "test:ocr:gemini:offline": "npm run build && node --test tests/receipt-gemini.test.mjs",
+    "test:ocr:gemini:live": "npm run build && node --env-file=.env operations/gemini-ocr-trial.mjs",
+    "test:ocr:api": "npm run build && node operations/verify-receipt-api.mjs --confirm-synthetic-receipt-api",
+    "test:ocr:https": "npm run build && node operations/verify-receipt-https.mjs --confirm-test-receipt-https-own-cleanup",
+    "test:ocr:local": "npm run build && node operations/verify-local-ocr.mjs --confirm-synthetic-local-ocr",
+    "ops:ocr:prepare": "node operations/prepare-local-ocr.mjs --confirm-local-ocr-model-download",
     "test:design": "node --test tests/design.test.mjs",
     "test:db:runner": "node tests/migration-runner.mjs",
     "test:db:base": "npm run build && node tests/api-database.mjs",
@@ -45,7 +52,9 @@
     "fastify": "5.12.8",
     "nodemailer": "10.6.1",
     "pg": "8.23.1",
-    "smtp-server": "3.21.7"
+    "sharp": "0.35.6",
+    "smtp-server": "3.21.7",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@types/node": "22.20.7",

@@ -19,7 +19,7 @@ const responseDescriptions: Record<string, string> = {
   200: 'Operación completada.', 201: 'Recurso creado.', 202: 'Solicitud aceptada; no confirma inicio de sesión ni entrega de correo.',
   204: 'Operación completada, sin cuerpo.', 400: 'Petición o esquema inválido.', 401: 'Sin sesión/credencial válida.',
   403: 'Recurso de solo lectura.', 404: 'Recurso no disponible o acceso operativo no local.',
-  409: 'Conflicto de recurso o idempotencia.', 413: 'Cuerpo mayor de64KiB.', 415: 'Tipo de contenido no admitido.',
+  409: 'Conflicto de recurso o idempotencia.', 413: 'Cuerpo mayor del límite de la ruta (64KiB general; extracción OCR acotada para base64 de5MiB).', 415: 'Tipo de contenido no admitido.',
   422: 'Validación semántica o enlace inválido.', 429: 'Cuota por IP excedida.', 500: 'Error interno genérico.', 503: 'Dependencia/autenticación saturada o recuperación deshabilitada.',
 };
 function record(value: unknown): value is Record<string, unknown> {

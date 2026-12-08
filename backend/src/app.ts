@@ -16,6 +16,10 @@ import type { PlanningRepository } from './modules/planning/contracts.js';
 import { registerPlanningRoutes } from './modules/planning/routes.js';
 import type { ReportsRepository } from './modules/reports/contracts.js';
 import { registerReportsRoutes } from './modules/reports/routes.js';
+import { registerReceiptRoutes } from './modules/receipts/routes.js';
+import { disabledReceiptOcr, type ReceiptOcrEngine } from './modules/receipts/contracts.js';
+import { disabledAssistant, type AssistantEngine } from './modules/assistant/contracts.js';
+import { registerAssistantRoutes } from './modules/assistant/routes.js';
 
 export interface AppDependencies {
   database: Database;
@@ -25,6 +29,11 @@ export interface AppDependencies {
   ledger?: LedgerRepository;
   planning?: PlanningRepository;
   reports?: ReportsRepository;
+  receiptOcr?: ReceiptOcrEngine;
+  receiptAllowedUserId?: string;
+  assistant?: AssistantEngine;
+  assistantDailyLimit?: number;
+  assistantAllowedUserId?: string;
 }
 export async function createApp(dependencies: AppDependencies, tls: { cert?: Buffer; key?: Buffer } = {}) {
   const app = Fastify({
@@ -76,8 +85,13 @@ export async function createApp(dependencies: AppDependencies, tls: { cert?: Buf
   if (dependencies.auth) {
     registerAuthRoutes(app, dependencies.auth);
     if (dependencies.ledger) registerLedgerRoutes(app, dependencies.auth, dependencies.ledger);
-    if (dependencies.planning) registerPlanningRoutes(app, dependencies.auth, dependencies.planning);
+    if (dependencies.planning) registerPlanningRoutes(app, dependencies.auth, dependencies.planning,
+      () => dependencies.receiptOcr?.available === true, identity => dependencies.assistant?.available === true
+        && (dependencies.assistantAllowedUserId === undefined || identity.userId === dependencies.assistantAllowedUserId));
     if (dependencies.reports) registerReportsRoutes(app, dependencies.auth, dependencies.reports);
+    registerReceiptRoutes(app, dependencies.auth, dependencies.receiptOcr ?? disabledReceiptOcr, dependencies.receiptAllowedUserId);
+    registerAssistantRoutes(app, dependencies.auth, dependencies.assistant ?? disabledAssistant,
+      dependencies.reports, dependencies.planning, dependencies.assistantDailyLimit, dependencies.assistantAllowedUserId);
   }
   // Rutas aún no implementadas siguen cerradas, nunca conceder acceso por user_id.
   app.route({
@@ -88,6 +102,8 @@ export async function createApp(dependencies: AppDependencies, tls: { cert?: Buf
   });
   app.addHook('onClose', async () => {
     // Detener cola y esperar su operación activa ANTES de cerrar el pool.
+    await dependencies.receiptOcr?.close();
+    await dependencies.assistant?.close();
     await dependencies.auth?.close();
     await dependencies.database.close();
   });

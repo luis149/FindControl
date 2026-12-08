@@ -6,7 +6,7 @@ export interface RouteDocumentation {
   summary: string;
   description: string;
   access: 'public' | 'bearer' | 'local';
-  tag: 'Autenticación' | 'Perfil' | 'Salud' | 'Categorías' | 'Movimientos' | 'Presupuestos' | 'Metas' | 'Notificaciones' | 'Reportes';
+  tag: 'Autenticación' | 'Perfil' | 'Salud' | 'Categorías' | 'Movimientos' | 'Presupuestos' | 'Metas' | 'Notificaciones' | 'Reportes' | 'Facturas' | 'Asistente';
   responseContentType?: 'text/csv';
 }
 declare module 'fastify' {

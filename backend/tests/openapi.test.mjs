@@ -13,12 +13,12 @@ import { createSessionCredentials, sessionDeadline } from '../dist/auth/tokens.j
 const database = { ready: async () => false, close: async () => {} };
 const identity = { userId: '93af8597-c2aa-4188-88db-bdc4873ca55f', sessionId: '5a9e37ae-754b-431f-aa4a-4d8b49e89bc9' };
 const doc = await buildOpenApi();
-test('OpenAPI3.1:43 operaciones registradas, sin rutas futuras/demostración/barrera wildcard', () => {
+test('OpenAPI3.1:47 operaciones registradas, sin rutas futuras/demostración/barrera wildcard', () => {
   const operations = Object.values(doc.paths).flatMap(path => Object.values(path));
   assert.equal(doc.openapi, '3.1.0');
-  assert.equal(operations.length, 43);
-  assert.equal(Object.keys(doc.paths).length, 29);
-  assert.equal(new Set(operations.map(operation => operation.operationId)).size, 43);
+  assert.equal(operations.length, 47);
+  assert.equal(Object.keys(doc.paths).length, 33);
+  assert.equal(new Set(operations.map(operation => operation.operationId)).size, 47);
   assert.deepEqual(Object.keys(doc.paths).sort(), [
     '/v1/auth/login', '/v1/auth/logout', '/v1/auth/logout-all', '/v1/auth/password-reset/confirm',
     '/v1/auth/password-reset/request', '/v1/auth/reauthenticate', '/v1/auth/refresh',
@@ -27,6 +27,8 @@ test('OpenAPI3.1:43 operaciones registradas, sin rutas futuras/demostración/bar
     '/v1/budgets', '/v1/budgets/{id}', '/v1/goals', '/v1/goals/{id}', '/v1/goals/{id}/entries',
     '/v1/notifications', '/v1/notifications/{id}', '/v1/me/preferences',
     '/v1/dashboard', '/v1/reports/summary', '/v1/reports/transactions.csv',
+    '/v1/receipts/ocr', '/v1/receipts/extract',
+    '/v1/assistant/status', '/v1/assistant/analyze',
   ].sort());
   assert.ok(doc.paths['/v1/me'].get && doc.paths['/v1/me'].patch);
   assert.equal(doc.paths['/v1/auth/sessions/:id'], undefined);

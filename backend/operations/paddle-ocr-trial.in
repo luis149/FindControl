@@ -1,0 +1,7 @@
+# Solo ensayo aislado DEC-107; no dependencias de producción.
+# PaddleOCR release/3.3 documenta PaddlePaddle CPU 3.2.0.
+paddleocr==3.3.0
+paddlex==3.3.0
+paddlepaddle==3.2.0
+# OpenCV 4.10 y Paddle 3.2: mantener ABI NumPy 1.x en este ensayo.
+numpy==1.26.4

@@ -19,8 +19,8 @@ const notification = objectSchema({ id: uuid, budget_id: uuid, event_type: { typ
   period: month, read_at: nullableInstant, resolved_at: nullableInstant, created_at: instant });
 const pagination = { limit: { type: 'string', pattern: '^(?:[1-9]|[1-9][0-9]|100)$' }, cursor: { type: 'string', maxLength: 2048 } };
 const preferenceFields = { notification_enabled: { type: 'boolean' }, ai_consent: { type: 'boolean' }, receipt_consent: { type: 'boolean' } };
-const preferences = envelope(objectSchema({ ...preferenceFields, ai_available: { type: 'boolean', const: false },
-  receipt_available: { type: 'boolean', const: false } }));
+const preferences = envelope(objectSchema({ ...preferenceFields, ai_available: { type: 'boolean' },
+  receipt_available: { type: 'boolean' } }));
 const params = objectSchema({ id: uuid });
 const headers = { type: 'object', required: ['idempotency-key'], properties: { 'idempotency-key': uuid } };
 const errors = [400, 401, 403, 404, 409, 413, 415, 422, 429, 500, 503];
@@ -59,6 +59,6 @@ export const planningDocumentation = Object.fromEntries(Object.entries(summaries
   tag: key.toLowerCase().includes('preferences') ? 'Perfil'
     : key.toLowerCase().includes('budget') ? 'Presupuestos' : ['notifications', 'markRead'].includes(key) ? 'Notificaciones' : 'Metas',
   description: key.toLowerCase().includes('preferences')
-    ? 'Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available permanecen false. La preferencia notification_enabled no concede permiso Android ni elimina historial.'
+    ? 'Solo usuario autenticado, sin user_id externo ni campos desconocidos. GET sin cuerpo/query. PATCH parcial no vacío, booleanos estrictos, sin clave idempotente obligatoria. Cambiar consentimiento no activa proveedores: ai_available y receipt_available reflejan motores habilitados explícitamente. La preferencia notification_enabled no concede permiso Android ni elimina historial.'
     : 'Solo propietario autenticado; ajeno/inexistente404. Dinero USD exacto, porcentajes solo presentación. Escrituras financieras con Idempotency-Key compartida por usuario y respuesta original durable, sin cola offline. Presupuesto admite0/porcentaje null y consumo por zona del perfil; alertas únicas80/100/cero en la misma transacción. Aportes virtuales no cambian saldo; sobreaporte permitido, retiro excesivo409; meta archivada no admite aportes/retiros hasta reactivarla. Historial de alertas no equivale a notificaciones del SO ni push externo.',
 }])) as Record<keyof typeof planningSchemas, RouteDocumentation>;
