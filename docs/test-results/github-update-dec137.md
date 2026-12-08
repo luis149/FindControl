@@ -1,6 +1,6 @@
 # Revisión y actualización de GitHub — DEC-137
 
-Fecha: 2026-12-08. Estado: EN_REVISION; push pendiente de ejecutar.
+Fecha: 2026-12-08. Estado: EN_REVISION; primer push verificado.
 Responsable: agente principal, roles QA/Seguridad/DevOps/Director secuenciales.
 Sin revisor independiente; no se autoaprueban fases ni seguridad integral.
 
@@ -76,3 +76,18 @@ no la API operativa ni proveedores externos.
 - Commits por ámbito: backend OCR/IA, frontend/diseño y documentación.
   Solo rutas concretas revisadas, sin `git add .`, `force`, merge o cambio de rama.
 - Verificar identificadores local/remoto después del push y registrar evidencia.
+
+## Resultado de publicación
+
+- `dede604`: backend OCR y asistente con consentimiento.
+- `13c00aa`: interfaz móvil, MichiConsulta, marca y revisión de facturas.
+- `f1376e2`: documentación, contratos y evidencia de ensayos/diseño.
+- `git push --set-upstream origin feature/f03-violet-design`: PASS,
+  rama nueva creada sin tocar la rama remota anterior.
+- Postflight 2026-12-08T21:02:47.296Z: HEAD y `git ls-remote` coinciden en
+  `f1376e212bd0c4d5d6feafd2f22aa5b71aed4d72`; árbol de trabajo limpio.
+- Esta evidencia se agrega en un commit documental posterior y se envía a la
+  misma rama bajo la autorización existente; su hash se verifica al terminar.
+- Revisión final de candidatos e índice: 942 archivos, 0 hallazgos del checker.
+  No claves, `.env` privados, bases ni APKs incluidos.
+- No PR, merge, despliegue, nueva activación o aceptación de fase.

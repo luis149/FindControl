@@ -4,7 +4,9 @@
 - «haz» responde a la autorización explícita de revisión + commit + push.
   [Informe](test-results/github-update-dec137.md).
 - Rama feature/f03-violet-design; origin luis149/FindControl. No tocar main,
-  fusionar, abrir PR o cambiar visibilidad. Push aún en ejecución.
+  fusionar, abrir PR o cambiar visibilidad. Push verificado hasta `f1376e2`
+  (backend `dede604`, frontend `13c00aa`), HEAD remoto idéntico y árbol limpio
+  a las 21:02:47UTC. Se agrega constancia documental posterior en la misma rama.
 - 313 backend/208 frontend y lint/typecheck/build/OpenAPI PASS en esta entrega.
   Capturas nuevas ficticias e historial existente revisados; sin revisión independiente.
 - API continúa cerrada, PostgreSQL loopback intacto. No reactivar presentación,

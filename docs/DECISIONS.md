@@ -5,6 +5,8 @@
   commit y push. Alcance: rama feature/f03-violet-design/origin existente.
 - [Entrega y pruebas](test-results/github-update-dec137.md). Sin merge/main/PR,
   despliegue, gastos, nueva activación de proveedores ni aprobación de fases.
+- Push de fuentes verificado en `f1376e2`, con backend `dede604` y frontend
+  `13c00aa`; la constancia se envía después bajo la misma autorización.
 
 ## DEC-136 — Cancelar presentación y cerrar API antes de preparar GitHub
 - Orden humana cancela activación5+5/1h antes de ejecutarse. No rearmado ni gastos.

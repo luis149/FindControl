@@ -5,6 +5,8 @@
 - 313 backend/208 frontend, lint/typecheck/build/OpenAPI PASS en esta entrega.
   Sin nuevo Android/SQL/Google. Lectura vacía y precisión pendientes;
   publicación de fuentes no cambia la aceptación de fase.
+- Subida verificada en rama feature/f03-violet-design hasta `f1376e2`;
+  no PR ni merge, constancia documental posterior.
 
 ## DEC-136 — Ensayos cerrados por cancelación humana
 - Se cancela presentación antes de nueva activación;API/OCRcerrados,

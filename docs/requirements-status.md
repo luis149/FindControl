@@ -4,6 +4,7 @@
   [313 backend/208 frontend y controles PASS](test-results/github-update-dec137.md).
   Fuentes sin configuración privada; no certifica auditoría integral ni
   precisión RF12/RF13. Servicios y cuotas no se reactivan.
+  Push verificado en `f1376e2`, constancia documental posterior; sin merge.
 
 - **DEC136 RNF02/07/10:** presentación cancelada/API3443 cerrada/reverseUSB
   retirado, [preflightGitHub limitado](test-results/shutdown-github-preflight.md).

@@ -4,7 +4,9 @@
 - Propietario «haz» autoriza revisión, commit y push en la rama actual.
   [Evidencia](test-results/github-update-dec137.md): 313 backend/208 frontend,
   lint/typecheck/build/OpenAPI PASS; capturas nuevas e historial revisados.
-- Push EN_PROGRESO; sin main/merge/PR ni activación de IA/OCR.
+- Push verificado: `f1376e2` coincide en local/remoto; backend `dede604`,
+  frontend `13c00aa`. Evidencia documental posterior en la misma rama.
+  Sin main/merge/PR ni activación de IA/OCR.
   No certifica seguridad integral ni resuelve extracción móvil vacía.
 
 ## Vigente DEC-136 — Presentación cancelada, API cerrada; GitHub pendiente
